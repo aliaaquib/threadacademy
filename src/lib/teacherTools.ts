@@ -1,0 +1,64 @@
+// shortcut: placeholder tool list for the Teacher Tool menu; replace with the real tools as they are built.
+const TINTS = ["#eef7cf", "#e7f0fb", "#fbeee3", "#efebfb", "#e4f4ec", "#fde8ec", "#fdf3d6", "#e3f3f6", "#f1e9f7", "#e9f3dc"];
+
+type Tool = { name: string; icon: string; ai: boolean };
+
+const CATEGORIES: { name: string; tools: Tool[] }[] = [
+  {
+    name: "Quizzes and checks",
+    tools: [
+      { name: "Starter Questions Generator", icon: "bulb", ai: true },
+      { name: "Exit Ticket Generator", icon: "clipboard", ai: true },
+      { name: "Word Search Generator", icon: "search", ai: true },
+      { name: "Crossword Generator", icon: "grid", ai: true },
+      { name: "Matching Activity Generator", icon: "link", ai: true },
+      { name: "Keyword Bingo Generator", icon: "dice", ai: true },
+      { name: "Reading Comprehension Generator", icon: "book", ai: true },
+      { name: "Quiz Generator", icon: "quiz", ai: true },
+    ],
+  },
+  {
+    name: "Reports and parents",
+    tools: [
+      { name: "Report Comment Generator", icon: "pencil", ai: true },
+      { name: "Parent Email Writer", icon: "mail", ai: true },
+      { name: "Progress Summary", icon: "chart", ai: true },
+      { name: "Behaviour Note", icon: "clipboard", ai: false },
+    ],
+  },
+  {
+    name: "In the classroom",
+    tools: [
+      { name: "Random Name Picker", icon: "dice", ai: false },
+      { name: "Group Maker", icon: "grid", ai: false },
+      { name: "Seating Plan", icon: "cards", ai: false },
+      { name: "Classroom Timer", icon: "timer", ai: false },
+    ],
+  },
+  {
+    name: "Planning and resources",
+    tools: [
+      { name: "Lesson Plan Generator", icon: "book", ai: true },
+      { name: "Worksheet Generator", icon: "scroll", ai: true },
+      { name: "Scheme of Work Planner", icon: "chart", ai: true },
+      { name: "Slide Outline Generator", icon: "video", ai: true },
+    ],
+  },
+  {
+    name: "Marking and exams",
+    tools: [
+      { name: "Mark Scheme Generator", icon: "clipboard", ai: true },
+      { name: "Essay Feedback", icon: "pencil", ai: true },
+      { name: "Grade Calculator", icon: "chart", ai: false },
+      { name: "Exam Paper Builder", icon: "scroll", ai: true },
+    ],
+  },
+];
+
+let i = 0;
+export const TOOL_CATEGORIES = CATEGORIES.map((c) => ({
+  ...c,
+  tools: c.tools.map((t) => ({ ...t, tint: TINTS[i++ % TINTS.length] })),
+}));
+
+export const TOOL_COUNT = CATEGORIES.reduce((n, c) => n + c.tools.length, 0);
