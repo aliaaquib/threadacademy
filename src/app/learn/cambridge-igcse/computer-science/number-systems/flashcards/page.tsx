@@ -43,7 +43,7 @@ export default function NumberSystemsFlashcards() {
         current={SUBTOPICS[0]}
         topic={{ n: TOPIC.n, title: TOPIC.title, subtopics: SUBTOPICS }}
         cards={CARDS}
-        next={{ title: `${SUBTOPICS[1].code} - ${SUBTOPICS[1].title}` }}
+        next={{ title: `${SUBTOPICS[1].code} - ${SUBTOPICS[1].title}`, href: SUBTOPICS[1].href && `${SUBTOPICS[1].href}/flashcards` }}
         notes={{ lesson: "igcse-cs-binary-and-denary", subject: "Computer Science", minutes: 12, list: NOTES, body: <NumberSystemsNotes /> }}
       />
       <SiteFooter />

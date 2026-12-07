@@ -1,0 +1,78 @@
+import { Fragment } from "react";
+import type { CmsBlock, CmsNote } from "@/lib/cms";
+import { Callout, WorkedExample } from "./Blocks";
+import { Check, Note } from "./Interactive";
+
+// Teachers write **bold**, *italic* and `code`; everything else is plain text (never HTML).
+export function rich(text: string): React.ReactNode {
+  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*)/g).filter(Boolean);
+  return parts.map((p, i) =>
+    p.startsWith("**") && p.endsWith("**") && p.length > 4 ? (
+      <b key={i}>{p.slice(2, -2)}</b>
+    ) : p.startsWith("`") && p.endsWith("`") && p.length > 2 ? (
+      <code key={i}>{p.slice(1, -1)}</code>
+    ) : p.startsWith("*") && p.endsWith("*") && p.length > 2 ? (
+      <i key={i}>{p.slice(1, -1)}</i>
+    ) : (
+      <Fragment key={i}>{p}</Fragment>
+    ),
+  );
+}
+
+function Block({ block, id }: { block: CmsBlock; id: string }) {
+  switch (block.type) {
+    case "text":
+      return <p>{rich(block.text)}</p>;
+    case "list":
+      return (
+        <ul>
+          {block.items.map((t, i) => (
+            <li key={i}>{rich(t)}</li>
+          ))}
+        </ul>
+      );
+    case "table":
+      return (
+        <div className="cms-table">
+          <table>
+            {block.caption && <caption>{block.caption}</caption>}
+            <thead>
+              <tr>
+                {block.head.map((h, i) => (
+                  <th key={i} scope="col">{rich(h)}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {block.rows.map((r, i) => (
+                <tr key={i}>
+                  {r.map((c, j) => (j === 0 ? <th key={j} scope="row">{rich(c)}</th> : <td key={j}>{rich(c)}</td>))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    case "callout":
+      return (
+        <Callout kind={block.kind}>
+          <p>{rich(block.text)}</p>
+        </Callout>
+      );
+    case "worked":
+      return <WorkedExample title={block.title} steps={block.steps.map(rich)} result={rich(block.result)} />;
+    case "check":
+      return <Check id={id} question={block.question} options={block.options} answer={block.answer} explain={rich(block.explain)} />;
+  }
+}
+
+// The notes of a CMS sub-topic, in the same cards as the notes written in code.
+export function CmsNotesBody({ notes }: { notes: CmsNote[] }) {
+  return notes.map((n, i) => (
+    <Note key={n.id} id={n.id} n={i + 1} of={notes.length} title={n.title}>
+      {n.blocks.map((b, j) => (
+        <Block key={j} block={b} id={`${n.id}-${j}`} />
+      ))}
+    </Note>
+  ));
+}

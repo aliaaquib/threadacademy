@@ -1,3 +1,5 @@
+import CMS from "@/content/cms-index.json";
+
 // Cambridge IGCSE Computer Science 0478 (exams 2026–2028): topic and sub-topic titles from the syllabus.
 // A lesson with an href is live; `steps` are its Step ids, used to show progress saved on this device.
 export type CourseLesson = { title: string; href?: string; id?: string; steps?: string[] };
@@ -112,6 +114,14 @@ export const PAPERS: Paper[] = [
     ],
   },
 ];
+
+// Sub-topics written in the CMS get their lesson and key terms from it; the ones written in code (1.1) keep theirs.
+for (const c of CMS.filter((c) => c.course === "cambridge-igcse/computer-science")) {
+  const sub = PAPERS.flatMap((p) => p.topics).flatMap((t) => t.subtopics).find((s) => s.code === c.code);
+  if (!sub) throw new Error(`CMS sub-topic ${c.code} is not in the 0478 syllabus list`);
+  sub.lessons = [{ title: c.title, href: `${BASE}/${c.slug}`, id: `igcse-cs-${c.slug}`, steps: c.steps }];
+  sub.terms = c.terms as [string, string][];
+}
 
 // Answers state only syllabus facts (0478, 2026–2028) and what the site does today; update them when either changes.
 export const FAQS: [string, string][] = [

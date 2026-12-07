@@ -4,3 +4,6 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 .DS_Store
+# copied from the CMS repo by scripts/sync-content.mjs
+src/content/
+.cms-cache/
