@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Nunito, Petrona } from "next/font/google";
 import "./globals.css";
 import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
+import { Analytics } from "@vercel/analytics/next";
 
 // Same pairing as cognito.org: Petrona for headings, Nunito (variable, every weight) for everything else.
 // Change a font here once and the whole site follows: globals.css only uses --font-display and --font-body.
@@ -27,7 +28,10 @@ export const viewport: Viewport = { themeColor: "#f7f3ea" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
