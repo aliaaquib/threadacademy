@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 // shortcut: assumed live address for the new site; change it if v2 launches somewhere else.
 // Sharing previews (Open Graph / Twitter) need absolute URLs, so they are built from this.
-export const SITE_URL = "https://threadacademy.aaquibali.com";
+export const SITE_URL = "https://threadacademy.org";
 export const SITE_NAME = "Thread Academy";
 // Public contact address: shown on the terms and privacy pages, and where note problem reports are emailed.
 export const CONTACT_EMAIL = "imaaquibali@gmail.com";
