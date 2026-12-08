@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Nunito, Petrona } from "next/font/google";
 import "./globals.css";
 import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -27,7 +28,10 @@ export const viewport: Viewport = { themeColor: "#f7f3ea" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
