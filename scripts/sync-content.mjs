@@ -3,7 +3,8 @@
 //   CMS_DIR             a folder holding the CMS repo
 //   ../thread academy cms   the CMS repo next to this one (local work)
 //   CMS_GITHUB_TOKEN    a read-only token: the CMS repo (CMS_REPO, default aliaaquib/threadacademy-cms) is cloned (Vercel builds)
-// Writes src/content/cms.json (everything, for the pages) and src/content/cms-index.json (light, for the course lists).
+// Writes src/content/cms.json (everything, for the pages), src/content/cms-index.json (light, for the course lists)
+// and src/content/cms-subjects.json (subjects whose teachers have started writing them, for the subjects page).
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -70,4 +71,10 @@ const out = join(root, "src", "content");
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, "cms.json"), JSON.stringify(all, null, 2));
 writeFileSync(join(out, "cms-index.json"), JSON.stringify(all.map(({ notes, quiz, cards, ...rest }) => rest), null, 2));
-console.log(`sync-content: ${all.length} sub-topic(s) from ${cmsDir}`);
+// A subject counts as being written once it has topics in the CMS. codes: the syllabus codes in its name, e.g. "(0610/0970)".
+const courses = JSON.parse(readFileSync(join(cmsDir, "cms", "courses.json"), "utf8"));
+const writing = courses
+  .filter((c) => c.topics.length)
+  .map((c) => ({ id: c.id, name: c.name, codes: (c.name.match(/\(([^)]*)\)\s*$/)?.[1] ?? "").split(/[^0-9A-Za-z]+/).filter(Boolean) }));
+writeFileSync(join(out, "cms-subjects.json"), JSON.stringify(writing, null, 2));
+console.log(`sync-content: ${all.length} sub-topic(s), ${writing.length} subject(s) being written, from ${cmsDir}`);

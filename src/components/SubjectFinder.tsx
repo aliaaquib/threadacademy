@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import { BOARDS, type BoardSubject } from "@/lib/examBoards";
 import { LIVE_SUBJECTS, POPULAR, SUBJECTS } from "@/lib/subjects";
+import CMS_SUBJECTS from "@/content/cms-subjects.json";
 import { ArrowDown, Chevron, Lucide, SearchIcon } from "./icons";
 import AccountPrompt, { type AccountAsk } from "./AccountPrompt";
 import ContributeDialog from "./ContributeDialog";
@@ -16,7 +17,24 @@ const GRADE_TINTS = ["#e4f59c", "#d7e6fa", "#fbdcc4", "#e6dcfb", "#c9efd9", "#fb
 
 const STYLE = new Map(SUBJECTS.map((x) => [x.name, x]));
 
+// CMS subject ids start with the board folder; this is which board and level of this site each one belongs to.
+const CMS_LEVEL: Record<string, string> = { "cambridge-igcse": "caie/igcse" };
+const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/** Subjects of one level whose teachers have started writing them in the CMS: matched by syllabus code or name, else shown under the CMS's own name. */
+function beingWritten(boardId: string, levelId: string, listed: BoardSubject[]): BoardSubject[] {
+  return CMS_SUBJECTS.filter((c) => CMS_LEVEL[c.id.split("/")[0]] === `${boardId}/${levelId}`).map(
+    (c) =>
+      listed.find((x) => (x.code && c.codes.includes(x.code)) || slug(x.name) === c.id.split("/")[1]) ?? {
+        name: c.name.replace(/^cambridge igcse\s*/i, "").replace(/\s*\(.*\)\s*$/, ""),
+        code: c.codes.join("/") || undefined,
+        base: "",
+      },
+  );
+}
+
 const STATUS = {
+  writing: { title: "Subjects being written", note: "Teachers are writing these now. Tap one to find out more.", icon: "pen-line" },
   wanted: { title: "Subjects that need contributors", note: "Not started yet. Tap one to help write it.", icon: "megaphone" },
 } as const;
 
@@ -62,15 +80,18 @@ export default function SubjectFinder() {
 
   const board = BOARDS.find((b) => b.id === boardId)!;
   const lvl = board.levels.find((l) => l.id === levelId)!;
-  // Subjects that aren't open yet, and those in development, are listed under "need contributors".
-  const level = useMemo(
-    () => ({
+  // Open subjects are listed first; those a teacher has started in the CMS are "being written"; the rest "need contributors".
+  const level = useMemo(() => {
+    const rest = [...lvl.subjects.filter((x) => !LIVE_SUBJECTS.includes(x.name)), ...(lvl.upcoming ?? []), ...(lvl.wanted ?? [])];
+    const writing = beingWritten(boardId, levelId, rest).filter((x) => !LIVE_SUBJECTS.includes(x.name));
+    return {
       ...lvl,
       subjects: lvl.subjects.filter((x) => LIVE_SUBJECTS.includes(x.name)),
-      wanted: [...lvl.subjects.filter((x) => !LIVE_SUBJECTS.includes(x.name)), ...(lvl.upcoming ?? []), ...(lvl.wanted ?? [])],
-    }),
-    [lvl],
-  );
+      writing,
+      wanted: rest.filter((x) => !writing.includes(x)),
+    };
+  }, [lvl, boardId, levelId]);
+  const [note, setNote] = useState<AccountAsk>(null);
 
   const q = query.trim().toLowerCase();
   // Popular = the first subject of this level for each site-wide POPULAR subject (falls back to the first 6).
@@ -236,10 +257,18 @@ export default function SubjectFinder() {
             </div>
           )}
 
+          {!q && level.writing.length ? (
+            <StatusSection
+              kind="writing"
+              items={level.writing}
+              onOpen={(name) => setNote({ title: `${name} is being written`, text: "Our teachers are writing its lessons now. It opens here as soon as the first ones are ready.", action: "Got it" })}
+            />
+          ) : null}
           {!q && level.wanted?.length ? <StatusSection kind="wanted" items={level.wanted} onOpen={setContribute} /> : null}
         </div>
       </div>
       <AccountPrompt ask={ask} onClose={closeAsk} />
+      <AccountPrompt ask={note} onClose={() => setNote(null)} />
       <ContributeDialog subject={contribute} onClose={() => setContribute(null)} />
     </section>
   );
