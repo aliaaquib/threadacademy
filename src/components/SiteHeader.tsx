@@ -6,6 +6,7 @@ import SearchDialog, { type SearchItem } from "./SearchDialog";
 import { Chevron, FeatureIcon, SearchIcon, Sparkle } from "./icons";
 import { TOOL_CATEGORIES, TOOL_COUNT } from "@/lib/teacherTools";
 import { LIVE_SUBJECTS, POPULAR, SUBJECTS } from "@/lib/subjects";
+import { WRITING_SUBJECTS } from "@/lib/writing";
 
 type MenuId = "course" | "features" | "tools" | null;
 
@@ -103,7 +104,7 @@ export default function SiteHeader() {
         <span className="mega-subject is-soon" aria-disabled="true" key={name} style={{ "--tint": sub.tint } as React.CSSProperties}>
           <i aria-hidden="true">{sub.icon}</i>
           <span>{name}</span>
-          <em className="soon">Soon</em>
+          <em className="soon">{WRITING_SUBJECTS.includes(name) ? "Being written" : "Soon"}</em>
         </span>
       );
     return (
@@ -274,7 +275,7 @@ export default function SiteHeader() {
               <a href="/subjects" key={sub.name}>{sub.name}</a>
             ) : (
               <span className="mobile-soon" aria-disabled="true" key={sub.name}>
-                {sub.name} <em className="soon">Soon</em>
+                {sub.name} <em className="soon">{WRITING_SUBJECTS.includes(sub.name) ? "Being written" : "Soon"}</em>
               </span>
             ),
           )}

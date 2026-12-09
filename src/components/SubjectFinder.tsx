@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import { BOARDS, type BoardSubject } from "@/lib/examBoards";
 import { LIVE_SUBJECTS, POPULAR, SUBJECTS } from "@/lib/subjects";
-import CMS_SUBJECTS from "@/content/cms-subjects.json";
+import { beingWritten, writingNote } from "@/lib/writing";
 import { ArrowDown, Chevron, Lucide, SearchIcon } from "./icons";
 import AccountPrompt, { type AccountAsk } from "./AccountPrompt";
 import ContributeDialog from "./ContributeDialog";
@@ -16,22 +16,6 @@ const isLive = (b: string, l?: string) => (l ? LIVE[b]?.includes(l) : b in LIVE)
 const GRADE_TINTS = ["#e4f59c", "#d7e6fa", "#fbdcc4", "#e6dcfb", "#c9efd9", "#fbd3dc"];
 
 const STYLE = new Map(SUBJECTS.map((x) => [x.name, x]));
-
-// CMS subject ids start with the board folder; this is which board and level of this site each one belongs to.
-const CMS_LEVEL: Record<string, string> = { "cambridge-igcse": "caie/igcse" };
-const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-
-/** Subjects of one level whose teachers have started writing them in the CMS: matched by syllabus code or name, else shown under the CMS's own name. */
-function beingWritten(boardId: string, levelId: string, listed: BoardSubject[]): BoardSubject[] {
-  return CMS_SUBJECTS.filter((c) => CMS_LEVEL[c.id.split("/")[0]] === `${boardId}/${levelId}`).map(
-    (c) =>
-      listed.find((x) => (x.code && c.codes.includes(x.code)) || slug(x.name) === c.id.split("/")[1]) ?? {
-        name: c.name.replace(/^cambridge igcse\s*/i, "").replace(/\s*\(.*\)\s*$/, ""),
-        code: c.codes.join("/") || undefined,
-        base: "",
-      },
-  );
-}
 
 const STATUS = {
   writing: { title: "Subjects being written", note: "Teachers are writing these now. Tap one to find out more.", icon: "pen-line" },
@@ -261,7 +245,7 @@ export default function SubjectFinder() {
             <StatusSection
               kind="writing"
               items={level.writing}
-              onOpen={(name) => setNote({ title: `${name} is being written`, text: "Our teachers are writing its lessons now. It opens here as soon as the first ones are ready.", action: "Got it" })}
+              onOpen={(name) => setNote(writingNote(name))}
             />
           ) : null}
           {!q && level.wanted?.length ? <StatusSection kind="wanted" items={level.wanted} onOpen={setContribute} /> : null}
