@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { Nunito, Petrona } from "next/font/google";
 import "./globals.css";
 import ComingSoon from "@/components/ComingSoon";
+import CookieBanner from "@/components/CookieBanner";
 import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 
 // Same pairing as cognito.org: Petrona for headings, Nunito (variable, every weight) for everything else.
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
         <ComingSoon />
+        <CookieBanner />
         <Analytics />
       </body>
     </html>

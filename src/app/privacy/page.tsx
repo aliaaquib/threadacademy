@@ -4,7 +4,7 @@ import LegalPage, { CONTACT, OWNER } from "@/components/LegalPage";
 
 export const metadata: Metadata = pageMeta("Privacy Policy · Thread Academy", "What information Thread Academy collects when you use our free lessons, why we collect it, and the choices and rights you have.", "/privacy");
 
-// Keep this in step with the code: today the site sets no cookies, stores nothing in the browser and runs no analytics.
+// Keep this in step with the code: no cookies yet; lesson progress and the cookie choice are kept in the browser; Vercel Web Analytics (cookieless) counts visits.
 const SECTIONS = [
   {
     id: "summary",
@@ -65,8 +65,11 @@ const SECTIONS = [
     title: "Cookies",
     body: (
       <p>
-        Thread Academy doesn&rsquo;t set any cookies at the moment, and it doesn&rsquo;t use advertising or analytics trackers. When accounts open, we&rsquo;ll use one
-        essential cookie to keep you signed in. If we ever add anything beyond that, we&rsquo;ll update this section and ask first where the law requires it.
+        Thread Academy doesn&rsquo;t set any cookies at the moment, and it doesn&rsquo;t use advertising trackers. We count visits with Vercel Web Analytics, which
+        doesn&rsquo;t use cookies and doesn&rsquo;t identify you; it tells us things like which pages are read, roughly which country visits come from and what kind
+        of device is used. Your browser keeps your lesson progress and your cookie choice on your own device; they aren&rsquo;t sent to us. When you first visit,
+        we ask whether you accept non-essential cookies. We won&rsquo;t load anything non-essential unless you accept, and you can change your mind by clearing this
+        site&rsquo;s data in your browser. When accounts open, we&rsquo;ll use one essential cookie to keep you signed in.
       </p>
     ),
   },
@@ -136,6 +139,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
+      updated="9 December 2026"
       intro={
         <p>
           This policy explains what information Thread Academy collects, why, and the choices you have. It should be read with our <a href="/terms">Terms of Use</a>.
