@@ -152,7 +152,6 @@ export default function CourseNotes({ mode = "notes" }: { mode?: CourseMode }) {
                             {first ? (
                               <a href={first.href + m.path} className="sub-link">
                                 <span className="sub-name" title={name}>{name}</span>
-                                <em className="sub-tag is-live">Start</em>
                               </a>
                             ) : (
                               <span className="sub-link is-soon">

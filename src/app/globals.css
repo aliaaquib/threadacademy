@@ -650,7 +650,6 @@ a.course-tab:hover { background: var(--cream-2); color: var(--ink); }
 a.sub-link:hover .sub-name { text-decoration: underline; text-underline-offset: 3px; }
 .sub-name { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--fs-lead); font-weight: 500; }
 .sub-tag { padding: 3px 10px; border-radius: 999px; background: var(--cream-2); font-size: var(--fs-2xs); font-style: normal; font-weight: 800; color: var(--muted); }
-.sub-tag.is-live { background: var(--lime); color: var(--lime-ink); }
 .subtopics[hidden] { display: none; }
 @media (max-width: 760px) {
   .course { padding-top: 36px; }
@@ -784,6 +783,9 @@ button.terms-row:hover .terms-term { text-decoration: underline; text-underline-
 .summary-tools button:hover:not(:disabled) { background: var(--cream); }
 .summary-tools button:disabled { color: var(--muted); opacity: .6; cursor: default; }
 .summary-next { display: grid; gap: 16px; margin-top: 8px; padding-top: 28px; border-top: 2px dashed var(--line-strong); }
+.next-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 20px; }
+.next-row > .notes-more { margin: 0; }
+@media (max-width: 760px) { .next-row { grid-template-columns: 1fr; } }
 .next-up { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 26px 30px; border: 2px solid var(--ink); border-radius: 16px; background: var(--card); box-shadow: 0 6px 0 var(--ink); color: var(--ink); text-decoration: none; transition: transform .15s var(--ease), box-shadow .15s var(--ease); }
 .next-up span { display: grid; gap: 6px; }
 .next-up b { font-size: var(--fs-body); font-weight: 700; }

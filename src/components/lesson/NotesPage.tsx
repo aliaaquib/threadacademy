@@ -31,34 +31,7 @@ export function NotesPage({ id, subject, backHref, current, topic, minutes, note
             <aside className="notes-side">
               <NotesContents notes={notes} />
               <ul className="notes-more" aria-label="More ways to revise">
-                <li>
-                  {quizHref ? (
-                    <a href={quizHref}>
-                      <QuizIcon /> Take a quiz
-                      <svg className="notes-more-go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="m9 18 6-6-6-6" />
-                      </svg>
-                    </a>
-                  ) : (
-                    <span aria-disabled="true">
-                      <QuizIcon /> Take a quiz <em className="soon-tag">Soon</em>
-                    </span>
-                  )}
-                </li>
-                <li>
-                  {flashcardsHref ? (
-                    <a href={flashcardsHref}>
-                      <CardsIcon /> View flashcards
-                      <svg className="notes-more-go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="m9 18 6-6-6-6" />
-                      </svg>
-                    </a>
-                  ) : (
-                    <span aria-disabled="true">
-                      <CardsIcon /> View flashcards <em className="soon-tag">Soon</em>
-                    </span>
-                  )}
-                </li>
+                <RevisionLinks quizHref={quizHref} flashcardsHref={flashcardsHref} />
                 <li>
                   <a href={`${backHref}/key-terms`}>
                     <Lucide name="book-open" size={22} /> Key terms
@@ -92,6 +65,54 @@ export function NotesPage({ id, subject, backHref, current, topic, minutes, note
       </LessonProgress>
       <SiteFooter />
     </>
+  );
+}
+
+// Quiz and flashcards links: in the side contents, and again beside "Next up" at the end of the notes.
+function RevisionLinks({ quizHref, flashcardsHref }: { quizHref?: string; flashcardsHref?: string }) {
+  return (
+    <>
+    <li>
+      {quizHref ? (
+        <a href={quizHref}>
+          <QuizIcon /> Take a quiz
+          <svg className="notes-more-go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </a>
+      ) : (
+        <span aria-disabled="true">
+          <QuizIcon /> Take a quiz <em className="soon-tag">Soon</em>
+        </span>
+      )}
+    </li>
+    <li>
+      {flashcardsHref ? (
+        <a href={flashcardsHref}>
+          <CardsIcon /> View flashcards
+          <svg className="notes-more-go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </a>
+      ) : (
+        <span aria-disabled="true">
+          <CardsIcon /> View flashcards <em className="soon-tag">Soon</em>
+        </span>
+      )}
+    </li>
+    </>
+  );
+}
+
+// End of the notes: quiz and flashcards on the left, the next sub-topic on the right.
+export function NextRow({ quizHref, flashcardsHref, children }: { quizHref?: string; flashcardsHref?: string; children?: React.ReactNode }) {
+  return (
+    <div className="next-row">
+      <ul className="notes-more" aria-label="Revise this sub-topic">
+        <RevisionLinks quizHref={quizHref} flashcardsHref={flashcardsHref} />
+      </ul>
+      {children}
+    </div>
   );
 }
 

@@ -3,7 +3,7 @@ import { pageMeta } from "@/lib/site";
 import { ExamCorner, ExamQuestion, NextUp, Recall } from "@/components/lesson/Blocks";
 import { CmsNotesBody, rich } from "@/components/lesson/CmsNotes";
 import { Check, KeyTerms, NotesFeedback, Summary } from "@/components/lesson/Interactive";
-import { NotesPage } from "@/components/lesson/NotesPage";
+import { NextRow, NotesPage } from "@/components/lesson/NotesPage";
 import { COURSE } from "@/lib/courses/igcseComputerScience";
 import { CS_COURSE, cmsSlugs, cmsSubtopic } from "@/lib/cms";
 
@@ -38,7 +38,9 @@ export default async function CmsNotesPage({ params }: Props) {
         <>
           <KeyTerms terms={data.terms} />
           <Summary id="key-points" points={summary}>
-            {next && <NextUp title={`${next.code} - ${next.title}`} href={next.href} />}
+            <NextRow quizHref={`${COURSE.href}/${data.slug}/quiz`} flashcardsHref={`${COURSE.href}/${data.slug}/flashcards`}>
+              {next && <NextUp title={`${next.code} - ${next.title}`} href={next.href} />}
+            </NextRow>
             <NotesFeedback id={`igcse-cs-${data.code}`} title={title} />
           </Summary>
         </>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/site";
 import { ExamCorner, ExamQuestion, NextUp, Recall } from "@/components/lesson/Blocks";
 import { Check, KeyTerms, NotesFeedback, Summary } from "@/components/lesson/Interactive";
-import { NotesPage } from "@/components/lesson/NotesPage";
+import { NextRow, NotesPage } from "@/components/lesson/NotesPage";
 import { COURSE, PAPERS } from "@/lib/courses/igcseComputerScience";
 import { NOTES, NumberSystemsNotes } from "./notes";
 
@@ -44,7 +44,9 @@ export default function NumberSystems() {
               "8 bits hold 0 to 255; give all 8 bits when a question asks for 8-bit binary.",
             ]}
           >
-            <NextUp title={`${SUBTOPICS[1].code} - ${SUBTOPICS[1].title}`} href={SUBTOPICS[1].href} />
+            <NextRow quizHref="/learn/cambridge-igcse/computer-science/number-systems/quiz" flashcardsHref="/learn/cambridge-igcse/computer-science/number-systems/flashcards">
+              <NextUp title={`${SUBTOPICS[1].code} - ${SUBTOPICS[1].title}`} href={SUBTOPICS[1].href} />
+            </NextRow>
             <NotesFeedback id="igcse-cs-1.1" title="IGCSE Computer Science 1.1 Number systems" />
           </Summary>
         </>
