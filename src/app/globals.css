@@ -853,6 +853,11 @@ a.next-up:hover { transform: translateY(2px); box-shadow: 0 4px 0 var(--ink); }
 .notes-more li > a:hover { background: var(--cream); }
 .notes-more li + li { border-top: 1px solid var(--line); }
 .notes-more svg { flex: none; }
+.card-tag-link { color: inherit; text-decoration: none; }
+.card-tag-link:hover { text-decoration: underline; }
+.footer-social { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 4px 0 10px; }
+.footer-social a { color: inherit; font-weight: 700; text-decoration: none; opacity: .85; }
+.footer-social a:hover { opacity: 1; text-decoration: underline; }
 .notes-more .soon-tag, .notes-more-go { margin-left: auto; }
 
 /* quiz */

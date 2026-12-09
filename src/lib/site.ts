@@ -7,6 +7,15 @@ export const SITE_NAME = "Thread Academy";
 // Public contact address: shown on the terms and privacy pages, and where note problem reports are emailed.
 export const CONTACT_EMAIL = "imaaquibali@gmail.com";
 
+// Official social profiles. Leave a value empty until the account exists; filled ones show in the footer and in search data (Organization sameAs).
+export const SOCIAL_LINKS: { name: string; url: string }[] = [
+  { name: "YouTube", url: "" },
+  { name: "Instagram", url: "" },
+  { name: "LinkedIn", url: "" },
+  { name: "Facebook", url: "" },
+  { name: "X", url: "" },
+].filter((s) => s.url);
+
 // The share picture, rendered by app/og-image.png/route.tsx.
 export const OG_IMAGE = { url: "/og-image.png", width: 1200, height: 630, alt: "Thread Academy: school subjects, explained step by step" };
 

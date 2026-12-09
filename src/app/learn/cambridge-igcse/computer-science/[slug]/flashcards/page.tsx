@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { data } = cmsSubtopic(CS_COURSE, (await params).slug);
   return pageMeta(
     `${data.title} flashcards · IGCSE Computer Science`,
-    `Flip through ${data.title.toLowerCase()} flashcards and mark the ones you're still learning.`,
+    `Free ${data.title.toLowerCase()} flashcards for Cambridge IGCSE Computer Science (0478). Flip through the key facts and mark what you're still learning.`,
     `${COURSE.href}/${data.slug}/flashcards`,
   );
 }

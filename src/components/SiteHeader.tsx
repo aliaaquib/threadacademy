@@ -5,7 +5,7 @@ import { SilkyIcon } from "./Silky";
 import SearchDialog, { type SearchItem } from "./SearchDialog";
 import { Chevron, FeatureIcon, SearchIcon, Sparkle } from "./icons";
 import { TOOL_CATEGORIES, TOOL_COUNT } from "@/lib/teacherTools";
-import { LIVE_SUBJECTS, POPULAR, SUBJECTS } from "@/lib/subjects";
+import { LIVE_SUBJECTS, POPULAR, SUBJECTS, subjectHref } from "@/lib/subjects";
 import { WRITING_SUBJECTS } from "@/lib/writing";
 import ContributeDialog from "./ContributeDialog";
 
@@ -38,7 +38,7 @@ const FEATURE_GROUPS = [
 
 // Same icon + tint as each item's row in the menus, so search rows look identical.
 const SEARCH_ITEMS: SearchItem[] = [
-  ...SUBJECTS.map((x) => ({ name: x.name, kind: "Subject", href: "/subjects", tint: x.tint, icon: x.icon })),
+  ...SUBJECTS.map((x) => ({ name: x.name, kind: "Subject", href: subjectHref(x.name), tint: x.tint, icon: x.icon })),
   ...FEATURE_GROUPS.flatMap((g) => g.items).map((f) => ({ name: f.name, kind: "Feature", href: "#", tint: f.tint, icon: <FeatureIcon name={f.icon} /> })),
   ...TOOL_CATEGORIES.flatMap((c) => c.tools).map((t) => ({ name: t.name, kind: "Teacher tool", href: "#", tint: t.tint, icon: <FeatureIcon name={t.icon} />, ai: t.ai })),
 ];
@@ -110,7 +110,7 @@ export default function SiteHeader() {
         </span>
       );
     return (
-      <a href="/subjects" className="mega-subject" key={name} style={{ "--tint": sub.tint } as React.CSSProperties}>
+      <a href={subjectHref(name)} className="mega-subject" key={name} style={{ "--tint": sub.tint } as React.CSSProperties}>
         <i aria-hidden="true">{sub.icon}</i>
         <span>{name}</span>
         <Chevron />
@@ -275,7 +275,7 @@ export default function SiteHeader() {
           <summary>Subjects</summary>
           {SUBJECTS.map((sub) =>
             LIVE_SUBJECTS.includes(sub.name) ? (
-              <a href="/subjects" key={sub.name}>{sub.name}</a>
+              <a href={subjectHref(sub.name)} key={sub.name}>{sub.name}</a>
             ) : (
               <span className="mobile-soon" aria-disabled="true" key={sub.name}>
                 {sub.name} <em className="soon">{WRITING_SUBJECTS.includes(sub.name) ? "Being written" : "Soon"}</em>

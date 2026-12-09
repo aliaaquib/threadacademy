@@ -18,5 +18,8 @@ export const SUBJECTS = [
 
 // shortcut: only these subjects are open; the rest stay listed but disabled. Add names as their lessons are ready.
 export const LIVE_SUBJECTS = ["Computer Science"];
+// Where a live subject's links go; any other subject links to /subjects.
+export const SUBJECT_HREF: Record<string, string> = { "Computer Science": "/learn/cambridge-igcse/computer-science" };
+export const subjectHref = (name: string) => SUBJECT_HREF[name] ?? "/subjects";
 
 export const POPULAR = ["Computer Science", "Mathematics", "Physics", "Chemistry", "Biology", "Economics"];

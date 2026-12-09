@@ -1,4 +1,4 @@
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
 import { COURSE } from "@/lib/courses/igcseComputerScience";
 
 // schema.org data for search engines; "<" is escaped so lesson text can't close the script tag.
@@ -20,7 +20,7 @@ export const HomeLd = () => (
   <JsonLd
     data={[
       { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: SITE_URL, inLanguage: "en-GB" },
-      { "@context": "https://schema.org", ...PROVIDER, description: "Free, structured lessons for school subjects, with worked examples, practice questions and revision." },
+      { "@context": "https://schema.org", ...PROVIDER, ...(SOCIAL_LINKS.length && { sameAs: SOCIAL_LINKS.map((s) => s.url) }), description: "Free, structured lessons for school subjects, with worked examples, practice questions and revision." },
     ]}
   />
 );

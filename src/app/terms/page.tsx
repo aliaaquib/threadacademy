@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/site";
 import LegalPage, { CONTACT, COUNTRY, OWNER } from "@/components/LegalPage";
 
-export const metadata: Metadata = pageMeta("Terms of Use · Thread Academy", "The rules for using Thread Academy's free lessons, practice questions and accounts.", "/terms");
+export const metadata: Metadata = pageMeta("Terms of Use · Thread Academy", "The rules for using Thread Academy's free online lessons, practice questions, flashcards and accounts, and what you can share.", "/terms");
 
 const SECTIONS = [
   {

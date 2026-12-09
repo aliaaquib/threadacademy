@@ -14,7 +14,9 @@ export const generateStaticParams = () => cmsSlugs(CS_COURSE);
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { data } = cmsSubtopic(CS_COURSE, (await params).slug);
-  return pageMeta(`${data.code} ${data.title} · IGCSE Computer Science`, data.description, `${COURSE.href}/${data.slug}`);
+  // Short CMS descriptions get the course context added, so search snippets aren't thin.
+  const description = data.description.length < 110 ? `${data.description} Free IGCSE Computer Science (0478) notes with instant checks and exam-style questions.` : data.description;
+  return pageMeta(`${data.code} ${data.title} · IGCSE Computer Science`, description, `${COURSE.href}/${data.slug}`);
 }
 
 export default async function CmsNotesPage({ params }: Props) {

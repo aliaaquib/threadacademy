@@ -4,6 +4,8 @@ import { useState } from "react";
 import { Chevron } from "./icons";
 import { Silky, SilkyIcon } from "./Silky";
 import { TOOL_CATEGORIES } from "@/lib/teacherTools";
+import { subjectHref } from "@/lib/subjects";
+import { SOCIAL_LINKS } from "@/lib/site";
 
 type Column = { title: string; links: string[]; more?: string };
 
@@ -37,7 +39,7 @@ function LinkColumn({ c }: { c: Column }) {
       </button>
       <div className="footer-col" id={id}>
         {c.links.map((l) => (
-          <a href={PAGES[l] ?? (SUBJECT_NAMES.has(l) ? "/subjects" : "#")} key={l}>{l}</a>
+          <a href={PAGES[l] ?? (SUBJECT_NAMES.has(l) ? subjectHref(l) : "#")} key={l}>{l}</a>
         ))}
         {c.more && (
           <a href="/subjects" aria-label={`See all ${c.more}`}>See all ›</a>
@@ -57,6 +59,13 @@ export default function SiteFooter() {
             <span className="wordmark">Thread <b>Academy</b></span>
           </a>
           <p>Free, structured lessons for school subjects, with worked examples, practice questions and revision.</p>
+          {SOCIAL_LINKS.length > 0 && (
+            <nav className="footer-social" aria-label="Thread Academy on social media">
+              {SOCIAL_LINKS.map((s) => (
+                <a key={s.name} href={s.url} rel="me noopener" target="_blank">{s.name}</a>
+              ))}
+            </nav>
+          )}
           <small>© 2026 Thread Academy. All rights reserved.</small>
           <div className="footer-silky" aria-hidden="true">
             <Silky width={150} />

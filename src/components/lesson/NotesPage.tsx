@@ -59,11 +59,19 @@ export function NotesPage({ id, subject, backHref, current, topic, minutes, note
                     </span>
                   )}
                 </li>
+                <li>
+                  <a href={`${backHref}/key-terms`}>
+                    <Lucide name="book-open" size={22} /> Key terms
+                    <svg className="notes-more-go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="m9 18 6-6-6-6" />
+                    </svg>
+                  </a>
+                </li>
               </ul>
             </aside>
             <div className="notes-main">
               <header className="notes-head">
-                <p className="card-tag">{subject}</p>
+                <p className="card-tag"><a href={backHref} className="card-tag-link">IGCSE {subject}</a></p>
                 <h1>
                   {current.code} - {current.title}
                 </h1>

@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { data } = cmsSubtopic(CS_COURSE, (await params).slug);
   return pageMeta(
     `${data.title} quiz · IGCSE Computer Science`,
-    `Test yourself on ${data.title.toLowerCase()}: quick questions marked as you go.`,
+    `Free ${data.title.toLowerCase()} quiz for Cambridge IGCSE Computer Science (0478). Quick practice questions, marked as you go, so you know what to revise next.`,
     `${COURSE.href}/${data.slug}/quiz`,
   );
 }

@@ -1,0 +1,28 @@
+# Thread Academy
+
+> Free online lessons for school subjects, with step-by-step explanations, worked examples, practice questions, quizzes, flashcards and revision notes. No account or payment needed.
+
+Thread Academy is for secondary-school students studying for exams such as Cambridge IGCSE, and for teachers who want free material to use in class or set as homework. Lessons are written by subject teachers and follow the official exam syllabus.
+
+Live now: Cambridge IGCSE Computer Science (0478). Other subjects and exam boards (Pearson Edexcel, AQA, A Level) are listed on the site and are being written.
+
+## Main pages
+
+- [Home](https://threadacademy.org/): what Thread Academy is
+- [Subjects](https://threadacademy.org/subjects): choose an exam board, level and subject
+- [Cambridge IGCSE Computer Science (0478)](https://threadacademy.org/learn/cambridge-igcse/computer-science): every topic, with notes for each sub-topic
+- [IGCSE Computer Science key terms](https://threadacademy.org/learn/cambridge-igcse/computer-science/key-terms): definitions, A to Z or by topic
+- [IGCSE Computer Science quizzes](https://threadacademy.org/learn/cambridge-igcse/computer-science/quiz): self-marking quizzes per sub-topic
+- [IGCSE Computer Science flashcards](https://threadacademy.org/learn/cambridge-igcse/computer-science/flashcards): flashcards per sub-topic
+
+## Example lessons
+
+- [1.1 Number systems](https://threadacademy.org/learn/cambridge-igcse/computer-science/number-systems): binary, denary and conversions
+- [1.2 Text, sound and images](https://threadacademy.org/learn/cambridge-igcse/computer-science/text-sound-and-images)
+- [1.3 Data storage and compression](https://threadacademy.org/learn/cambridge-igcse/computer-science/data-storage-and-compression)
+
+## More
+
+- [Sitemap](https://threadacademy.org/sitemap.xml): every public page
+- [Terms of Use](https://threadacademy.org/terms)
+- [Privacy Policy and contact details](https://threadacademy.org/privacy)

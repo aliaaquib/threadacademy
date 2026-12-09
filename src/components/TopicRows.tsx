@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { LIVE_SUBJECTS, SUBJECTS } from "@/lib/subjects";
+import { LIVE_SUBJECTS, SUBJECTS, subjectHref } from "@/lib/subjects";
 import { ArrowRight } from "./icons";
 import ContributeDialog from "./ContributeDialog";
 import AccountPrompt, { type AccountAsk } from "./AccountPrompt";
@@ -17,7 +17,7 @@ export default function TopicRows() {
         {SUBJECTS.map((s) => (
           <li key={s.name}>
             {LIVE_SUBJECTS.includes(s.name) ? (
-              <a className="topic-pill" style={{ background: s.tint }} href="/subjects">
+              <a className="topic-pill" style={{ background: s.tint }} href={subjectHref(s.name)}>
                 <i aria-hidden="true">{s.icon}</i>
                 {s.name}
               </a>

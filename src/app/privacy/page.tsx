@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/site";
 import LegalPage, { CONTACT, OWNER } from "@/components/LegalPage";
 
-export const metadata: Metadata = pageMeta("Privacy Policy · Thread Academy", "What information Thread Academy collects, why, and the choices you have.", "/privacy");
+export const metadata: Metadata = pageMeta("Privacy Policy · Thread Academy", "What information Thread Academy collects when you use our free lessons, why we collect it, and the choices and rights you have.", "/privacy");
 
 // Keep this in step with the code: today the site sets no cookies, stores nothing in the browser and runs no analytics.
 const SECTIONS = [
