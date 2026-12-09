@@ -14,6 +14,8 @@ export const COURSE = {
   code: "0478",
   board: "Cambridge IGCSE",
   title: "Computer Science",
+  // Shown on the course card, where each subject names its teacher.
+  teacher: "Mr. Aaquib Ali",
   href: BASE,
   intro:
     "Study any part of Cambridge IGCSE Computer Science (0478) with short lessons, instant checks, worked examples and exam-style questions. Everything follows the 2026–2028 syllabus, so you only learn what you need to know.",
@@ -151,4 +153,3 @@ export const FAQS: [string, string][] = [
   ],
 ];
 
-export const LIVE_LESSONS = PAPERS.flatMap((p) => p.topics.flatMap((t) => t.subtopics.flatMap((s) => s.lessons ?? []))).filter((l) => l.href);

@@ -574,7 +574,9 @@ img { display: block; max-width: 100%; height: auto; }
 .course-tag, .paper-tag, .card-tag { position: absolute; top: -16px; left: 24px; margin: 0; padding: 5px 14px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--card); font-size: var(--fs-xs); font-weight: 900; letter-spacing: .06em; text-transform: uppercase; color: var(--olive); transform: rotate(-1.5deg); }
 .course-icon { display: grid; place-items: center; width: 96px; height: 96px; border: 2px solid var(--lime-ink); border-radius: 24px; background: #eef7cf; font: 800 34px ui-monospace, Menlo, monospace; color: var(--lime-ink); box-shadow: 0 4px 0 var(--lime-ink); transform: rotate(-4deg); }
 .course-card h1 { font-size: var(--fs-h2); }
-.course-cta { justify-self: end; }
+.course-teacher { justify-self: end; display: grid; gap: 2px; margin: 0; padding: 10px 20px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--card); line-height: 1.25; }
+.course-teacher small { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.course-teacher b { font-size: var(--fs-body); font-weight: 800; color: var(--ink); }
 .course-tabs { display: flex; gap: 6px; margin-top: 36px; overflow-x: auto; }
 .course-tab { flex: none; padding: 9px 18px; border-radius: 10px; font-size: var(--fs-ui); font-weight: 700; color: var(--text); }
 a.course-tab { text-decoration: none; transition: background-color .15s var(--ease), color .15s var(--ease); }
@@ -689,7 +691,7 @@ a.sub-link:hover .sub-name { text-decoration: underline; text-underline-offset: 
   .course { padding-top: 36px; }
   .course-card { grid-template-columns: auto 1fr; gap: 18px; padding: 40px 20px 22px; }
   .course-icon { width: 64px; height: 64px; border-radius: 18px; font-size: 24px; }
-  .course-cta { grid-column: 1 / -1; justify-self: stretch; justify-content: center; }
+  .course-teacher { grid-column: 1 / -1; justify-self: start; }
   .course-bar { flex-direction: column; }
   .course-tools { align-self: flex-end; }
   .course-intro { padding: 18px 20px; font-size: var(--fs-body); }

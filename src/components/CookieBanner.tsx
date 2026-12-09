@@ -22,11 +22,12 @@ export default function CookieBanner() {
     <section className="cookie-banner" role="region" aria-labelledby="cookie-title">
       <h2 id="cookie-title" className="card-tag">Cookies</h2>
       <p>
-        We use cookies to improve your experience. Learn more in our <a href="/privacy#cookies">privacy policy</a>.
+        No advertising or tracking cookies here. Your progress stays on this device, and we&rsquo;ll only use optional cookies if you allow them.{" "}
+        <a href="/privacy#cookies">Privacy policy</a>
       </p>
       <div className="cookie-actions">
-        <button type="button" className="btn" onClick={() => choose("essential")}>Reject non-essential</button>
-        <button type="button" className="btn btn-dark" onClick={() => choose("all")}>Accept all cookies</button>
+        <button type="button" className="btn" onClick={() => choose("essential")}>Essential only</button>
+        <button type="button" className="btn btn-dark" onClick={() => choose("all")}>Allow optional cookies</button>
       </div>
     </section>
   );

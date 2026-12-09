@@ -1,73 +1,42 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { COURSE, FAQS, LIVE_LESSONS, PAPERS, type Topic } from "@/lib/courses/igcseComputerScience";
-import { ArrowRight, Chevron, SearchIcon } from "./icons";
+import { useState } from "react";
+import { COURSE, FAQS, PAPERS, type Topic } from "@/lib/courses/igcseComputerScience";
+import { Chevron, SearchIcon } from "./icons";
 import KeyTermsList from "./KeyTermsList";
 
 export type CourseMode = "notes" | "quiz" | "flashcards" | "key-terms";
 
 // The study-mode tabs; each one lists the same topics, but a sub-topic opens its notes, quiz or flashcards.
 // shortcut: assumes every sub-topic with notes also has a quiz and flashcards (true for 1.1); add per-sub-topic flags when one doesn't.
-const MODES: { mode: CourseMode; label: string; path: string; cta: string; intro: string }[] = [
-  { mode: "notes", label: "Notes", path: "", cta: "Start learning", intro: COURSE.intro },
+const MODES: { mode: CourseMode; label: string; path: string; intro: string }[] = [
+  { mode: "notes", label: "Notes", path: "", intro: COURSE.intro },
   {
     mode: "quiz",
     label: "Quiz",
     path: "/quiz",
-    cta: "Start a quiz",
     intro: `Test yourself on any sub-topic of ${COURSE.board} ${COURSE.title} (${COURSE.code}) with quick self-marking quizzes. They cover the key facts so you can be sure you know everything.`,
   },
   {
     mode: "flashcards",
     label: "Flashcards",
     path: "/flashcards",
-    cta: "Start flashcards",
     intro: `Use active recall to memorise the key facts for any sub-topic of ${COURSE.board} ${COURSE.title} (${COURSE.code}) with flashcards.`,
   },
-  // Key terms is a glossary, not a sub-topic list, so its button resumes the notes like the Notes tab.
-  { mode: "key-terms", label: "Key terms", path: "/key-terms", cta: "Start learning", intro: "" },
+  { mode: "key-terms", label: "Key terms", path: "/key-terms", intro: "" },
 ];
-
-// Steps done per lesson, read from the progress the lesson page saves on this device.
-function readDone(): Record<string, string[]> {
-  const out: Record<string, string[]> = {};
-  for (const l of LIVE_LESSONS) {
-    try {
-      out[l.id!] = JSON.parse(localStorage.getItem(`ta:lesson:${l.id}`) ?? "[]");
-    } catch {
-      out[l.id!] = [];
-    }
-  }
-  return out;
-}
-
-// Where "Start learning" goes: the first step not yet done, in the first lesson not yet finished.
-function resumeHref(done: Record<string, string[]>) {
-  for (const l of LIVE_LESSONS) {
-    const d = done[l.id!] ?? [];
-    const step = l.steps!.find((s) => !d.includes(s));
-    if (!step) continue;
-    return d.length ? `${l.href}#${step}` : l.href!;
-  }
-  return LIVE_LESSONS[0].href!;
-}
 
 export default function CourseNotes({ mode = "notes" }: { mode?: CourseMode }) {
   const m = MODES.find((x) => x.mode === mode)!;
-  const [done, setDone] = useState<Record<string, string[]>>({});
   const [open, setOpen] = useState<Set<number>>(new Set([1]));
   const [searching, setSearching] = useState(false);
   const [query, setQuery] = useState("");
-
-  useEffect(() => setDone(readDone()), []);
 
   const q = query.trim().toLowerCase();
   const matches = (t: Topic) =>
     !q || `topic ${t.n} ${t.title}`.toLowerCase().includes(q) || t.subtopics.some((s) => `${s.code} ${s.title} ${(s.lessons ?? []).map((l) => l.title).join(" ")}`.toLowerCase().includes(q));
   const allTopics = PAPERS.flatMap((p) => p.topics);
   const allOpen = allTopics.every((t) => open.has(t.n));
-  const started = Object.values(done).some((d) => d.length > 0);
 
   const toggle = (n: number) =>
     setOpen((o) => {
@@ -86,10 +55,10 @@ export default function CourseNotes({ mode = "notes" }: { mode?: CourseMode }) {
         <span className="course-icon" aria-hidden="true">›_</span>
         {/* The visible heading is short; the hidden words make each tab's H1 unique for search engines. */}
         <h1><span className="sr-only">{COURSE.board} </span>{COURSE.title}<span className="sr-only"> ({COURSE.code}) {({ notes: "notes", quiz: "quizzes", flashcards: "flashcards", "key-terms": "key terms" } as const)[mode]}</span></h1>
-        <a className="btn btn-raised course-cta" href={mode === "notes" || mode === "key-terms" ? resumeHref(done) : LIVE_LESSONS[0].href + m.path}>
-          {(mode === "notes" || mode === "key-terms") && started ? "Continue learning" : m.cta}
-          <ArrowRight />
-        </a>
+        <p className="course-teacher">
+          <small>Written by</small>
+          <b>{COURSE.teacher}</b>
+        </p>
       </header>
 
       <nav className="course-tabs" aria-label="Study modes">
