@@ -7,6 +7,7 @@ import { Chevron, FeatureIcon, SearchIcon, Sparkle } from "./icons";
 import { TOOL_CATEGORIES, TOOL_COUNT } from "@/lib/teacherTools";
 import { LIVE_SUBJECTS, POPULAR, SUBJECTS } from "@/lib/subjects";
 import { WRITING_SUBJECTS } from "@/lib/writing";
+import ContributeDialog from "./ContributeDialog";
 
 type MenuId = "course" | "features" | "tools" | null;
 
@@ -48,6 +49,7 @@ export default function SiteHeader() {
   const [open, setOpen] = useState<MenuId>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [contribute, setContribute] = useState<string | null>(null);
   // null until mounted, so the static HTML doesn't guess the platform and then flicker.
   const [isMac, setIsMac] = useState<boolean | null>(null);
 
@@ -243,6 +245,7 @@ export default function SiteHeader() {
               </span>
             )}
           </button>
+          <button type="button" className="hbtn dark contribute-btn" aria-haspopup="dialog" onClick={() => { setMobileOpen(false); setContribute("Thread Academy"); }}>Contribute</button>
           <button
             type="button"
             className="hbtn ghost menu-toggle"
@@ -296,6 +299,7 @@ export default function SiteHeader() {
           <a href="#" className="mobile-link" key={l}>{l}</a>
         ))}
       </div>
+      <ContributeDialog subject={contribute} onClose={() => setContribute(null)} />
       <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} items={SEARCH_ITEMS} popular={SEARCH_POPULAR} />
     </header>
   );

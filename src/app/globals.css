@@ -63,6 +63,9 @@ img { display: block; max-width: 100%; height: auto; }
 .hbtn.dark { background: var(--lime); color: var(--lime-ink); border-color: var(--lime-ink); padding: 9px 16px; box-shadow: 0 2px 0 var(--lime-ink); transition: transform .15s var(--ease), box-shadow .15s var(--ease); }
 .hbtn.dark:hover { background: #ccf52a; }
 .hbtn.dark:active { transform: translateY(2px); box-shadow: 0 0 0 var(--lime-ink); }
+/* compact, same type as the wordmark so it sits with the logo rather than shouting */
+.hbtn.dark.contribute-btn { min-height: 34px; padding: 6px 14px; border-radius: 10px; font: 800 14px var(--font-body), sans-serif; letter-spacing: -.01em; }
+@media (max-width: 760px) { .hbtn.dark.contribute-btn { min-height: 30px; padding: 4px 11px; border-radius: 9px; font-size: 13px; box-shadow: 0 2px 0 var(--lime-ink); } }
 .pill { display: inline-flex; align-items: center; border-radius: 999px; padding: 4px 10px; font-size: var(--fs-2xs); font-weight: 800; background: var(--cream-2); }
 .icon { flex: none; }
 .chev { flex: none; transition: transform .2s var(--ease); }
@@ -1163,6 +1166,10 @@ a.next-up:hover { transform: translateY(2px); box-shadow: 0 4px 0 var(--ink); }
 /* very small phones: keep the header on one line */
 @media (max-width: 400px) {
   .hbtn .free { display: none; }
+  /* room for the Contribute button and menu icon on the narrowest phones */
+  .header-bar { padding-inline: 10px; }
+  .wordmark { font-size: 15px; }
+  .header-actions { gap: 2px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
