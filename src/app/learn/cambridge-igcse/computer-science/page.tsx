@@ -3,6 +3,7 @@ import { pageMeta } from "@/lib/site";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import CourseNotes from "@/components/CourseNotes";
+import { CourseLd } from "@/components/StructuredData";
 
 export const metadata: Metadata = pageMeta(
   "IGCSE Computer Science (0478) · Thread Academy",
@@ -13,6 +14,7 @@ export const metadata: Metadata = pageMeta(
 export default function ComputerScienceCourse() {
   return (
     <>
+      <CourseLd />
       <SiteHeader />
       <main id="main" className="course">
         <CourseNotes />

@@ -14,7 +14,7 @@ export const generateStaticParams = () => cmsSlugs(CS_COURSE);
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { data } = cmsSubtopic(CS_COURSE, (await params).slug);
   return pageMeta(
-    `${data.code} ${data.title} quiz · IGCSE Computer Science · Thread Academy`,
+    `${data.title} quiz · IGCSE Computer Science`,
     `Test yourself on ${data.title.toLowerCase()}: quick questions marked as you go.`,
     `${COURSE.href}/${data.slug}/quiz`,
   );

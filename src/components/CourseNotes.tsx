@@ -84,7 +84,8 @@ export default function CourseNotes({ mode = "notes" }: { mode?: CourseMode }) {
           {COURSE.board} · {COURSE.code}
         </p>
         <span className="course-icon" aria-hidden="true">›_</span>
-        <h1>{COURSE.title}</h1>
+        {/* The visible heading is short; the hidden words make each tab's H1 unique for search engines. */}
+        <h1><span className="sr-only">{COURSE.board} </span>{COURSE.title}<span className="sr-only"> ({COURSE.code}) {({ notes: "notes", quiz: "quizzes", flashcards: "flashcards", "key-terms": "key terms" } as const)[mode]}</span></h1>
         <a className="btn btn-raised course-cta" href={mode === "notes" || mode === "key-terms" ? resumeHref(done) : LIVE_LESSONS[0].href + m.path}>
           {(mode === "notes" || mode === "key-terms") && started ? "Continue learning" : m.cta}
           <ArrowRight />

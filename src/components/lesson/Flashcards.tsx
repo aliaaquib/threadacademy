@@ -5,6 +5,7 @@ import { NextUp } from "./Blocks";
 import { NotesFeedback } from "./Interactive";
 import { NotesBar, type SubTopicLink } from "./NotesChrome";
 import { NotesButton, type NotesPopup } from "./Quiz";
+import { LessonLd } from "../StructuredData";
 
 // Flashcards for a sub-topic: one card at a time, tap to flip, then say how well you knew it.
 // shortcut: ratings live only until the page is left (no accounts); keep them in localStorage if students ask.
@@ -72,6 +73,7 @@ export function Flashcards({ id, title, backHref, current, topic, cards, next, n
 
   return (
     <>
+      <LessonLd kind="flashcards" code={current.code} title={current.title} notesHref={current.href} />
       <NotesBar backHref={backHref} backLabel="Back to the notes" current={current} topic={topic} progress={at / deck.length} progressLabel="Cards done" />
       <main id="main" className="quiz fc-page">
         <h1 className="sr-only">{title} flashcards</h1>

@@ -6,6 +6,7 @@ import { NotesFeedback } from "./Interactive";
 import { NotesBar, NotesList, type NoteInfo, type SubTopicLink } from "./NotesChrome";
 import { LessonProgress } from "./Progress";
 import { Lucide } from "../icons";
+import { LessonLd } from "../StructuredData";
 
 // A sub-topic quiz: every question on one page, each marked as it is answered, with a running total at the end.
 // shortcut: scores live only until the page is left (no accounts); keep them in localStorage if students ask.
@@ -57,6 +58,7 @@ export function Quiz({ id, title, backHref, current, topic, questions, next, not
 
   return (
     <>
+      <LessonLd kind="quiz" code={current.code} title={current.title} notesHref={current.href} />
       <NotesBar backHref={backHref} backLabel="Back to the notes" current={current} topic={topic} progress={answered / questions.length} progressLabel="Questions answered" />
       <main id="main" className="quiz">
         <h1 className="sr-only">{title} quiz</h1>

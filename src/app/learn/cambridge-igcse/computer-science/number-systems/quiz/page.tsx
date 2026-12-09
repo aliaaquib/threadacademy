@@ -8,7 +8,7 @@ import { NOTES, NumberSystemsNotes } from "../notes";
 // Quiz for sub-topic 1.1 Number systems: Cambridge IGCSE Computer Science 0478 (2026–2028), 1.1 points 1, 2(a) and 2(b)(i).
 // shortcut: written without a teacher review yet; check every answer before launch.
 export const metadata: Metadata = pageMeta(
-  "1.1 Number systems quiz · IGCSE Computer Science · Thread Academy",
+  "Number systems quiz · IGCSE Computer Science",
   "Test yourself on binary and denary: matching, gap fills, conversions and an exam-style question, marked as you go.",
   "/learn/cambridge-igcse/computer-science/number-systems/quiz",
 );

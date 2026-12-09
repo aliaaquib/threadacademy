@@ -2,6 +2,7 @@ import SiteFooter from "../SiteFooter";
 import { Lucide } from "../icons";
 import { LessonProgress } from "./Progress";
 import { CopyLink, NotesBar, NotesContents, NotesList, type NoteInfo, type SubTopicLink } from "./NotesChrome";
+import { LessonLd } from "../StructuredData";
 
 // A sub-topic's notes on one page: top bar, contents on the left, a header card, then one card per note.
 // shortcut: hand-written pages for now; the new CMS will store the same notes.
@@ -21,6 +22,7 @@ export function NotesPage({ id, subject, backHref, current, topic, minutes, note
 }) {
   return (
     <>
+      <LessonLd kind="notes" code={current.code} title={current.title} notesHref={current.href} />
       <NotesBar backHref={backHref} current={current} topic={topic} />
       <LessonProgress lesson={id}>
         <main id="main" className="notes">

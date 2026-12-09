@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/learn/cambridge-igcse/computer-science/binary-and-denary", "destination": "/learn/cambridge-igcse/computer-science/number-systems", "permanent": true }
+  ]
+}

@@ -9,7 +9,7 @@ import { NOTES, NumberSystemsNotes } from "./notes";
 // Notes for sub-topic 1.1 Number systems: Cambridge IGCSE Computer Science 0478 (2026–2028), 1.1 points 1, 2(a) and 2(b)(i).
 // shortcut: written without a teacher review yet; check every fact and mark scheme before launch.
 export const metadata: Metadata = pageMeta(
-  "1.1 Number systems · IGCSE Computer Science · Thread Academy",
+  "1.1 Number systems · IGCSE Computer Science",
   "Why computers use binary, and how to convert between binary and denary, with notes, instant checks and exam-style questions.",
   "/learn/cambridge-igcse/computer-science/number-systems",
 );

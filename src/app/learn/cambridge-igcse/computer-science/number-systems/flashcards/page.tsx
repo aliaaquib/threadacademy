@@ -8,7 +8,7 @@ import { NOTES, NumberSystemsNotes } from "../notes";
 // Flashcards for sub-topic 1.1 Number systems: Cambridge IGCSE Computer Science 0478 (2026–2028), 1.1 points 1, 2(a) and 2(b)(i).
 // shortcut: written without a teacher review yet; check every answer before launch.
 export const metadata: Metadata = pageMeta(
-  "1.1 Number systems flashcards · IGCSE Computer Science · Thread Academy",
+  "Number systems flashcards · IGCSE Computer Science",
   "Flip through binary and denary flashcards: key terms, place values and conversions, and mark the ones you're still learning.",
   "/learn/cambridge-igcse/computer-science/number-systems/flashcards",
 );

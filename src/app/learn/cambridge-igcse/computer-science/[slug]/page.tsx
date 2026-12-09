@@ -14,7 +14,7 @@ export const generateStaticParams = () => cmsSlugs(CS_COURSE);
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { data } = cmsSubtopic(CS_COURSE, (await params).slug);
-  return pageMeta(`${data.code} ${data.title} · IGCSE Computer Science · Thread Academy`, data.description, `${COURSE.href}/${data.slug}`);
+  return pageMeta(`${data.code} ${data.title} · IGCSE Computer Science`, data.description, `${COURSE.href}/${data.slug}`);
 }
 
 export default async function CmsNotesPage({ params }: Props) {
