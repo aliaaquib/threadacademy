@@ -7,6 +7,9 @@ export const SITE_NAME = "Thread Academy";
 // Public contact address: shown on the terms and privacy pages, and where note problem reports are emailed.
 export const CONTACT_EMAIL = "imaaquibali@gmail.com";
 
+// The CMS: the "Become a contributor" form sends requests to its /api/contribute endpoint. Override when testing locally.
+export const CMS_URL = process.env.NEXT_PUBLIC_CMS_URL ?? "https://cms.threadacademy.org";
+
 // Official social profiles. Leave a value empty until the account exists; filled ones show in the footer and in search data (Organization sameAs).
 export const SOCIAL_LINKS: { name: string; url: string }[] = [
   { name: "YouTube", url: "" },
