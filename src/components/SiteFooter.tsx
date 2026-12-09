@@ -5,7 +5,7 @@ import { Chevron } from "./icons";
 import { Silky, SilkyIcon } from "./Silky";
 import { TOOL_CATEGORIES } from "@/lib/teacherTools";
 import { subjectHref } from "@/lib/subjects";
-import { SOCIAL_LINKS } from "@/lib/site";
+import { SOCIAL_LINKS, soonHref } from "@/lib/site";
 
 type Column = { title: string; links: string[]; more?: string };
 
@@ -22,7 +22,7 @@ const SUBJECT_GROUPS: Column[] = [
   { title: "Business and humanities", links: ["Economics", "Business Studies", "Accounting", "Geography", "History", "English Language", "Sociology"], more: "business and humanities subjects" },
 ];
 
-// Links that have a page so far; the rest go to "#", which shows the Coming soon notice.
+// Links that have a page so far; the rest go to the Coming soon page (soonHref).
 const PAGES: Record<string, string> = { Terms: "/terms", Privacy: "/privacy", Cookies: "/privacy#cookies" };
 const SUBJECT_NAMES = new Set(SUBJECT_GROUPS.flatMap((g) => g.links));
 
@@ -39,7 +39,7 @@ function LinkColumn({ c }: { c: Column }) {
       </button>
       <div className="footer-col" id={id}>
         {c.links.map((l) => (
-          <a href={PAGES[l] ?? (SUBJECT_NAMES.has(l) ? subjectHref(l) : "#")} key={l}>{l}</a>
+          <a href={PAGES[l] ?? (SUBJECT_NAMES.has(l) ? subjectHref(l) : soonHref(l))} key={l}>{l}</a>
         ))}
         {c.more && (
           <a href="/subjects" aria-label={`See all ${c.more}`}>See all ›</a>

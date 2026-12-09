@@ -7,6 +7,7 @@ import { beingWritten, writingNote } from "@/lib/writing";
 import { ArrowDown, Chevron, Lucide, SearchIcon } from "./icons";
 import AccountPrompt, { type AccountAsk } from "./AccountPrompt";
 import ContributeDialog from "./ContributeDialog";
+import { soonHref } from "@/lib/site";
 
 // shortcut: only Cambridge IGCSE is live; add other board/level ids here as their lessons are ready.
 const LIVE: Record<string, string[]> = { caie: ["igcse"] };
@@ -209,7 +210,7 @@ export default function SubjectFinder() {
                 return (
                   <li key={x.name}>
                     <a
-                      href={x.href ?? "#"}
+                      href={x.href ?? soonHref(x.name)}
                       className="subject-card"
                       style={{ "--tint": st.tint } as React.CSSProperties}
                       aria-disabled={ready ? undefined : "true"}

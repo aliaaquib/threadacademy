@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-// Where every link without a page yet lands (see components/ComingSoon.tsx); same look as the 404 page.
+// Where every link without a page yet lands (soonHref in lib/site.ts); same look as the 404 page.
 export default function ComingSoonPage() {
   return (
     <>

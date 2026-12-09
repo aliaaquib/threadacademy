@@ -10,6 +10,9 @@ export const CONTACT_EMAIL = "imaaquibali@gmail.com";
 // The CMS: the "Become a contributor" form sends requests to its /api/contribute endpoint. Override when testing locally.
 export const CMS_URL = process.env.NEXT_PUBLIC_CMS_URL ?? "https://cms.threadacademy.org";
 
+// Where a link to something not built yet goes: the Coming soon page, named after it.
+export const soonHref = (name: string) => `/coming-soon?name=${encodeURIComponent(name)}`;
+
 // Official social profiles. Leave a value empty until the account exists; filled ones show in the footer and in search data (Organization sameAs).
 export const SOCIAL_LINKS: { name: string; url: string }[] = [
   { name: "YouTube", url: "" },

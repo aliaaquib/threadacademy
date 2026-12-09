@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Silky, SilkyIcon } from "./Silky";
 import { Lucide } from "./icons";
+import { soonHref } from "@/lib/site";
 
 // Cognito's layout: logo only at the top, one centred card with Silky peeking over its corner,
 // and a link to the other page under the form.
@@ -56,7 +57,7 @@ export default function AuthForm({ mode }: { mode: "signin" | "signup" }) {
             <label>
               <span className="auth-label-row">
                 Password
-                {!signup && <a href="#" className="auth-small-link">Forgot password?</a>}
+                {!signup && <a href={soonHref("Password reset")} className="auth-small-link">Forgot password?</a>}
               </span>
               <span className="auth-password">
                 <input

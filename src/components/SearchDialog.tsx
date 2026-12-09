@@ -76,7 +76,6 @@ export default function SearchDialog({ open, onClose, items, popular }: Props) {
             <li key={r.kind + r.name} id={`search-result-${i}`} role="option" aria-selected={i === active}>
               <a
                 href={r.href}
-                data-soon={r.name}
                 className={`mega-subject${i === active ? " is-active" : ""}`}
                 style={{ "--tint": r.tint } as React.CSSProperties}
                 onMouseEnter={() => setActive(i)}

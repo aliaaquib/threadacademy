@@ -8,6 +8,7 @@ import { TOOL_CATEGORIES, TOOL_COUNT } from "@/lib/teacherTools";
 import { LIVE_SUBJECTS, POPULAR, SUBJECTS, subjectHref } from "@/lib/subjects";
 import { WRITING_SUBJECTS } from "@/lib/writing";
 import ContributeDialog from "./ContributeDialog";
+import { soonHref } from "@/lib/site";
 
 type MenuId = "course" | "features" | "tools" | null;
 
@@ -39,8 +40,8 @@ const FEATURE_GROUPS = [
 // Same icon + tint as each item's row in the menus, so search rows look identical.
 const SEARCH_ITEMS: SearchItem[] = [
   ...SUBJECTS.map((x) => ({ name: x.name, kind: "Subject", href: subjectHref(x.name), tint: x.tint, icon: x.icon })),
-  ...FEATURE_GROUPS.flatMap((g) => g.items).map((f) => ({ name: f.name, kind: "Feature", href: "#", tint: f.tint, icon: <FeatureIcon name={f.icon} /> })),
-  ...TOOL_CATEGORIES.flatMap((c) => c.tools).map((t) => ({ name: t.name, kind: "Teacher tool", href: "#", tint: t.tint, icon: <FeatureIcon name={t.icon} />, ai: t.ai })),
+  ...FEATURE_GROUPS.flatMap((g) => g.items).map((f) => ({ name: f.name, kind: "Feature", href: soonHref(f.name), tint: f.tint, icon: <FeatureIcon name={f.icon} /> })),
+  ...TOOL_CATEGORIES.flatMap((c) => c.tools).map((t) => ({ name: t.name, kind: "Teacher tool", href: soonHref(t.name), tint: t.tint, icon: <FeatureIcon name={t.icon} />, ai: t.ai })),
 ];
 // Empty search shows the same Popular list as the Subjects menu.
 const SEARCH_POPULAR = POPULAR.map((n) => SEARCH_ITEMS.find((i) => i.kind === "Subject" && i.name === n)!);
@@ -162,7 +163,7 @@ export default function SiteHeader() {
                 <div className="mega-subjects" key={g.title}>
                   <small>{g.title}</small>
                   {g.items.map((f) => (
-                    <a href="#" className="mega-subject" key={f.name} style={{ "--tint": f.tint } as React.CSSProperties}>
+                    <a href={soonHref(f.name)} className="mega-subject" key={f.name} style={{ "--tint": f.tint } as React.CSSProperties}>
                       <i aria-hidden="true"><FeatureIcon name={f.icon} /></i>
                       <span>{f.name}</span>
                       <Chevron />
@@ -202,13 +203,13 @@ export default function SiteHeader() {
                     <Chevron />
                   </button>
                 ))}
-                <a href="#" className="tools-all" data-soon="Teacher tools">All {TOOL_COUNT} tools →</a>
+                <a href={soonHref("Teacher tools")} className="tools-all">All {TOOL_COUNT} tools →</a>
               </div>
               <div className="mega-subjects">
                 <small>{activeTools.name}</small>
                 <div className="tools-grid">
                   {activeTools.tools.map((t) => (
-                    <a href="#" className="mega-subject" key={t.name} style={{ "--tint": t.tint } as React.CSSProperties}>
+                    <a href={soonHref(t.name)} className="mega-subject" key={t.name} style={{ "--tint": t.tint } as React.CSSProperties}>
                       <i aria-hidden="true"><FeatureIcon name={t.icon} /></i>
                       <span>
                         {t.name}
@@ -223,7 +224,7 @@ export default function SiteHeader() {
           </div>
 
           {LINKS.map((l) => (
-            <a href="#" className="nav-item" key={l}>{l}</a>
+            <a href={soonHref(l)} className="nav-item" key={l}>{l}</a>
           ))}
 
         </nav>
@@ -286,17 +287,17 @@ export default function SiteHeader() {
         <details>
           <summary>Features</summary>
           {FEATURE_GROUPS.flatMap((g) => g.items).map((f) => (
-            <a href="#" key={f.name}>{f.name}</a>
+            <a href={soonHref(f.name)} key={f.name}>{f.name}</a>
           ))}
         </details>
         <details>
           <summary>Teacher Tool</summary>
           {TOOL_CATEGORIES.map((c) => (
-            <a href="#" key={c.name}>{c.name}</a>
+            <a href={soonHref(c.name)} key={c.name}>{c.name}</a>
           ))}
         </details>
         {LINKS.map((l) => (
-          <a href="#" className="mobile-link" key={l}>{l}</a>
+          <a href={soonHref(l)} className="mobile-link" key={l}>{l}</a>
         ))}
       </div>
       <ContributeDialog subject={contribute} onClose={() => setContribute(null)} />
