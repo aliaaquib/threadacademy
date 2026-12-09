@@ -38,7 +38,7 @@ const FEATURE_GROUPS = [
 
 // Same icon + tint as each item's row in the menus, so search rows look identical.
 const SEARCH_ITEMS: SearchItem[] = [
-  ...SUBJECTS.map((x) => ({ name: x.name, kind: "Subject", href: "#", tint: x.tint, icon: x.icon })),
+  ...SUBJECTS.map((x) => ({ name: x.name, kind: "Subject", href: "/subjects", tint: x.tint, icon: x.icon })),
   ...FEATURE_GROUPS.flatMap((g) => g.items).map((f) => ({ name: f.name, kind: "Feature", href: "#", tint: f.tint, icon: <FeatureIcon name={f.icon} /> })),
   ...TOOL_CATEGORIES.flatMap((c) => c.tools).map((t) => ({ name: t.name, kind: "Teacher tool", href: "#", tint: t.tint, icon: <FeatureIcon name={t.icon} />, ai: t.ai })),
 ];
@@ -202,7 +202,7 @@ export default function SiteHeader() {
                     <Chevron />
                   </button>
                 ))}
-                <a href="#" className="tools-all">All {TOOL_COUNT} tools →</a>
+                <a href="#" className="tools-all" data-soon="Teacher tools">All {TOOL_COUNT} tools →</a>
               </div>
               <div className="mega-subjects">
                 <small>{activeTools.name}</small>

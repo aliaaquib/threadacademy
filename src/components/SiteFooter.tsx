@@ -20,8 +20,9 @@ const SUBJECT_GROUPS: Column[] = [
   { title: "Business and humanities", links: ["Economics", "Business Studies", "Accounting", "Geography", "History", "English Language", "Sociology"], more: "business and humanities subjects" },
 ];
 
-// Links that have a page so far; the rest still go to "#".
+// Links that have a page so far; the rest go to "#", which shows the Coming soon notice.
 const PAGES: Record<string, string> = { Terms: "/terms", Privacy: "/privacy", Cookies: "/privacy#cookies" };
+const SUBJECT_NAMES = new Set(SUBJECT_GROUPS.flatMap((g) => g.links));
 
 // Desktop and tablet show every column open with a plain heading; phones show the button and fold each column (Cognito's footer).
 function LinkColumn({ c }: { c: Column }) {
@@ -36,10 +37,10 @@ function LinkColumn({ c }: { c: Column }) {
       </button>
       <div className="footer-col" id={id}>
         {c.links.map((l) => (
-          <a href={PAGES[l] ?? "#"} key={l}>{l}</a>
+          <a href={PAGES[l] ?? (SUBJECT_NAMES.has(l) ? "/subjects" : "#")} key={l}>{l}</a>
         ))}
         {c.more && (
-          <a href="#" aria-label={`See all ${c.more}`}>See all ›</a>
+          <a href="/subjects" aria-label={`See all ${c.more}`}>See all ›</a>
         )}
       </div>
     </nav>
@@ -51,7 +52,7 @@ export default function SiteFooter() {
     <footer className="site-footer">
       <div className="footer-card">
         <div className="footer-brand">
-          <a href="#" className="footer-logo" aria-label="Thread Academy home">
+          <a href="/" className="footer-logo" aria-label="Thread Academy home">
             <SilkyIcon size={32} />
             <span className="wordmark">Thread <b>Academy</b></span>
           </a>

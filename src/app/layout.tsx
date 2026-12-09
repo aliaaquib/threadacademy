@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { Nunito, Petrona } from "next/font/google";
 import "./globals.css";
+import ComingSoon from "@/components/ComingSoon";
 import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 
 // Same pairing as cognito.org: Petrona for headings, Nunito (variable, every weight) for everything else.
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
         {children}
+        <ComingSoon />
         <Analytics />
       </body>
     </html>

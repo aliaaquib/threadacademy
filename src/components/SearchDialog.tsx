@@ -41,8 +41,8 @@ export default function SearchDialog({ open, onClose, items, popular }: Props) {
       setActive((a) => (a + step + results.length) % results.length);
     } else if (e.key === "Enter" && results[active]) {
       e.preventDefault();
-      window.location.href = results[active].href;
-      onClose();
+      // A click, so links without a page yet show the Coming soon notice too.
+      document.querySelector<HTMLAnchorElement>(`#search-result-${active} a`)?.click();
     }
   };
 
@@ -76,6 +76,7 @@ export default function SearchDialog({ open, onClose, items, popular }: Props) {
             <li key={r.kind + r.name} id={`search-result-${i}`} role="option" aria-selected={i === active}>
               <a
                 href={r.href}
+                data-soon={r.name}
                 className={`mega-subject${i === active ? " is-active" : ""}`}
                 style={{ "--tint": r.tint } as React.CSSProperties}
                 onMouseEnter={() => setActive(i)}
