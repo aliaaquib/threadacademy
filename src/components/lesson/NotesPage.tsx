@@ -1,3 +1,5 @@
+import { authorHref } from "@/lib/authors";
+import { COURSE } from "@/lib/courses/igcseComputerScience";
 import SiteFooter from "../SiteFooter";
 import { Lucide } from "../icons";
 import { LessonProgress } from "./Progress";
@@ -52,6 +54,8 @@ export function NotesPage({ id, subject, backHref, current, topic, minutes, note
                 <div className="notes-head-foot">
                   <span className="notes-time">
                     <Lucide name="timer" size={18} /> {minutes} min
+                    <span aria-hidden="true">·</span>
+                    <a href={authorHref(COURSE.author)} rel="author" className="notes-author">By {COURSE.author.name}</a>
                   </span>
                   <CopyLink />
                 </div>

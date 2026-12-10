@@ -29,6 +29,9 @@ export type CmsSubtopic = {
 const ALL = CMS as unknown as CmsSubtopic[];
 export const CS_COURSE = "cambridge-igcse/computer-science";
 
+// Reading time of a course's CMS lessons, in minutes.
+export const cmsMinutes = (course: string) => ALL.filter((s) => s.course === course).reduce((t, s) => t + s.minutes, 0);
+
 export const cmsSlugs = (course: string) => ALL.filter((s) => s.course === course).map((s) => ({ slug: s.slug }));
 
 // The sub-topic, where it sits in the course, and what comes after it.

@@ -1,3 +1,4 @@
+import { AAQUIB_ALI } from "@/lib/authors";
 import CMS from "@/content/cms-index.json";
 
 // Cambridge IGCSE Computer Science 0478 (exams 2026–2028): topic and sub-topic titles from the syllabus.
@@ -14,8 +15,8 @@ export const COURSE = {
   code: "0478",
   board: "Cambridge IGCSE",
   title: "Computer Science",
-  // Shown on the course card, where each subject names its teacher.
-  teacher: "Mr. Aaquib Ali",
+  // Shown on the course card and lessons, linking to their author page.
+  author: AAQUIB_ALI,
   href: BASE,
   intro:
     "Study any part of Cambridge IGCSE Computer Science (0478) with short lessons, instant checks, worked examples and exam-style questions. Everything follows the 2026–2028 syllabus, so you only learn what you need to know.",

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { COURSE, FAQS, PAPERS, type Topic } from "@/lib/courses/igcseComputerScience";
 import { Chevron, SearchIcon } from "./icons";
+import { authorHref } from "@/lib/authors";
 import KeyTermsList from "./KeyTermsList";
 
 export type CourseMode = "notes" | "quiz" | "flashcards" | "key-terms";
@@ -55,10 +56,10 @@ export default function CourseNotes({ mode = "notes" }: { mode?: CourseMode }) {
         <span className="course-icon" aria-hidden="true">›_</span>
         {/* The visible heading is short; the hidden words make each tab's H1 unique for search engines. */}
         <h1><span className="sr-only">{COURSE.board} </span>{COURSE.title}<span className="sr-only"> ({COURSE.code}) {({ notes: "notes", quiz: "quizzes", flashcards: "flashcards", "key-terms": "key terms" } as const)[mode]}</span></h1>
-        <p className="course-teacher">
+        <a className="course-teacher" href={authorHref(COURSE.author)} rel="author">
           <small>Written by</small>
-          <b>{COURSE.teacher}</b>
-        </p>
+          <b>{COURSE.author.name}</b>
+        </a>
       </header>
 
       <nav className="course-tabs" aria-label="Study modes">

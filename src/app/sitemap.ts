@@ -12,6 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${COURSE.href}/${slug}/quiz`,
     `${COURSE.href}/${slug}/flashcards`,
   ]);
-  const paths = ["/", "/subjects", COURSE.href, `${COURSE.href}/key-terms`, `${COURSE.href}/quiz`, `${COURSE.href}/flashcards`, ...lessons, "/contribute", "/privacy", "/terms"];
+  const paths = ["/", "/subjects", COURSE.href, `${COURSE.href}/key-terms`, `${COURSE.href}/quiz`, `${COURSE.href}/flashcards`, ...lessons, "/contribute", "/authors/aaquib-ali", "/privacy", "/terms"];
   return paths.map((p) => ({ url: p === "/" ? SITE_URL : `${SITE_URL}${p}` }));
 }
