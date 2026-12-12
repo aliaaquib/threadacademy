@@ -522,6 +522,9 @@ img { display: block; max-width: 100%; height: auto; }
 .footer-brand .wordmark b { color: var(--lime); }
 .footer-brand p { font-size: var(--fs-sm); line-height: 1.7; }
 .footer-brand small { font-size: var(--fs-2xs); color: #a8a8a8; }
+.footer-brand small + small { margin-top: -12px; }
+.footer-brand small a { color: #fff; font-weight: 700; text-underline-offset: 3px; }
+.footer-brand small a:hover { color: var(--lime); }
 .footer-silky { margin-top: auto; padding-top: 32px; opacity: .9; }
 .footer-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
 .footer-row + .footer-row { margin-top: 40px; padding-top: 40px; border-top: 1px solid rgb(255 255 255 / .1); }
@@ -1064,16 +1067,38 @@ a.next-up:hover { transform: translateY(2px); box-shadow: 0 4px 0 var(--ink); }
 .notes-list .note-num { flex: none; }
 .notes-head-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
 .notes-author { color: inherit; text-decoration: none; }
-.author-page { display: grid; gap: 14px; width: min(100% - 48px, 720px); margin: 0 auto; padding: 64px 0 96px; }
-.author-page .card-tag { position: static; justify-self: start; }
-.author-page h1 { font-size: var(--fs-h2); line-height: 1.1; }
-.author-page h2 { margin-top: 24px; font-size: var(--fs-h3, 24px); }
-.author-page p { margin: 0; font-size: var(--fs-body); line-height: 1.6; color: var(--text); }
-.author-page .author-role { font-weight: 700; color: var(--muted); }
-.author-course { display: grid; gap: 4px; padding: 18px 22px; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--card); box-shadow: 0 5px 0 var(--line); color: var(--ink); text-decoration: none; }
-.author-course small { font-size: var(--fs-xs); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--lime-ink); }
-.author-course b { font: 500 26px var(--font-display, serif); }
-.author-course:hover b { text-decoration: underline; text-underline-offset: 4px; }
+/* Teacher page: white, small system-font text in a narrow column, like a personal site. Sizes and colours are its own on purpose. */
+body:has(.author-page) { --cream: #fff; }
+.author-page { width: min(100% - 48px, 560px); margin: 0 auto; padding: 96px 0 64px; font: 400 15px/1.625 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: #4b5563; }
+.author-page p + p { margin-top: 20px; }
+.author-page h2 { margin: 40px 0 8px; font-family: inherit; font-size: 15px; font-weight: 600; line-height: 24px; letter-spacing: normal; color: #171717; }
+.author-list { margin: 0; padding: 0; list-style: none; }
+.author-list li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px dashed #e5e5e5; }
+.author-list li:last-child { border-bottom: 0; }
+.author-list b { display: block; font-weight: 500; color: #171717; }
+.author-list a { color: #374151; text-decoration: none; }
+.author-list a:hover { color: #171717; text-decoration: underline; text-underline-offset: 3px; }
+.author-list small { flex: none; font-size: 14px; line-height: 24px; color: #737373; }
+.author-top { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+.author-photo { display: grid; place-items: center; flex: none; width: 60px; height: 60px; border-radius: 15px; background: #f5f5f5; object-fit: cover; font-size: 20px; color: #171717; }
+.author-top h1 { font-family: inherit; font-size: 28px; font-weight: 600; line-height: 34px; letter-spacing: -.02em; color: #171717; }
+.author-top p { line-height: 24px; color: #737373; }
+.author-socials { display: flex; gap: 12px; margin-left: auto; }
+.author-social { position: relative; display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 0 0 2px rgb(23 23 23 / .06); color: #171717; }
+.author-social::after { content: ""; position: absolute; inset: -6px; } /* bigger area to tap */
+.author-social svg { width: 14px; height: 14px; }
+.author-social:hover { background: #f5f5f5; }
+.author-social.is-website { background: #c2185b; color: #fff; } /* the accent colour of aaquibali.com */
+.author-social.is-website:hover { background: #97124a; }
+.author-social.is-linkedin { background: #0a66c2; color: #fff; }
+.author-social.is-linkedin:hover { background: #004182; }
+.author-link { --hl: rgb(191 219 254 / .6); margin: 0 -.05em; padding: 0 .15em; background: linear-gradient(transparent 10%, var(--hl) 10%); color: #374151; text-decoration: none; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.author-link:nth-of-type(3n + 2) { --hl: rgb(254 215 170 / .6); }
+.author-link:nth-of-type(3n) { --hl: rgb(239 71 111 / .22); }
+.author-link:hover { color: #171717; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 480px) {
+  .author-page { padding-top: 48px; }
+}
 .notes-time { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--cream); font-size: 14px; font-weight: 600; color: var(--ink); }
 .notes-copy { display: grid; place-items: center; min-width: 40px; height: 40px; padding: 0 8px; border: 0; border-radius: 10px; background: none; font: 700 var(--fs-sm) var(--font-body), sans-serif; color: var(--muted); cursor: pointer; }
 .notes-copy:hover { background: var(--cream-2); color: var(--ink); }

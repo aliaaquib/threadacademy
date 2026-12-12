@@ -7,6 +7,15 @@ export function SearchIcon() {
   );
 }
 
+export function LinkedInIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <circle cx="5" cy="5" r="2.2" />
+      <path d="M3.2 9h3.6v12H3.2zM9.2 9h3.4v1.7c.6-1.1 1.9-2 3.8-2 3.4 0 4.6 2.1 4.6 5.5V21h-3.6v-6.2c0-1.8-.5-2.900-2-2.9-1.7 0-2.6 1.2-2.6 3V21H9.2z" />
+    </svg>
+  );
+}
+
 export function Chevron() {
   return (
     <svg className="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">

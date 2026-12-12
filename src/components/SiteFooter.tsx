@@ -5,6 +5,7 @@ import { Chevron } from "./icons";
 import { Silky, SilkyIcon } from "./Silky";
 import { TOOL_CATEGORIES } from "@/lib/teacherTools";
 import { subjectHref } from "@/lib/subjects";
+import { AAQUIB_ALI, plainName } from "@/lib/authors";
 import { SOCIAL_LINKS, soonHref } from "@/lib/site";
 
 type Column = { title: string; links: string[]; more?: string };
@@ -67,6 +68,12 @@ export default function SiteFooter() {
             </nav>
           )}
           <small>© 2026 Thread Academy. All rights reserved.</small>
+          <small>
+            Developed by{" "}
+            <a href={AAQUIB_ALI.website} target="_blank" rel="noopener">
+              {plainName(AAQUIB_ALI)}
+            </a>
+          </small>
           <div className="footer-silky" aria-hidden="true">
             <Silky width={150} />
           </div>

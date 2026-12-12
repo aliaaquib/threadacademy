@@ -1,7 +1,7 @@
 import { SITE_NAME, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
 import { courseInfoAt } from "@/lib/courses/info";
 import type { Course, CourseInfo } from "@/lib/courses/types";
-import { authorHref, type Author } from "@/lib/authors";
+import { authorHref, plainName, type Author } from "@/lib/authors";
 
 // schema.org data for search engines; "<" is escaped so lesson text can't close the script tag.
 export function JsonLd({ data }: { data: object }) {
@@ -11,13 +11,13 @@ export function JsonLd({ data }: { data: object }) {
 const abs = (path: string) => (path === "/" ? SITE_URL : SITE_URL + path);
 const courseName = (c: CourseInfo) => `${c.board} ${c.title}`;
 const PROVIDER = { "@type": "Organization", name: SITE_NAME, url: SITE_URL };
-const person = (a: Author) => ({ "@type": "Person", name: a.name.replace(/^Mr\.\s*/, ""), url: abs(authorHref(a)), jobTitle: a.role });
+const person = (a: Author) => ({ "@type": "Person", name: plainName(a), url: abs(authorHref(a)), jobTitle: a.role, ...(a.photo && { image: abs(a.photo) }), sameAs: [a.linkedin, a.website].filter(Boolean) });
 
 export const AuthorLd = ({ author }: { author: Author }) => (
   <JsonLd
     data={[
-      { "@context": "https://schema.org", "@type": "ProfilePage", url: abs(authorHref(author)), mainEntity: { ...person(author), description: author.bio.join(" "), worksFor: PROVIDER } },
-      breadcrumbs([["Home", "/"], [author.name, authorHref(author)]]),
+      { "@context": "https://schema.org", "@type": "ProfilePage", url: abs(authorHref(author)), mainEntity: { ...person(author), description: author.summary, worksFor: [PROVIDER, { "@type": "EducationalOrganization", name: author.school }] } },
+      breadcrumbs([["Home", "/"], [plainName(author), authorHref(author)]]),
     ]}
   />
 );
