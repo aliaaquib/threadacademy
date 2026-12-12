@@ -13,7 +13,7 @@ export function NotesPage({ id, subject, backHref, current, topic, minutes, note
   subject: string;
   backHref: string;
   current: SubTopicLink;
-  topic: { n: number; title: string; subtopics: SubTopicLink[] };
+  topic: { n: number; stage?: string; title: string; subtopics: SubTopicLink[] };
   minutes: number;
   notes: NoteInfo[];
   quizHref?: string;
@@ -47,7 +47,7 @@ export function NotesPage({ id, subject, backHref, current, topic, minutes, note
             </aside>
             <div className="notes-main">
               <header className="notes-head">
-                <p className="card-tag"><a href={backHref} className="card-tag-link">{course.level} {subject}</a></p>
+                <p className="card-tag"><a href={backHref} className="card-tag-link">{topic.stage ?? course.level} {subject}</a></p>
                 <h1>
                   {current.code} - {current.title}
                 </h1>

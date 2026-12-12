@@ -36,7 +36,7 @@ export default function CourseNotes({ course, mode = "notes" }: { course: Course
 
   const q = query.trim().toLowerCase();
   const matches = (t: Topic) =>
-    !q || `topic ${t.n} ${t.title}`.toLowerCase().includes(q) || t.subtopics.some((s) => `${s.code} ${s.title} ${(s.lessons ?? []).map((l) => l.title).join(" ")}`.toLowerCase().includes(q));
+    !q || `${course.topicWord ?? "topic"} ${t.no ?? t.n} ${t.title}`.toLowerCase().includes(q) || t.subtopics.some((s) => `${s.no ?? s.code} ${s.title} ${(s.lessons ?? []).map((l) => l.title).join(" ")}`.toLowerCase().includes(q));
   const allTopics = course.papers.flatMap((p) => p.topics);
   const allOpen = allTopics.every((t) => open.has(t.n));
 
@@ -113,13 +113,13 @@ export default function CourseNotes({ course, mode = "notes" }: { course: Course
                     <button type="button" className="topic-row" aria-expanded={expanded} aria-controls={`topic-${t.n}`} onClick={() => toggle(t.n)}>
                       <Chevron />
                       <span>
-                        <b>Topic {t.n}</b> - {t.title}
+                        <b>{course.topicWord ?? "Topic"} {t.no ?? t.n}</b> - {t.title}
                       </span>
                     </button>
                     <ul className="subtopics" id={`topic-${t.n}`} hidden={!expanded} style={{ "--cols": t.subtopics.length > 4 ? 2 : t.subtopics.length } as React.CSSProperties}>
                       {t.subtopics.map((s) => {
                         const first = s.lessons?.find((l) => l.href);
-                        const name = `${s.code} - ${s.title}`;
+                        const name = `${s.no ?? s.code} - ${s.title}`;
                         return (
                           <li key={s.code}>
                             {first ? (

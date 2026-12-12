@@ -5,13 +5,13 @@ import type { Course, Topic } from "@/lib/courses/types";
 import { Chevron, SearchIcon } from "./icons";
 
 // Every key term in the course, gathered from the sub-topics, with a link to where each one is taught.
-type Where = { code: string; title: string; href?: string };
+type Where = { topic: number; code: string; title: string; href?: string };
 type Term = { term: string; def: string; where: Where[] };
 
 function collect(TOPICS: Topic[]): Term[] {
   const byName = new Map<string, Term>();
-  for (const s of TOPICS.flatMap((t) => t.subtopics)) {
-    const where = { code: s.code, title: s.title, href: s.lessons?.find((l) => l.href)?.href };
+  for (const { t, s } of TOPICS.flatMap((t) => t.subtopics.map((s) => ({ t, s })))) {
+    const where = { topic: t.n, code: t.stage ? `${t.stage} · ${s.no}` : s.code, title: s.title, href: s.lessons?.find((l) => l.href)?.href };
     for (const [term, def] of s.terms ?? []) {
       const key = term.toLowerCase();
       const found = byName.get(key);
@@ -21,7 +21,7 @@ function collect(TOPICS: Topic[]): Term[] {
   }
   return [...byName.values()].sort((a, b) => a.term.localeCompare(b.term));
 }
-const inTopic = (t: Term, n: string) => t.where.some((w) => w.code.split(".")[0] === n);
+const inTopic = (t: Term, n: string) => t.where.some((w) => String(w.topic) === n);
 const slug = (h: string) => `kt-${h.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`;
 
 export default function KeyTermsList({ course }: { course: Course }) {
@@ -112,7 +112,7 @@ export default function KeyTermsList({ course }: { course: Course }) {
             <option value="">All topics</option>
             {TERM_TOPICS.map((t) => (
               <option key={t.n} value={t.n}>
-                Topic {t.n} - {t.title}
+                {t.stage && `${t.stage} · `}{course.topicWord ?? "Topic"} {t.no ?? t.n} - {t.title}
               </option>
             ))}
           </select>

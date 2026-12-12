@@ -14,9 +14,9 @@ export const generateStaticParams = () => courseParams().flatMap((p) => cmsSlugs
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await params;
   const course = courseOf(p);
-  const { data } = cmsSubtopic(course, p.slug);
+  const { data, topic } = cmsSubtopic(course, p.slug);
   return pageMeta(
-    `${data.title} quiz · ${course.level} ${course.title}`,
+    `${data.title} quiz · ${course.level} ${course.title}${topic.stage ? ` ${topic.stage}` : ""}`,
     `Free ${data.title.toLowerCase()} quiz for ${course.board} ${course.title} (${course.code}). Quick practice questions, marked as you go, so you know what to revise next.`,
     `${course.href}/${data.slug}/quiz`,
   );
@@ -30,7 +30,7 @@ export default async function CmsQuizPage({ params }: Props) {
     <>
       <Quiz
         id={`${course.key}-${data.code}`}
-        title={`${course.level} ${course.title} ${data.code} ${data.title}`}
+        title={`${course.level} ${course.title} ${topic.stage ? `${topic.stage} ` : ""}${current.code} ${data.title}`}
         backHref={current.href ?? course.href}
         current={current}
         topic={topic}

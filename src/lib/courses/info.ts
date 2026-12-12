@@ -21,6 +21,7 @@ export const CS_INFO: CourseInfo = {
 export const COMPUTING_INFO: CourseInfo = {
   id: "cambridge-lower-secondary/computing",
   key: "ls-computing",
+  topicWord: "Unit",
   code: "0860",
   board: "Cambridge Lower Secondary",
   level: "Lower Secondary",

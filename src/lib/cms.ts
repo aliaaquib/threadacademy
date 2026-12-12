@@ -39,9 +39,9 @@ export function cmsSubtopic(course: Course, slug: string) {
   if (!data) throw new Error(`No CMS sub-topic "${slug}" in ${course.id}`);
   const topics = course.papers.flatMap((p) => p.topics);
   const topic = topics.find((t) => t.subtopics.some((s) => s.code === data.code))!;
-  const link = (s: (typeof topic.subtopics)[number]) => ({ code: s.code, title: s.title, href: s.lessons?.find((l) => l.href)?.href });
-  const subtopics = topic.subtopics.map(link);
-  const all = topics.flatMap((t) => t.subtopics).map(link);
-  const next = all[all.findIndex((s) => s.code === data.code) + 1];
-  return { data, topic: { n: topic.n, title: topic.title, subtopics }, current: subtopics.find((s) => s.code === data.code)!, next };
+  const link = (s: (typeof topic.subtopics)[number]) => ({ code: s.no ?? s.code, title: s.title, href: s.lessons?.find((l) => l.href)?.href });
+  const all = topics.flatMap((t) => t.subtopics);
+  const at = all.findIndex((s) => s.code === data.code);
+  const next = all[at + 1] && link(all[at + 1]);
+  return { data, topic: { n: topic.no ?? topic.n, stage: topic.stage, title: topic.title, subtopics: topic.subtopics.map(link) }, current: link(all[at]), next };
 }

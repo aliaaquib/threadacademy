@@ -1,5 +1,6 @@
 "use client";
 
+import { courseInfoAt } from "@/lib/courses/info";
 import { useEffect, useRef, useState } from "react";
 import { Chevron } from "../icons";
 
@@ -38,7 +39,7 @@ export function NotesBar({ backHref, backLabel = "Back to the course", current, 
   backHref: string;
   backLabel?: string;
   current: SubTopicLink;
-  topic: { n: number; title: string; subtopics: SubTopicLink[] };
+  topic: { n: number; stage?: string; title: string; subtopics: SubTopicLink[] };
   progress?: number;
   progressLabel?: string;
 }) {
@@ -93,7 +94,7 @@ export function NotesBar({ backHref, backLabel = "Back to the course", current, 
         {open && (
           <div className="notes-menu">
             <p className="notes-menu-topic">
-              <small>Topic {topic.n}</small>
+              <small>{topic.stage && `${topic.stage} · `}{courseInfoAt(backHref).topicWord ?? "Topic"} {topic.n}</small>
               {topic.title}
             </p>
             <ul>

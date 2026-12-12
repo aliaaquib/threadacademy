@@ -15,10 +15,10 @@ export const generateStaticParams = () => courseParams().flatMap((p) => cmsSlugs
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await params;
   const course = courseOf(p);
-  const { data } = cmsSubtopic(course, p.slug);
+  const { data, topic, current } = cmsSubtopic(course, p.slug);
   // Short CMS descriptions get the course context added, so search snippets aren't thin.
   const description = data.description.length < 110 ? `${data.description} Free ${course.level} ${course.title} (${course.code}) notes with instant checks${data.notes.exam?.length ? " and exam-style questions" : ", a quiz and flashcards"}.` : data.description;
-  return pageMeta(`${data.code} ${data.title} · ${course.level} ${course.title}`, description, `${course.href}/${data.slug}`);
+  return pageMeta(`${current.code} ${data.title} · ${course.level} ${course.title}${topic.stage ? ` ${topic.stage}` : ""}`, description, `${course.href}/${data.slug}`);
 }
 
 export default async function CmsNotesPage({ params }: Props) {
@@ -26,7 +26,7 @@ export default async function CmsNotesPage({ params }: Props) {
   const course = courseOf(p);
   const { data, topic, current, next } = cmsSubtopic(course, p.slug);
   const { recall, notes, exam, summary } = data.notes;
-  const title = `${course.level} ${course.title} ${data.code} ${data.title}`;
+  const title = `${course.level} ${course.title} ${topic.stage ? `${topic.stage} ` : ""}${current.code} ${data.title}`;
   return (
     <NotesPage
       id={`${course.key}-${data.slug}`}
