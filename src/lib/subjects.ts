@@ -1,5 +1,6 @@
 export const SUBJECTS = [
   { name: "Computer Science", icon: "›_", tint: "#eef7cf" },
+  { name: "Computing", icon: "</>", tint: "#e0f5ee" },
   { name: "Mathematics", icon: "÷", tint: "#e7f0fb" },
   { name: "Physics", icon: "λ", tint: "#efebfb" },
   { name: "Chemistry", icon: "⌬", tint: "#fbeee3" },
@@ -17,9 +18,9 @@ export const SUBJECTS = [
 ];
 
 // shortcut: only these subjects are open; the rest stay listed but disabled. Add names as their lessons are ready.
-export const LIVE_SUBJECTS = ["Computer Science"];
+export const LIVE_SUBJECTS = ["Computer Science", "Computing"];
 // Where a live subject's links go; any other subject links to /subjects.
-export const SUBJECT_HREF: Record<string, string> = { "Computer Science": "/learn/cambridge-igcse/computer-science" };
+export const SUBJECT_HREF: Record<string, string> = { "Computer Science": "/learn/cambridge-igcse/computer-science", Computing: "/learn/cambridge-lower-secondary/computing" };
 export const subjectHref = (name: string) => SUBJECT_HREF[name] ?? "/subjects";
 
 export const POPULAR = ["Computer Science", "Mathematics", "Physics", "Chemistry", "Biology", "Economics"];

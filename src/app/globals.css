@@ -683,6 +683,7 @@ a.course-tab:hover { background: var(--cream-2); color: var(--ink); }
 .topic.is-open .topic-row:hover { background: none; }
 .subtopics { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); margin: 0; padding: 0 0 12px 40px; list-style: none; }
 .subtopics > li + li { border-left: 1px solid var(--line); }
+.subtopics[style*="--cols:2"] > li:nth-child(odd) { border-left: 0; }
 .sub-link { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; height: 100%; padding: 12px 28px 16px; color: var(--ink); text-decoration: none; }
 a.sub-link:hover .sub-name { text-decoration: underline; text-underline-offset: 3px; }
 .sub-name { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--fs-lead); font-weight: 500; }
@@ -711,7 +712,9 @@ a.sub-link:hover .sub-name { text-decoration: underline; text-underline-offset: 
 
 /* lesson */
 .lesson { max-width: 780px; margin: 0 auto; padding: 28px 24px 0; }
+.code-block { margin: 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--cream); overflow-x: auto; line-height: 1.65; }
 .lesson code, .notes code { padding: 1px 6px; border-radius: 6px; background: var(--cream-2); font: 700 .92em ui-monospace, Menlo, monospace; color: var(--ink); }
+.lesson .code-block code, .notes .code-block code { padding: 0; background: none; white-space: pre; }
 .lesson-body { display: grid; gap: 56px; margin-top: 48px; }
 .lesson-body h2 { font-size: 28px; line-height: 1.1; }
 .lesson-body p { line-height: 1.7; color: var(--text); }

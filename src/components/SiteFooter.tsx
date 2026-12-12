@@ -18,7 +18,7 @@ const TOP: Column[] = [
 
 const SUBJECT_GROUPS: Column[] = [
   { title: "Sciences", links: ["Biology", "Chemistry", "Physics", "Psychology"], more: "science subjects" },
-  { title: "Maths and computing", links: ["Mathematics", "Computer Science", "ICT", "Design and Technology"], more: "maths and computing subjects" },
+  { title: "Maths and computing", links: ["Mathematics", "Computer Science", "Computing", "ICT", "Design and Technology"], more: "maths and computing subjects" },
   { title: "Business and humanities", links: ["Economics", "Business Studies", "Accounting", "Geography", "History", "English Language", "Sociology"], more: "business and humanities subjects" },
 ];
 

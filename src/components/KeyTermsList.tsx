@@ -1,15 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { COURSE, PAPERS } from "@/lib/courses/igcseComputerScience";
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { Course, Topic } from "@/lib/courses/types";
 import { Chevron, SearchIcon } from "./icons";
 
 // Every key term in the course, gathered from the sub-topics, with a link to where each one is taught.
 type Where = { code: string; title: string; href?: string };
 type Term = { term: string; def: string; where: Where[] };
 
-const TOPICS = PAPERS.flatMap((p) => p.topics);
-const TERMS: Term[] = (() => {
+function collect(TOPICS: Topic[]): Term[] {
   const byName = new Map<string, Term>();
   for (const s of TOPICS.flatMap((t) => t.subtopics)) {
     const where = { code: s.code, title: s.title, href: s.lessons?.find((l) => l.href)?.href };
@@ -21,13 +20,15 @@ const TERMS: Term[] = (() => {
     }
   }
   return [...byName.values()].sort((a, b) => a.term.localeCompare(b.term));
-})();
+}
 const inTopic = (t: Term, n: string) => t.where.some((w) => w.code.split(".")[0] === n);
 const slug = (h: string) => `kt-${h.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`;
-// Only topics that have terms go in the filter.
-const TERM_TOPICS = TOPICS.filter((t) => TERMS.some((x) => inTopic(x, String(t.n))));
 
-export default function KeyTermsList() {
+export default function KeyTermsList({ course }: { course: Course }) {
+  const topics = useMemo(() => course.papers.flatMap((p) => p.topics), [course]);
+  const TERMS = useMemo(() => collect(topics), [topics]);
+  // Only topics that have terms go in the filter.
+  const TERM_TOPICS = topics.filter((t) => TERMS.some((x) => inTopic(x, String(t.n))));
   const [query, setQuery] = useState("");
   const [topic, setTopic] = useState("");
   const [group, setGroup] = useState<"az" | "topic">("az");
@@ -167,7 +168,7 @@ export default function KeyTermsList() {
       )}
 
       <h2 className="kt-print-title">
-        {COURSE.board} {COURSE.title} ({COURSE.code}) key terms
+        {course.board} {course.title} ({course.code}) key terms
       </h2>
       {testing && heads.length > 0 && <p className="kt-test-hint">Try to recall each definition, then tap it to check.</p>}
       {heads.length > 0 && (

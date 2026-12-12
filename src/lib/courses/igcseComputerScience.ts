@@ -1,26 +1,8 @@
-import { AAQUIB_ALI } from "@/lib/authors";
-import CMS from "@/content/cms-index.json";
+import type { Paper } from "./types";
+import { CS_INFO } from "./info";
 
 // Cambridge IGCSE Computer Science 0478 (exams 2026–2028): topic and sub-topic titles from the syllabus.
-// A lesson with an href is live; `steps` are its Step ids, used to show progress saved on this device.
-export type CourseLesson = { title: string; href?: string; id?: string; steps?: string[] };
-// `terms` are the sub-topic's key terms: [term, definition], shown on its notes and on the course key-terms page.
-export type SubTopic = { code: string; title: string; lessons?: CourseLesson[]; terms?: [string, string][] };
-export type Topic = { n: number; title: string; subtopics: SubTopic[] };
-export type Paper = { title: string; topics: Topic[] };
-
-const BASE = "/learn/cambridge-igcse/computer-science";
-
-export const COURSE = {
-  code: "0478",
-  board: "Cambridge IGCSE",
-  title: "Computer Science",
-  // Shown on the course card and lessons, linking to their author page.
-  author: AAQUIB_ALI,
-  href: BASE,
-  intro:
-    "Study any part of Cambridge IGCSE Computer Science (0478) with short lessons, instant checks, worked examples and exam-style questions. Everything follows the 2026–2028 syllabus, so you only learn what you need to know.",
-};
+const BASE = CS_INFO.href;
 
 export const PAPERS: Paper[] = [
   {
@@ -118,14 +100,6 @@ export const PAPERS: Paper[] = [
   },
 ];
 
-// Sub-topics written in the CMS get their lesson and key terms from it; the ones written in code (1.1) keep theirs.
-for (const c of CMS.filter((c) => c.course === "cambridge-igcse/computer-science")) {
-  const sub = PAPERS.flatMap((p) => p.topics).flatMap((t) => t.subtopics).find((s) => s.code === c.code);
-  if (!sub) throw new Error(`CMS sub-topic ${c.code} is not in the 0478 syllabus list`);
-  sub.lessons = [{ title: c.title, href: `${BASE}/${c.slug}`, id: `igcse-cs-${c.slug}`, steps: c.steps }];
-  sub.terms = c.terms as [string, string][];
-}
-
 // Answers state only syllabus facts (0478, 2026–2028) and what the site does today; update them when either changes.
 export const FAQS: [string, string][] = [
   [
@@ -142,7 +116,7 @@ export const FAQS: [string, string][] = [
   ],
   [
     "Where should I start with IGCSE Computer Science revision?",
-    "Start with Topic 1, Data representation, and work through the lessons in order, because later topics build on earlier ones. Tap Start learning at the top of this page and it will take you back to where you left off each time.",
+    "Start with Topic 1, Data representation, and work through the lessons in order, because later topics build on earlier ones.",
   ],
   [
     "Can I use these notes as my IGCSE Computer Science textbook?",

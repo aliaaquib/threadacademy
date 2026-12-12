@@ -9,8 +9,8 @@ import AccountPrompt, { type AccountAsk } from "./AccountPrompt";
 import ContributeDialog from "./ContributeDialog";
 import { soonHref } from "@/lib/site";
 
-// shortcut: only Cambridge IGCSE is live; add other board/level ids here as their lessons are ready.
-const LIVE: Record<string, string[]> = { caie: ["igcse"] };
+// shortcut: only these levels are live; add other board/level ids here as their lessons are ready.
+const LIVE: Record<string, string[]> = { caie: ["igcse", "lower-secondary"] };
 const isLive = (b: string, l?: string) => (l ? LIVE[b]?.includes(l) : b in LIVE) ?? false;
 
 // Highlight colour for the chosen grade in the heading, one per grade (cycles if there are more grades).

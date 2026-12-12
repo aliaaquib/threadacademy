@@ -24,6 +24,13 @@ function Block({ block, id }: { block: CmsBlock; id: string }) {
     case "text":
       return <p>{rich(block.text)}</p>;
     case "list":
+      // The CMS has no code block: a list where every line is `code` is a program, so keep its indentation and drop the bullets.
+      if (block.items.length > 0 && block.items.every((t) => /^`[^`]+`$/.test(t)))
+        return (
+          <pre className="code-block" tabIndex={0} aria-label="Code">
+            <code>{block.items.map((t) => t.slice(1, -1)).join("\n")}</code>
+          </pre>
+        );
       return (
         <ul>
           {block.items.map((t, i) => (

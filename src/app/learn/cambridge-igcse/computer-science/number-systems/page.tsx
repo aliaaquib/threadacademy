@@ -3,7 +3,7 @@ import { pageMeta } from "@/lib/site";
 import { ExamCorner, ExamQuestion, NextUp, Recall } from "@/components/lesson/Blocks";
 import { Check, KeyTerms, NotesFeedback, Summary } from "@/components/lesson/Interactive";
 import { NextRow, NotesPage } from "@/components/lesson/NotesPage";
-import { COURSE, PAPERS } from "@/lib/courses/igcseComputerScience";
+import { CS as COURSE } from "@/lib/courses";
 import { NOTES, NumberSystemsNotes } from "./notes";
 
 // Notes for sub-topic 1.1 Number systems: Cambridge IGCSE Computer Science 0478 (2026–2028), 1.1 points 1, 2(a) and 2(b)(i).
@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMeta(
   "/learn/cambridge-igcse/computer-science/number-systems",
 );
 
-const TOPIC = PAPERS[0].topics[0];
+const TOPIC = COURSE.papers[0].topics[0];
 const SUBTOPICS = TOPIC.subtopics.map((s) => ({ code: s.code, title: s.title, href: s.lessons?.find((l) => l.href)?.href }));
 
 export default function NumberSystems() {

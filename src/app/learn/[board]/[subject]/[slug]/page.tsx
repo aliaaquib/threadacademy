@@ -4,44 +4,48 @@ import { ExamCorner, ExamQuestion, NextUp, Recall } from "@/components/lesson/Bl
 import { CmsNotesBody, rich } from "@/components/lesson/CmsNotes";
 import { Check, KeyTerms, NotesFeedback, Summary } from "@/components/lesson/Interactive";
 import { NextRow, NotesPage } from "@/components/lesson/NotesPage";
-import { COURSE } from "@/lib/courses/igcseComputerScience";
-import { CS_COURSE, cmsSlugs, cmsSubtopic } from "@/lib/cms";
+import { courseOf, courseParams, type CourseParams } from "@/lib/courses";
+import { cmsSlugs, cmsSubtopic } from "@/lib/cms";
 
-// Notes for any sub-topic written in the CMS; 1.1 Number systems is written in code in its own folder.
-type Props = { params: Promise<{ slug: string }> };
+// Notes for any sub-topic written in the CMS; IGCSE CS 1.1 Number systems is written in code in its own folder.
+type Props = { params: Promise<CourseParams & { slug: string }> };
 export const dynamicParams = false;
-export const generateStaticParams = () => cmsSlugs(CS_COURSE);
+export const generateStaticParams = () => courseParams().flatMap((p) => cmsSlugs(`${p.board}/${p.subject}`).map((s) => ({ ...p, ...s })));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { data } = cmsSubtopic(CS_COURSE, (await params).slug);
+  const p = await params;
+  const course = courseOf(p);
+  const { data } = cmsSubtopic(course, p.slug);
   // Short CMS descriptions get the course context added, so search snippets aren't thin.
-  const description = data.description.length < 110 ? `${data.description} Free IGCSE Computer Science (0478) notes with instant checks and exam-style questions.` : data.description;
-  return pageMeta(`${data.code} ${data.title} · IGCSE Computer Science`, description, `${COURSE.href}/${data.slug}`);
+  const description = data.description.length < 110 ? `${data.description} Free ${course.level} ${course.title} (${course.code}) notes with instant checks${data.notes.exam?.length ? " and exam-style questions" : ", a quiz and flashcards"}.` : data.description;
+  return pageMeta(`${data.code} ${data.title} · ${course.level} ${course.title}`, description, `${course.href}/${data.slug}`);
 }
 
 export default async function CmsNotesPage({ params }: Props) {
-  const { data, topic, current, next } = cmsSubtopic(CS_COURSE, (await params).slug);
+  const p = await params;
+  const course = courseOf(p);
+  const { data, topic, current, next } = cmsSubtopic(course, p.slug);
   const { recall, notes, exam, summary } = data.notes;
-  const title = `IGCSE Computer Science ${data.code} ${data.title}`;
+  const title = `${course.level} ${course.title} ${data.code} ${data.title}`;
   return (
     <NotesPage
-      id={`igcse-cs-${data.slug}`}
-      subject="Computer Science"
-      backHref={COURSE.href}
+      id={`${course.key}-${data.slug}`}
+      subject={course.title}
+      backHref={course.href}
       current={current}
       topic={topic}
       minutes={data.minutes}
       notes={notes}
-      quizHref={`${COURSE.href}/${data.slug}/quiz`}
-      flashcardsHref={`${COURSE.href}/${data.slug}/flashcards`}
+      quizHref={`${course.href}/${data.slug}/quiz`}
+      flashcardsHref={`${course.href}/${data.slug}/flashcards`}
       end={
         <>
           <KeyTerms terms={data.terms} />
           <Summary id="key-points" points={summary}>
-            <NextRow quizHref={`${COURSE.href}/${data.slug}/quiz`} flashcardsHref={`${COURSE.href}/${data.slug}/flashcards`}>
+            <NextRow quizHref={`${course.href}/${data.slug}/quiz`} flashcardsHref={`${course.href}/${data.slug}/flashcards`}>
               {next && <NextUp title={`${next.code} - ${next.title}`} href={next.href} />}
             </NextRow>
-            <NotesFeedback id={`igcse-cs-${data.code}`} title={title} />
+            <NotesFeedback id={`${course.key}-${data.code}`} title={title} />
           </Summary>
         </>
       }

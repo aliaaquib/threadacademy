@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/site";
 import SiteFooter from "@/components/SiteFooter";
 import { Flashcards, type Flashcard } from "@/components/lesson/Flashcards";
-import { COURSE, PAPERS } from "@/lib/courses/igcseComputerScience";
+import { CS as COURSE } from "@/lib/courses";
 import { NOTES, NumberSystemsNotes } from "../notes";
 
 // Flashcards for sub-topic 1.1 Number systems: Cambridge IGCSE Computer Science 0478 (2026–2028), 1.1 points 1, 2(a) and 2(b)(i).
@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMeta(
   "/learn/cambridge-igcse/computer-science/number-systems/flashcards",
 );
 
-const TOPIC = PAPERS[0].topics[0];
+const TOPIC = COURSE.papers[0].topics[0];
 const SUBTOPICS = TOPIC.subtopics.map((s) => ({ code: s.code, title: s.title, href: s.lessons?.find((l) => l.href)?.href }));
 
 const CARDS: Flashcard[] = [

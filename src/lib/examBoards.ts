@@ -66,9 +66,10 @@ export const BOARDS: Board[] = [
       { id: "as", name: "AS Level", subjects: CAIE_A_LEVEL },
       { id: "a2", name: "A2 Level", subjects: CAIE_A_LEVEL },
       {
-        id: "checkpoint",
-        name: "Checkpoint",
-        subjects: [s("English", "1111", "English Language"), s("Mathematics", "1112"), s("Science", "1113", "Physics")],
+        id: "lower-secondary",
+        name: "Lower Secondary",
+        grades: ["Stage 7", "Stage 8", "Stage 9"],
+        subjects: [{ ...s("Computing", "0860"), href: "/learn/cambridge-lower-secondary/computing" }, s("English", "1111", "English Language"), s("Mathematics", "1112"), s("Science", "1113", "Physics")],
       },
       {
         id: "o-level",

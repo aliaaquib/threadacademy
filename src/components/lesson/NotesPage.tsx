@@ -1,5 +1,5 @@
 import { authorHref } from "@/lib/authors";
-import { COURSE } from "@/lib/courses/igcseComputerScience";
+import { courseInfoAt } from "@/lib/courses/info";
 import SiteFooter from "../SiteFooter";
 import { Lucide } from "../icons";
 import { LessonProgress } from "./Progress";
@@ -22,6 +22,7 @@ export function NotesPage({ id, subject, backHref, current, topic, minutes, note
   // Shown across the full page width after the notes (key terms, end of notes).
   end?: React.ReactNode;
 }) {
+  const course = courseInfoAt(backHref);
   return (
     <>
       <LessonLd kind="notes" code={current.code} title={current.title} notesHref={current.href} />
@@ -46,7 +47,7 @@ export function NotesPage({ id, subject, backHref, current, topic, minutes, note
             </aside>
             <div className="notes-main">
               <header className="notes-head">
-                <p className="card-tag"><a href={backHref} className="card-tag-link">IGCSE {subject}</a></p>
+                <p className="card-tag"><a href={backHref} className="card-tag-link">{course.level} {subject}</a></p>
                 <h1>
                   {current.code} - {current.title}
                 </h1>
@@ -55,7 +56,7 @@ export function NotesPage({ id, subject, backHref, current, topic, minutes, note
                   <span className="notes-time">
                     <Lucide name="timer" size={18} /> {minutes} min
                     <span aria-hidden="true">·</span>
-                    <a href={authorHref(COURSE.author)} rel="author" className="notes-author">By {COURSE.author.name}</a>
+                    <a href={authorHref(course.author)} rel="author" className="notes-author">By {course.author.name}</a>
                   </span>
                   <CopyLink />
                 </div>

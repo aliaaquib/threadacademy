@@ -3,7 +3,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { AuthorLd } from "@/components/StructuredData";
 import { AAQUIB_ALI as A, authorHref } from "@/lib/authors";
-import { COURSE } from "@/lib/courses/igcseComputerScience";
+import { COURSE_INFO } from "@/lib/courses/info";
 import { pageMeta } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta(`${A.name} · Thread Academy`, `${A.name}, ${A.role}. ${A.bio[0]}`, authorHref(A));
@@ -21,12 +21,14 @@ export default function AuthorPage() {
           <p key={p}>{p}</p>
         ))}
         <h2>Courses</h2>
-        <a className="author-course" href={COURSE.href}>
-          <small>
-            {COURSE.board} · {COURSE.code}
-          </small>
-          <b>{COURSE.title}</b>
-        </a>
+        {COURSE_INFO.filter((c) => c.author === A).map((c) => (
+          <a className="author-course" href={c.href} key={c.id}>
+            <small>
+              {c.board} · {c.code}
+            </small>
+            <b>{c.title}</b>
+          </a>
+        ))}
       </main>
       <SiteFooter />
     </>

@@ -1,0 +1,28 @@
+import CMS from "@/content/cms-index.json";
+import { PAPERS as CS_PAPERS, FAQS as CS_FAQS } from "./igcseComputerScience";
+import { PAPERS as COMPUTING_PAPERS, FAQS as COMPUTING_FAQS } from "./lowerSecondaryComputing";
+import { COMPUTING_INFO, CS_INFO } from "./info";
+import type { Course } from "./types";
+
+// Every live course. To open another: add its info, its topics file and a line here, plus the subject in lib/subjects.ts and lib/examBoards.ts.
+export const COURSES: Course[] = [
+  { ...CS_INFO, papers: CS_PAPERS, faqs: CS_FAQS },
+  { ...COMPUTING_INFO, papers: COMPUTING_PAPERS, faqs: COMPUTING_FAQS },
+];
+export const CS = COURSES[0];
+
+// Sub-topics written in the CMS get their lesson and key terms from it; the ones written in code (IGCSE CS 1.1) keep theirs.
+for (const c of COURSES) {
+  const subs = c.papers.flatMap((p) => p.topics).flatMap((t) => t.subtopics);
+  for (const m of CMS.filter((m) => m.course === c.id)) {
+    const sub = subs.find((s) => s.code === m.code);
+    if (!sub) throw new Error(`CMS sub-topic ${m.code} is not in the ${c.code} topic list`);
+    sub.lessons = [{ title: m.title, href: `${c.href}/${m.slug}`, id: `${c.key}-${m.slug}`, steps: m.steps }];
+    sub.terms = m.terms as [string, string][];
+  }
+}
+
+// The /learn/[board]/[subject] pages: one per course.
+export type CourseParams = { board: string; subject: string };
+export const courseParams = () => COURSES.map((c) => ({ board: c.id.split("/")[0], subject: c.id.split("/")[1] }));
+export const courseOf = ({ board, subject }: CourseParams) => COURSES.find((c) => c.id === `${board}/${subject}`)!;

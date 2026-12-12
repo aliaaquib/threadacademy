@@ -1,7 +1,7 @@
 import { SITE_NAME, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
-import { COURSE, FAQS } from "@/lib/courses/igcseComputerScience";
+import { courseInfoAt } from "@/lib/courses/info";
+import type { Course, CourseInfo } from "@/lib/courses/types";
 import { authorHref, type Author } from "@/lib/authors";
-import { CS_COURSE, cmsMinutes } from "@/lib/cms";
 
 // schema.org data for search engines; "<" is escaped so lesson text can't close the script tag.
 export function JsonLd({ data }: { data: object }) {
@@ -9,7 +9,7 @@ export function JsonLd({ data }: { data: object }) {
 }
 
 const abs = (path: string) => (path === "/" ? SITE_URL : SITE_URL + path);
-const COURSE_NAME = `${COURSE.board} ${COURSE.title}`;
+const courseName = (c: CourseInfo) => `${c.board} ${c.title}`;
 const PROVIDER = { "@type": "Organization", name: SITE_NAME, url: SITE_URL };
 const person = (a: Author) => ({ "@type": "Person", name: a.name.replace(/^Mr\.\s*/, ""), url: abs(authorHref(a)), jobTitle: a.role });
 
@@ -37,31 +37,31 @@ export const HomeLd = () => (
   />
 );
 
-export const CourseLd = () => (
+export const CourseLd = ({ course, minutes }: { course: Course; minutes: number }) => (
   <JsonLd
     data={[
       {
         "@context": "https://schema.org",
         "@type": "Course",
-        name: `${COURSE_NAME} (${COURSE.code})`,
-        courseCode: COURSE.code,
-        description: COURSE.intro,
-        url: abs(COURSE.href),
+        name: `${courseName(course)} (${course.code})`,
+        courseCode: course.code,
+        description: course.intro,
+        url: abs(course.href),
         provider: PROVIDER,
-        author: person(COURSE.author),
-        educationalLevel: "IGCSE",
+        author: person(course.author),
+        educationalLevel: course.level,
         inLanguage: "en-GB",
         isAccessibleForFree: true,
         // Google's Course rich result needs at least one offer and course instance.
         offers: { "@type": "Offer", category: "Free", price: 0, priceCurrency: "GBP" },
-        hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online", courseWorkload: `PT${cmsMinutes(CS_COURSE) + 12}M` /* + 1.1 Number systems, written in code */, instructor: person(COURSE.author) },
+        hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online", courseWorkload: `PT${minutes}M`, instructor: person(course.author) },
       },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        mainEntity: FAQS.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+        mainEntity: course.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
       },
-      breadcrumbs([["Home", "/"], ["Subjects", "/subjects"], [COURSE_NAME, COURSE.href]]),
+      breadcrumbs([["Home", "/"], ["Subjects", "/subjects"], [courseName(course), course.href]]),
     ]}
   />
 );
@@ -69,6 +69,7 @@ export const CourseLd = () => (
 /** Notes, quiz or flashcards for one sub-topic, e.g. "1.1 Number systems". */
 export function LessonLd({ kind, code, title, notesHref }: { kind: "notes" | "quiz" | "flashcards"; code: string; title: string; notesHref?: string }) {
   if (!notesHref) return null;
+  const course = courseInfoAt(notesHref);
   const name = `${code} ${title}`;
   const path = kind === "notes" ? notesHref : `${notesHref}/${kind}`;
   const label = { notes: "Revision notes", quiz: "Quiz", flashcards: "Flashcards" }[kind];
@@ -81,18 +82,18 @@ export function LessonLd({ kind, code, title, notesHref }: { kind: "notes" | "qu
           name: kind === "notes" ? name : `${name} ${kind}`,
           url: abs(path),
           learningResourceType: label,
-          educationalLevel: "IGCSE",
+          educationalLevel: course.level,
           inLanguage: "en-GB",
           isAccessibleForFree: true,
           about: title,
-          isPartOf: { "@type": "Course", name: `${COURSE_NAME} (${COURSE.code})`, url: abs(COURSE.href) },
+          isPartOf: { "@type": "Course", name: `${courseName(course)} (${course.code})`, url: abs(course.href) },
           provider: PROVIDER,
-          author: person(COURSE.author),
+          author: person(course.author),
         },
         breadcrumbs([
           ["Home", "/"],
           ["Subjects", "/subjects"],
-          [COURSE_NAME, COURSE.href],
+          [courseName(course), course.href],
           [name, notesHref],
           ...(kind === "notes" ? [] : ([[label, path]] as [string, string][])),
         ]),

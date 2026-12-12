@@ -5,8 +5,8 @@ export const AAQUIB_ALI = {
   name: "Mr. Aaquib Ali",
   role: "Computer Science teacher and founder of Thread Academy",
   bio: [
-    "Aaquib Ali writes the Cambridge IGCSE Computer Science (0478) course on Thread Academy and runs the site.",
-    "He started Thread Academy to give every student free, clear lessons that follow the syllabus closely, with checks, worked examples and exam-style questions in every lesson.",
+    "Aaquib Ali writes the Cambridge IGCSE Computer Science (0478) and Lower Secondary Computing (0860) courses on Thread Academy and runs the site.",
+    "He started Thread Academy to give every student free, clear lessons that follow the syllabus closely, with checks, worked examples and practice questions in every lesson.",
   ],
 };
 export type Author = typeof AAQUIB_ALI;

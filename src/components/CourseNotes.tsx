@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { COURSE, FAQS, PAPERS, type Topic } from "@/lib/courses/igcseComputerScience";
+import type { Course, Topic } from "@/lib/courses/types";
 import { Chevron, SearchIcon } from "./icons";
 import { authorHref } from "@/lib/authors";
 import KeyTermsList from "./KeyTermsList";
@@ -10,24 +10,25 @@ export type CourseMode = "notes" | "quiz" | "flashcards" | "key-terms";
 
 // The study-mode tabs; each one lists the same topics, but a sub-topic opens its notes, quiz or flashcards.
 // shortcut: assumes every sub-topic with notes also has a quiz and flashcards (true for 1.1); add per-sub-topic flags when one doesn't.
-const MODES: { mode: CourseMode; label: string; path: string; intro: string }[] = [
-  { mode: "notes", label: "Notes", path: "", intro: COURSE.intro },
+const modes = (course: Course): { mode: CourseMode; label: string; path: string; intro: string }[] => [
+  { mode: "notes", label: "Notes", path: "", intro: course.intro },
   {
     mode: "quiz",
     label: "Quiz",
     path: "/quiz",
-    intro: `Test yourself on any sub-topic of ${COURSE.board} ${COURSE.title} (${COURSE.code}) with quick self-marking quizzes. They cover the key facts so you can be sure you know everything.`,
+    intro: `Test yourself on any sub-topic of ${course.board} ${course.title} (${course.code}) with quick self-marking quizzes. They cover the key facts so you can be sure you know everything.`,
   },
   {
     mode: "flashcards",
     label: "Flashcards",
     path: "/flashcards",
-    intro: `Use active recall to memorise the key facts for any sub-topic of ${COURSE.board} ${COURSE.title} (${COURSE.code}) with flashcards.`,
+    intro: `Use active recall to memorise the key facts for any sub-topic of ${course.board} ${course.title} (${course.code}) with flashcards.`,
   },
   { mode: "key-terms", label: "Key terms", path: "/key-terms", intro: "" },
 ];
 
-export default function CourseNotes({ mode = "notes" }: { mode?: CourseMode }) {
+export default function CourseNotes({ course, mode = "notes" }: { course: Course; mode?: CourseMode }) {
+  const MODES = modes(course);
   const m = MODES.find((x) => x.mode === mode)!;
   const [open, setOpen] = useState<Set<number>>(new Set([1]));
   const [searching, setSearching] = useState(false);
@@ -36,7 +37,7 @@ export default function CourseNotes({ mode = "notes" }: { mode?: CourseMode }) {
   const q = query.trim().toLowerCase();
   const matches = (t: Topic) =>
     !q || `topic ${t.n} ${t.title}`.toLowerCase().includes(q) || t.subtopics.some((s) => `${s.code} ${s.title} ${(s.lessons ?? []).map((l) => l.title).join(" ")}`.toLowerCase().includes(q));
-  const allTopics = PAPERS.flatMap((p) => p.topics);
+  const allTopics = course.papers.flatMap((p) => p.topics);
   const allOpen = allTopics.every((t) => open.has(t.n));
 
   const toggle = (n: number) =>
@@ -51,29 +52,31 @@ export default function CourseNotes({ mode = "notes" }: { mode?: CourseMode }) {
     <>
       <header className="course-card">
         <p className="course-tag">
-          {COURSE.board} · {COURSE.code}
+          {course.board} · {course.code}
         </p>
-        <span className="course-icon" aria-hidden="true">›_</span>
+        <span className="course-icon" aria-hidden="true">{course.icon}</span>
         {/* The visible heading is short; the hidden words make each tab's H1 unique for search engines. */}
-        <h1><span className="sr-only">{COURSE.board} </span>{COURSE.title}<span className="sr-only"> ({COURSE.code}) {({ notes: "notes", quiz: "quizzes", flashcards: "flashcards", "key-terms": "key terms" } as const)[mode]}</span></h1>
-        <a className="course-teacher" href={authorHref(COURSE.author)} rel="author">
+        <h1><span className="sr-only">{course.board} </span>{course.title}<span className="sr-only"> ({course.code}) {({ notes: "notes", quiz: "quizzes", flashcards: "flashcards", "key-terms": "key terms" } as const)[mode]}</span></h1>
+        <a className="course-teacher" href={authorHref(course.author)} rel="author">
           <small>Written by</small>
-          <b>{COURSE.author.name}</b>
+          <b>{course.author.name}</b>
         </a>
       </header>
 
       <nav className="course-tabs" aria-label="Study modes">
         {MODES.map((t) => (
-          <a key={t.mode} className="course-tab" href={COURSE.href + t.path} aria-current={t.mode === mode ? "page" : undefined}>
+          <a key={t.mode} className="course-tab" href={course.href + t.path} aria-current={t.mode === mode ? "page" : undefined}>
             {t.label}
           </a>
         ))}
-        <span className="course-tab is-soon" aria-disabled="true">
-          Past papers <em>Soon</em>
-        </span>
+        {course.pastPapers && (
+          <span className="course-tab is-soon" aria-disabled="true">
+            Past papers <em>Soon</em>
+          </span>
+        )}
       </nav>
 
-      {mode === "key-terms" ? <KeyTermsList /> : <>
+      {mode === "key-terms" ? <KeyTermsList course={course} /> : <>
       <div className="course-bar">
         <div className="course-tools">
           {searching ? (
@@ -96,7 +99,7 @@ export default function CourseNotes({ mode = "notes" }: { mode?: CourseMode }) {
 
       <p className="course-intro">{m.intro}</p>
 
-      {PAPERS.map((paper) => {
+      {course.papers.map((paper) => {
         const topics = paper.topics.filter(matches);
         if (!topics.length) return null;
         return (
@@ -113,7 +116,7 @@ export default function CourseNotes({ mode = "notes" }: { mode?: CourseMode }) {
                         <b>Topic {t.n}</b> - {t.title}
                       </span>
                     </button>
-                    <ul className="subtopics" id={`topic-${t.n}`} hidden={!expanded} style={{ "--cols": t.subtopics.length } as React.CSSProperties}>
+                    <ul className="subtopics" id={`topic-${t.n}`} hidden={!expanded} style={{ "--cols": t.subtopics.length > 4 ? 2 : t.subtopics.length } as React.CSSProperties}>
                       {t.subtopics.map((s) => {
                         const first = s.lessons?.find((l) => l.href);
                         const name = `${s.code} - ${s.title}`;
@@ -140,12 +143,12 @@ export default function CourseNotes({ mode = "notes" }: { mode?: CourseMode }) {
           </section>
         );
       })}
-      {PAPERS.every((p) => !p.topics.some(matches)) && <p className="finder-empty">No topics match &ldquo;{query.trim()}&rdquo;.</p>}
+      {course.papers.every((p) => !p.topics.some(matches)) && <p className="finder-empty">No topics match &ldquo;{query.trim()}&rdquo;.</p>}
       </>}
 
       <section className="paper course-faq" aria-labelledby="course-faq-h">
         <h2 className="paper-tag" id="course-faq-h">FAQs</h2>
-        {FAQS.map(([q, a]) => (
+        {course.faqs.map(([q, a]) => (
           // name groups the items so opening one closes the others
           <details name="course-faq" key={q}>
             <summary>
