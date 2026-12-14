@@ -11,15 +11,17 @@ export type Paper = { title: string; topics: Topic[] };
 export type CourseInfo = {
   id: string; // its folder in the CMS, and its address after /learn/
   key: string; // starts the ids progress is saved under on students' devices: never change it
-  code: string;
+  code: string; // "" if it has none
   board: string;
   level: string;
   title: string;
   icon: string;
-  author: Author;
+  author?: Author; // left out for subjects opened from the CMS
   href: string;
   intro: string;
   topicWord?: string; // what its topics are called on the page; "Topic" if left out
   pastPapers?: boolean; // shows the Past papers tab (Soon); leave out for courses without an exam
 };
+/** " (0478)", or nothing for a course without a syllabus code. */
+export const inBrackets = (c: CourseInfo) => (c.code ? ` (${c.code})` : "");
 export type Course = CourseInfo & { papers: Paper[]; faqs: [string, string][] };

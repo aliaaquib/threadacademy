@@ -1,4 +1,7 @@
-export const SUBJECTS = [
+import { BOARDS, type BoardSubject } from "./examBoards";
+import CMS from "@/content/cms-subjects.json";
+
+const LISTED = [
   { name: "Computer Science", icon: "›_", tint: "#eef7cf" },
   { name: "Computing", icon: "</>", tint: "#e0f5ee" },
   { name: "Mathematics", icon: "÷", tint: "#e7f0fb" },
@@ -17,10 +20,40 @@ export const SUBJECTS = [
   { name: "Design and Technology", icon: "△", tint: "#eef4d9" },
 ];
 
-// shortcut: only these subjects are open; the rest stay listed but disabled. Add names as their lessons are ready.
-export const LIVE_SUBJECTS = ["Computer Science", "Computing"];
-// Where a live subject's links go; any other subject links to /subjects.
-export const SUBJECT_HREF: Record<string, string> = { "Computer Science": "/learn/cambridge-igcse/computer-science", Computing: "/learn/cambridge-lower-secondary/computing" };
-export const subjectHref = (name: string) => SUBJECT_HREF[name] ?? "/subjects";
+const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+/** A level's subjects as listed in examBoards.ts. */
+export const listedOn = (boardId: string, levelId: string): BoardSubject[] => {
+  const l = BOARDS.find((b) => b.id === boardId)?.levels.find((x) => x.id === levelId);
+  if (!l) throw new Error(`No level "${boardId}/${levelId}" in examBoards.ts`);
+  return [...l.subjects, ...(l.upcoming ?? []), ...(l.wanted ?? [])];
+};
+
+// Every subject an admin has added in the CMS: matched to a listed one by syllabus code or name (once each), else shown under the CMS's own name.
+// It has an href once it has published lessons; until then it is being written.
+const taken = new Set<string>();
+export const CMS_SUBJECTS = CMS.map((c) => {
+  const [boardId, levelId] = c.level.split("/");
+  const id = c.id.split("/")[1];
+  const listed = listedOn(boardId, levelId).find((x) => !taken.has(`${c.level}/${x.name}`) && ((x.code && c.codes.includes(x.code)) || slug(x.name) === id));
+  if (listed) taken.add(`${c.level}/${listed.name}`);
+  const base = listed?.base ?? LISTED.find((x) => [id, slug(c.title)].includes(slug(x.name)))?.name ?? c.title;
+  return { name: listed?.name ?? c.title, code: listed?.code ?? (c.codes.join("/") || undefined), base, listed: listed?.name, level: c.level, href: c.live ? `/learn/${c.id}` : undefined };
+});
+
+const TINTS = LISTED.map((x) => x.tint);
+// Subjects added in the CMS that aren't in the list above join it, with their first letters as the icon.
+export const SUBJECTS = [
+  ...LISTED,
+  ...[...new Set(CMS_SUBJECTS.map((x) => x.base))].filter((n) => !LISTED.some((x) => x.name === n)).map((name, i) => ({ name, icon: name.slice(0, 2), tint: TINTS[i % TINTS.length] })),
+];
+export const styleOf = (base: string) => SUBJECTS.find((x) => x.name === base)!;
+
+/** Subjects with published lessons on any level. */
+export const LIVE_SUBJECTS = SUBJECTS.map((x) => x.name).filter((n) => CMS_SUBJECTS.some((c) => c.base === n && c.href));
+// Where a subject's links go: its course, or /subjects when it isn't open yet or is open on more than one level.
+export const subjectHref = (name: string) => {
+  const open = CMS_SUBJECTS.filter((c) => c.base === name && c.href);
+  return open.length === 1 ? open[0].href! : "/subjects";
+};
 
 export const POPULAR = ["Computer Science", "Mathematics", "Physics", "Chemistry", "Biology", "Economics"];

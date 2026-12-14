@@ -1,8 +1,9 @@
+import CMS from "@/content/cms-subjects.json";
+
 // shortcut: syllabus codes typed from memory; check each against the board's website before launch.
 // `base` is one of SUBJECTS (src/lib/subjects.ts) and gives the card its icon and colour.
 
-// href: where the subject card goes once open.
-export type BoardSubject = { name: string; code?: string; base: string; href?: string };
+export type BoardSubject = { name: string; code?: string; base: string };
 // upcoming: being written now. wanted: not started. Both are shown under "Subjects that need contributors" on /subjects.
 // grades: what the visitor picks after the curriculum; a level without grades can't be chosen yet.
 export type Level = { id: string; name: string; grades?: string[]; subjects: BoardSubject[]; upcoming?: BoardSubject[]; wanted?: BoardSubject[] };
@@ -28,7 +29,7 @@ const CAIE_A_LEVEL = [
   s("Design and Technology", "9705"),
 ];
 
-export const BOARDS: Board[] = [
+const LISTED: Board[] = [
   {
     id: "caie",
     name: "Cambridge (CAIE)",
@@ -43,7 +44,7 @@ export const BOARDS: Board[] = [
           s("Physics", "0625"),
           s("Mathematics", "0580"),
           s("Additional Mathematics", "0606", "Mathematics"),
-          { ...s("Computer Science", "0478"), href: "/learn/cambridge-igcse/computer-science" },
+          s("Computer Science", "0478"),
           s("ICT", "0417"),
           s("Economics", "0455"),
           s("Business Studies", "0450"),
@@ -69,7 +70,7 @@ export const BOARDS: Board[] = [
         id: "lower-secondary",
         name: "Lower Secondary",
         grades: ["Stage 7", "Stage 8", "Stage 9"],
-        subjects: [{ ...s("Computing", "0860"), href: "/learn/cambridge-lower-secondary/computing" }, s("English", "1111", "English Language"), s("Mathematics", "1112"), s("Science", "1113", "Physics")],
+        subjects: [s("Computing", "0860"), s("English", "1111", "English Language"), s("Mathematics", "1112"), s("Science", "1113", "Physics")],
       },
       {
         id: "o-level",
@@ -267,3 +268,7 @@ export const BOARDS: Board[] = [
     ],
   },
 ];
+
+// Exam boards an admin typed in the CMS follow the listed ones, each with one level holding all its subjects.
+const ADDED = new Map(CMS.filter((c) => c.level.startsWith("cms-")).map((c) => [c.level.split("/")[0], c.board]));
+export const BOARDS: Board[] = [...LISTED, ...[...ADDED].map(([id, name]) => ({ id, name, levels: [{ id: "all", name: "All levels", subjects: [] }] }))];

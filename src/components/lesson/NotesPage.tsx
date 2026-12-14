@@ -55,8 +55,12 @@ export function NotesPage({ id, subject, backHref, current, topic, minutes, note
                 <div className="notes-head-foot">
                   <span className="notes-time">
                     <Lucide name="timer" size={18} /> {minutes} min
-                    <span aria-hidden="true">·</span>
-                    <a href={authorHref(course.author)} rel="author" className="notes-author">By {course.author.name}</a>
+                    {course.author && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <a href={authorHref(course.author)} rel="author" className="notes-author">By {course.author.name}</a>
+                      </>
+                    )}
                   </span>
                   <CopyLink />
                 </div>

@@ -83,7 +83,7 @@ export default function AboutPage() {
                 <span>{c.board}</span>
                 <b>{c.title}</b>
                 <small>
-                  {lessonCount(c)} lessons · syllabus {c.code}
+                  {lessonCount(c)} lesson{lessonCount(c) === 1 ? "" : "s"}{c.code && ` · syllabus ${c.code}`}
                 </small>
                 <ArrowRight />
               </a>

@@ -4,6 +4,7 @@ import SiteFooter from "@/components/SiteFooter";
 import { CmsNotesBody } from "@/components/lesson/CmsNotes";
 import { Quiz } from "@/components/lesson/Quiz";
 import { courseOf, courseParams, type CourseParams } from "@/lib/courses";
+import { inBrackets } from "@/lib/courses/types";
 import { cmsSlugs, cmsSubtopic } from "@/lib/cms";
 
 // Quiz for any sub-topic written in the CMS.
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { data, topic } = cmsSubtopic(course, p.slug);
   return pageMeta(
     `${data.title} quiz · ${course.level} ${course.title}${topic.stage ? ` ${topic.stage}` : ""}`,
-    `Free ${data.title.toLowerCase()} quiz for ${course.board} ${course.title} (${course.code}). Quick practice questions, marked as you go, so you know what to revise next.`,
+    `Free ${data.title.toLowerCase()} quiz for ${course.board} ${course.title}${inBrackets(course)}. Quick practice questions, marked as you go, so you know what to revise next.`,
     `${course.href}/${data.slug}/quiz`,
   );
 }

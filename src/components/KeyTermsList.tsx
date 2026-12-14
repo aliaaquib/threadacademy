@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { Course, Topic } from "@/lib/courses/types";
+import { inBrackets, type Course, type Topic } from "@/lib/courses/types";
 import { Chevron, SearchIcon } from "./icons";
 
 // Every key term in the course, gathered from the sub-topics, with a link to where each one is taught.
@@ -168,7 +168,7 @@ export default function KeyTermsList({ course }: { course: Course }) {
       )}
 
       <h2 className="kt-print-title">
-        {course.board} {course.title} ({course.code}) key terms
+        {course.board} {course.title}{inBrackets(course)} key terms
       </h2>
       {testing && heads.length > 0 && <p className="kt-test-hint">Try to recall each definition, then tap it to check.</p>}
       {heads.length > 0 && (

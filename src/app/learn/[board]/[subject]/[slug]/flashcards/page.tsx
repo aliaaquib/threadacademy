@@ -4,6 +4,7 @@ import SiteFooter from "@/components/SiteFooter";
 import { CmsNotesBody } from "@/components/lesson/CmsNotes";
 import { Flashcards } from "@/components/lesson/Flashcards";
 import { courseOf, courseParams, type CourseParams } from "@/lib/courses";
+import { inBrackets } from "@/lib/courses/types";
 import { cmsSlugs, cmsSubtopic } from "@/lib/cms";
 
 // Flashcards for any sub-topic written in the CMS.
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { data, topic } = cmsSubtopic(course, p.slug);
   return pageMeta(
     `${data.title} flashcards · ${course.level} ${course.title}${topic.stage ? ` ${topic.stage}` : ""}`,
-    `Free ${data.title.toLowerCase()} flashcards for ${course.board} ${course.title} (${course.code}). Flip through the key facts and mark what you're still learning.`,
+    `Free ${data.title.toLowerCase()} flashcards for ${course.board} ${course.title}${inBrackets(course)}. Flip through the key facts and mark what you're still learning.`,
     `${course.href}/${data.slug}/flashcards`,
   );
 }

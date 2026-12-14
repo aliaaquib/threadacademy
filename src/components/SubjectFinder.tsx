@@ -2,21 +2,17 @@
 
 import { useMemo, useRef, useState } from "react";
 import { BOARDS, type BoardSubject } from "@/lib/examBoards";
-import { LIVE_SUBJECTS, POPULAR, SUBJECTS } from "@/lib/subjects";
-import { beingWritten, writingNote } from "@/lib/writing";
+import { CMS_SUBJECTS, POPULAR, listedOn, styleOf } from "@/lib/subjects";
+import { writingNote } from "@/lib/writing";
 import { ArrowDown, Chevron, Lucide, SearchIcon } from "./icons";
 import AccountPrompt, { type AccountAsk } from "./AccountPrompt";
 import ContributeDialog from "./ContributeDialog";
-import { soonHref } from "@/lib/site";
 
-// shortcut: only these levels are live; add other board/level ids here as their lessons are ready.
-const LIVE: Record<string, string[]> = { caie: ["igcse", "lower-secondary"] };
-const isLive = (b: string, l?: string) => (l ? LIVE[b]?.includes(l) : b in LIVE) ?? false;
+// A level can be chosen once an admin has added a subject to it in the CMS.
+const isLive = (b: string, l?: string) => CMS_SUBJECTS.some((x) => (l ? x.level === `${b}/${l}` : x.level.startsWith(`${b}/`)));
 
 // Highlight colour for the chosen grade in the heading, one per grade (cycles if there are more grades).
 const GRADE_TINTS = ["#e4f59c", "#d7e6fa", "#fbdcc4", "#e6dcfb", "#c9efd9", "#fbd3dc"];
-
-const STYLE = new Map(SUBJECTS.map((x) => [x.name, x]));
 
 const STATUS = {
   writing: { title: "Subjects being written", note: "Teachers are writing these now. Tap one to find out more.", icon: "pen-line" },
@@ -32,7 +28,7 @@ function StatusSection({ kind, items, onOpen }: { kind: keyof typeof STATUS; ite
       <p className="status-note">{st.note}</p>
       <ul className="subject-cards">
         {items.map((x) => (
-          <li key={`${kind}:${x.code ?? x.name}`}>
+          <li key={`${kind}:${x.name}:${x.code}`}>
             <div className="status-card">
               <i aria-hidden="true">
                 <Lucide name={st.icon} size={20} />
@@ -61,19 +57,18 @@ export default function SubjectFinder() {
   const [chosen, setChosen] = useState(false);
   const [grade, setGrade] = useState<string | null>(null);
   const sideRef = useRef<HTMLDivElement>(null);
-  const ready = chosen && grade !== null;
 
   const board = BOARDS.find((b) => b.id === boardId)!;
   const lvl = board.levels.find((l) => l.id === levelId)!;
-  // Open subjects are listed first; those a teacher has started in the CMS are "being written"; the rest "need contributors".
+  const ready = chosen && (grade !== null || !lvl.grades); // a level without grades goes straight to its subjects
+  // Open subjects are listed first; those added in the CMS without lessons yet are "being written"; the rest "need contributors".
   const level = useMemo(() => {
-    const rest = [...lvl.subjects.filter((x) => !LIVE_SUBJECTS.includes(x.name)), ...(lvl.upcoming ?? []), ...(lvl.wanted ?? [])];
-    const writing = beingWritten(boardId, levelId, rest).filter((x) => !LIVE_SUBJECTS.includes(x.name));
+    const added = CMS_SUBJECTS.filter((x) => x.level === `${boardId}/${levelId}`);
     return {
       ...lvl,
-      subjects: lvl.subjects.filter((x) => LIVE_SUBJECTS.includes(x.name)),
-      writing,
-      wanted: rest.filter((x) => !writing.includes(x)),
+      subjects: added.filter((x) => x.href),
+      writing: added.filter((x) => !x.href),
+      wanted: listedOn(boardId, levelId).filter((x) => !added.some((a) => a.listed === x.name)),
     };
   }, [lvl, boardId, levelId]);
   const [note, setNote] = useState<AccountAsk>(null);
@@ -130,7 +125,7 @@ export default function SubjectFinder() {
 
       <div className="finder-layout">
         <div className="finder-side" ref={sideRef}>
-        <p className="finder-label">{chosen ? "Step 2 · Choose your grade" : "Step 1 · Choose your curriculum"}</p>
+        <p className="finder-label">{!chosen ? "Step 1 · Choose your curriculum" : lvl.grades ? "Step 2 · Choose your grade" : "Your curriculum"}</p>
         {chosen ? (
           <nav className="boards" aria-label="Grades">
             <div className="board is-open">
@@ -142,7 +137,7 @@ export default function SubjectFinder() {
                 <b>{board.name}</b> <span>· {level.name}</span>
               </p>
               <ul className="levels">
-                {(level.grades ?? []).map((g) => (
+                {level.grades?.map((g) => (
                   <li key={g}>
                     <button type="button" aria-current={g === grade ? "true" : undefined} onClick={() => setGrade(g)}>
                       {g}
@@ -198,7 +193,7 @@ export default function SubjectFinder() {
 
           {!q && (
             <p className="finder-label">
-              {ready ? "Step 3 · Choose your subject" : expanded ? "All subjects" : "Popular subjects"}
+              {ready ? `Step ${lvl.grades ? 3 : 2} · Choose your subject` : expanded ? "All subjects" : "Popular subjects"}
               {!ready && <span className="finder-lock"> · choose your {chosen ? "grade" : "curriculum"} first</span>}
             </p>
           )}
@@ -206,11 +201,11 @@ export default function SubjectFinder() {
           {subjects.length ? (
             <ul className={`subject-cards${ready ? "" : " is-locked"}`} id="subject-cards">
               {subjects.map((x) => {
-                const st = STYLE.get(x.base)!;
+                const st = styleOf(x.base);
                 return (
                   <li key={x.name}>
                     <a
-                      href={x.href ?? soonHref(x.name)}
+                      href={x.href}
                       className="subject-card"
                       style={{ "--tint": st.tint } as React.CSSProperties}
                       aria-disabled={ready ? undefined : "true"}
@@ -229,7 +224,7 @@ export default function SubjectFinder() {
             </ul>
           ) : (
             <p className="finder-empty">
-              No {level.name} subjects match &ldquo;{query.trim()}&rdquo;. Try another name or a syllabus code.
+              {q ? <>No {level.name} subjects match &ldquo;{query.trim()}&rdquo;. Try another name or a syllabus code.</> : "No lessons are open here yet. The subjects being written are listed below."}
             </p>
           )}
 

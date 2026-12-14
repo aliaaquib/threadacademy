@@ -1,6 +1,6 @@
 import { SITE_NAME, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
 import { courseInfoAt } from "@/lib/courses/info";
-import type { Course, CourseInfo } from "@/lib/courses/types";
+import { inBrackets, type Course, type CourseInfo } from "@/lib/courses/types";
 import { postHref, type Post } from "@/lib/posts";
 import { authorHref, plainName, type Author } from "@/lib/authors";
 
@@ -13,6 +13,7 @@ const abs = (path: string) => (path === "/" ? SITE_URL : SITE_URL + path);
 const courseName = (c: CourseInfo) => `${c.board} ${c.title}`;
 const PROVIDER = { "@type": "Organization", name: SITE_NAME, url: SITE_URL };
 const person = (a: Author) => ({ "@type": "Person", name: plainName(a), url: abs(authorHref(a)), jobTitle: a.role, ...(a.photo && { image: abs(a.photo) }), sameAs: [a.linkedin, a.website].filter(Boolean) });
+const writer = (c: CourseInfo) => (c.author ? person(c.author) : PROVIDER);
 
 export const AuthorLd = ({ author }: { author: Author }) => (
   <JsonLd
@@ -53,24 +54,22 @@ export const CourseLd = ({ course, minutes }: { course: Course; minutes: number 
       {
         "@context": "https://schema.org",
         "@type": "Course",
-        name: `${courseName(course)} (${course.code})`,
-        courseCode: course.code,
+        name: `${courseName(course)}${inBrackets(course)}`,
+        ...(course.code && { courseCode: course.code }),
         description: course.intro,
         url: abs(course.href),
         provider: PROVIDER,
-        author: person(course.author),
+        author: writer(course),
         educationalLevel: course.level,
         inLanguage: "en-GB",
         isAccessibleForFree: true,
         // Google's Course rich result needs at least one offer and course instance.
         offers: { "@type": "Offer", category: "Free", price: 0, priceCurrency: "GBP" },
-        hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online", courseWorkload: `PT${minutes}M`, instructor: person(course.author) },
+        hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online", courseWorkload: `PT${minutes}M`, instructor: writer(course) },
       },
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: course.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
-      },
+      ...(course.faqs.length
+        ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: course.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }]
+        : []),
       breadcrumbs([["Home", "/"], ["Subjects", "/subjects"], [courseName(course), course.href]]),
     ]}
   />
@@ -96,9 +95,9 @@ export function LessonLd({ kind, code, title, notesHref }: { kind: "notes" | "qu
           inLanguage: "en-GB",
           isAccessibleForFree: true,
           about: title,
-          isPartOf: { "@type": "Course", name: `${courseName(course)} (${course.code})`, url: abs(course.href) },
+          isPartOf: { "@type": "Course", name: `${courseName(course)}${inBrackets(course)}`, url: abs(course.href) },
           provider: PROVIDER,
-          author: person(course.author),
+          author: writer(course),
         },
         breadcrumbs([
           ["Home", "/"],

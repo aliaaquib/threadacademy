@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { Course, Topic } from "@/lib/courses/types";
+import { inBrackets, type Course, type Topic } from "@/lib/courses/types";
 import { Chevron, SearchIcon } from "./icons";
 import { authorHref } from "@/lib/authors";
 import KeyTermsList from "./KeyTermsList";
@@ -16,13 +16,13 @@ const modes = (course: Course): { mode: CourseMode; label: string; path: string;
     mode: "quiz",
     label: "Quiz",
     path: "/quiz",
-    intro: `Test yourself on any sub-topic of ${course.board} ${course.title} (${course.code}) with quick self-marking quizzes. They cover the key facts so you can be sure you know everything.`,
+    intro: `Test yourself on any sub-topic of ${course.board} ${course.title}${inBrackets(course)} with quick self-marking quizzes. They cover the key facts so you can be sure you know everything.`,
   },
   {
     mode: "flashcards",
     label: "Flashcards",
     path: "/flashcards",
-    intro: `Use active recall to memorise the key facts for any sub-topic of ${course.board} ${course.title} (${course.code}) with flashcards.`,
+    intro: `Use active recall to memorise the key facts for any sub-topic of ${course.board} ${course.title}${inBrackets(course)} with flashcards.`,
   },
   { mode: "key-terms", label: "Key terms", path: "/key-terms", intro: "" },
 ];
@@ -52,15 +52,17 @@ export default function CourseNotes({ course, mode = "notes" }: { course: Course
     <>
       <header className="course-card">
         <p className="course-tag">
-          {course.board} · {course.code}
+          {course.board}{course.code && ` · ${course.code}`}
         </p>
         <span className="course-icon" aria-hidden="true">{course.icon}</span>
         {/* The visible heading is short; the hidden words make each tab's H1 unique for search engines. */}
-        <h1><span className="sr-only">{course.board} </span>{course.title}<span className="sr-only"> ({course.code}) {({ notes: "notes", quiz: "quizzes", flashcards: "flashcards", "key-terms": "key terms" } as const)[mode]}</span></h1>
-        <a className="course-teacher" href={authorHref(course.author)} rel="author">
-          <small>Written by</small>
-          <b>{course.author.name}</b>
-        </a>
+        <h1><span className="sr-only">{course.board} </span>{course.title}<span className="sr-only">{inBrackets(course)} {({ notes: "notes", quiz: "quizzes", flashcards: "flashcards", "key-terms": "key terms" } as const)[mode]}</span></h1>
+        {course.author && (
+          <a className="course-teacher" href={authorHref(course.author)} rel="author">
+            <small>Written by</small>
+            <b>{course.author.name}</b>
+          </a>
+        )}
       </header>
 
       <nav className="course-tabs" aria-label="Study modes">
@@ -146,7 +148,7 @@ export default function CourseNotes({ course, mode = "notes" }: { course: Course
       {course.papers.every((p) => !p.topics.some(matches)) && <p className="finder-empty">No topics match &ldquo;{query.trim()}&rdquo;.</p>}
       </>}
 
-      <section className="paper course-faq" aria-labelledby="course-faq-h">
+      {course.faqs.length > 0 && <section className="paper course-faq" aria-labelledby="course-faq-h">
         <h2 className="paper-tag" id="course-faq-h">FAQs</h2>
         {course.faqs.map(([q, a]) => (
           // name groups the items so opening one closes the others
@@ -158,7 +160,7 @@ export default function CourseNotes({ course, mode = "notes" }: { course: Course
             <p>{a}</p>
           </details>
         ))}
-      </section>
+      </section>}
     </>
   );
 }

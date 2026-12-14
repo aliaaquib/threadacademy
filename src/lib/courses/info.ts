@@ -1,5 +1,8 @@
 import { AAQUIB_ALI } from "@/lib/authors";
-import type { CourseInfo } from "./types";
+import { BOARDS } from "@/lib/examBoards";
+import { CMS_SUBJECTS, styleOf } from "@/lib/subjects";
+import CMS from "@/content/cms-subjects.json";
+import { inBrackets, type CourseInfo } from "./types";
 
 // The short facts about each live course, kept apart from its topics so lesson pages don't load every course's contents.
 export const CS_INFO: CourseInfo = {
@@ -33,6 +36,24 @@ export const COMPUTING_INFO: CourseInfo = {
     "Study Cambridge Lower Secondary Computing (0860) one short lesson at a time, from Stage 7 to Stage 9. Each lesson has instant checks, worked examples, a quiz and flashcards, and the programming examples use Python.",
 };
 
-export const COURSE_INFO = [CS_INFO, COMPUTING_INFO];
+// Subjects an admin added in the CMS open by themselves once they have a published lesson.
+export const CMS_INFO: CourseInfo[] = CMS.flatMap((c, i) => {
+  if (!c.live || [CS_INFO.id, COMPUTING_INFO.id].includes(c.id)) return [];
+  const [boardId, levelId] = c.level.split("/");
+  const info = {
+    id: c.id,
+    key: c.id.replace("/", "-"),
+    code: CMS_SUBJECTS[i].code ?? "",
+    board: c.board,
+    level: boardId.startsWith("cms-") ? c.board : BOARDS.find((b) => b.id === boardId)!.levels.find((l) => l.id === levelId)!.name,
+    title: CMS_SUBJECTS[i].name,
+    icon: styleOf(CMS_SUBJECTS[i].base).icon,
+    href: `/learn/${c.id}`,
+    intro: "",
+  };
+  return [{ ...info, intro: `Study ${info.board} ${info.title}${inBrackets(info)} one short lesson at a time. Each lesson has notes, instant checks, a quiz and flashcards. New lessons are added as our teachers finish them.` }];
+});
+
+export const COURSE_INFO = [CS_INFO, COMPUTING_INFO, ...CMS_INFO];
 /** The course a page belongs to, from any address inside it. */
 export const courseInfoAt = (href: string) => COURSE_INFO.find((c) => href === c.href || href.startsWith(`${c.href}/`))!;

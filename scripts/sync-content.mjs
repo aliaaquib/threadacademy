@@ -4,7 +4,7 @@
 //   ../thread academy cms   the CMS repo next to this one (local work)
 //   CMS_GITHUB_TOKEN    a read-only token: the CMS repo (CMS_REPO, default aliaaquib/threadacademy-cms) is cloned (Vercel builds)
 // Writes src/content/cms.json (everything, for the pages), src/content/cms-index.json (light, for the course lists)
-// and src/content/cms-subjects.json (subjects whose teachers have started writing them, for the subjects page).
+// src/content/cms-subjects.json (every subject added in the CMS) and src/content/cms-topics.json (their topic lists).
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -71,10 +71,25 @@ const out = join(root, "src", "content");
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, "cms.json"), JSON.stringify(all, null, 2));
 writeFileSync(join(out, "cms-index.json"), JSON.stringify(all.map(({ notes, quiz, cards, ...rest }) => rest), null, 2));
-// A subject counts as being written once it has topics in the CMS. codes: the syllabus codes in its name, e.g. "(0610/0970)".
-const courses = JSON.parse(readFileSync(join(cmsDir, "cms", "courses.json"), "utf8"));
-const writing = courses
-  .filter((c) => c.topics.length)
-  .map((c) => ({ id: c.id, name: c.name, codes: (c.name.match(/\(([^)]*)\)\s*$/)?.[1] ?? "").split(/[^0-9A-Za-z]+/).filter(Boolean) }));
-writeFileSync(join(out, "cms-subjects.json"), JSON.stringify(writing, null, 2));
-console.log(`sync-content: ${all.length} sub-topic(s), ${writing.length} subject(s) being written, from ${cmsDir}`);
+// Every subject an admin has added. live: it has published lessons, so it gets a course page; the others show as being written.
+// codes: the syllabus codes in its name, e.g. "(0610/0970)".
+const cmsJson = (file) => JSON.parse(readFileSync(join(cmsDir, "cms", file), "utf8"));
+const courses = cmsJson("courses.json");
+const levels = new Map(cmsJson("levels.json").map((l) => [l.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"), l]));
+const CODES = /\s*\(([^)]*\d[^)]*)\)\s*$/;
+const subjects = courses.map(({ id, name, board }) => {
+  const prefix = id.split("/")[0];
+  // An exam board the admin typed in becomes one of its own on the site ("cms-": never mixed up with a listed one).
+  const level = levels.get(prefix) ?? (board && { name: board, site: `cms-${prefix}/all` });
+  if (!level) {
+    console.error(`sync-content: the curriculum of "${name}" (${id}) is not in the CMS's cms/levels.json and it has no board name`);
+    process.exit(1);
+  }
+  const bare = name.replace(CODES, "").trim();
+  const title = (bare.toLowerCase().startsWith(level.name.toLowerCase()) && bare.slice(level.name.length).trim()) || bare;
+  const codes = (name.match(CODES)?.[1] ?? "").split(/[^0-9A-Za-z]+/).filter(Boolean);
+  return { id, title, codes, board: level.name, level: level.site, live: all.some((s) => s.course === id) };
+});
+writeFileSync(join(out, "cms-subjects.json"), JSON.stringify(subjects, null, 2));
+writeFileSync(join(out, "cms-topics.json"), JSON.stringify(Object.fromEntries(courses.map((c) => [c.id, c.topics.map((t) => ({ n: t.n, title: t.title, subtopics: t.subtopics.map(({ code, title }) => ({ code, title })) }))])), null, 2));
+console.log(`sync-content: ${all.length} sub-topic(s), ${subjects.length} subject(s), from ${cmsDir}`);
