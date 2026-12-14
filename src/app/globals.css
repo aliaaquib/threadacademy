@@ -718,7 +718,7 @@ a.sub-link:hover .sub-name { text-decoration: underline; text-underline-offset: 
 .code-block { margin: 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--cream); overflow-x: auto; line-height: 1.65; }
 .lesson code, .notes code { padding: 1px 6px; border-radius: 6px; background: var(--cream-2); font: 700 .92em ui-monospace, Menlo, monospace; color: var(--ink); }
 .lesson .code-block code, .notes .code-block code { padding: 0; background: none; white-space: pre; }
-.lesson-body { display: grid; gap: 56px; margin-top: 48px; }
+.lesson-body { display: grid; gap: 56px; margin-top: 48px; overflow-wrap: anywhere; }
 .lesson-body h2 { font-size: 28px; line-height: 1.1; }
 .lesson-body p { line-height: 1.7; color: var(--text); }
 .lesson-body b { color: var(--ink); }
@@ -749,7 +749,7 @@ a.sub-link:hover .sub-name { text-decoration: underline; text-underline-offset: 
 .lesson-figure svg { display: block; width: 100%; max-width: 440px; margin: 0 auto; }
 /* CMS note blocks: lists and tables */
 .note-card > ul { display: grid; gap: 8px; margin: 0; padding-left: 22px; line-height: 1.7; color: var(--text); }
-.cms-table { max-width: 100%; overflow-x: auto; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--card); }
+.cms-table { max-width: 100%; overflow-wrap: normal; overflow-x: auto; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--card); }
 .cms-table table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); line-height: 1.5; }
 .cms-table caption { padding: 10px 14px; border-bottom: 1px solid var(--line); font-weight: 800; color: var(--ink); text-align: left; caption-side: top; }
 .cms-table :is(th, td) { padding: 10px 14px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; color: var(--text); }
