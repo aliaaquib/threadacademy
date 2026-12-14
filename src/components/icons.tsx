@@ -184,6 +184,12 @@ const LUCIDE: Record<string, React.ReactNode> = {
       <path d="M10 22h4" />
     </>
   ),
+  calendar: (
+    <>
+      <path d="M8 2v4M16 2v4M3 10h18" />
+      <rect width="18" height="18" x="3" y="4" rx="2" />
+    </>
+  ),
   hourglass: (
     <>
       <path d="M5 22h14" />

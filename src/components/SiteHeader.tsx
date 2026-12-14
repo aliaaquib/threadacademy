@@ -12,7 +12,7 @@ import { soonHref } from "@/lib/site";
 
 type MenuId = "course" | "features" | "tools" | null;
 
-const LINKS = ["Blogs"];
+const LINKS = [["Blog", "/blog"]];
 
 const FEATURE_GROUPS = [
   {
@@ -223,8 +223,8 @@ export default function SiteHeader() {
             </div>
           </div>
 
-          {LINKS.map((l) => (
-            <a href={soonHref(l)} className="nav-item" key={l}>{l}</a>
+          {LINKS.map(([name, href]) => (
+            <a href={href} className="nav-item" key={href}>{name}</a>
           ))}
 
         </nav>
@@ -296,8 +296,8 @@ export default function SiteHeader() {
             <a href={soonHref(c.name)} key={c.name}>{c.name}</a>
           ))}
         </details>
-        {LINKS.map((l) => (
-          <a href={soonHref(l)} className="mobile-link" key={l}>{l}</a>
+        {LINKS.map(([name, href]) => (
+          <a href={href} className="mobile-link" key={href}>{name}</a>
         ))}
       </div>
       <ContributeDialog subject={contribute} onClose={() => setContribute(null)} />

@@ -1,6 +1,7 @@
 import { SITE_NAME, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
 import { courseInfoAt } from "@/lib/courses/info";
 import type { Course, CourseInfo } from "@/lib/courses/types";
+import { postHref, type Post } from "@/lib/posts";
 import { authorHref, plainName, type Author } from "@/lib/authors";
 
 // schema.org data for search engines; "<" is escaped so lesson text can't close the script tag.
@@ -18,6 +19,15 @@ export const AuthorLd = ({ author }: { author: Author }) => (
     data={[
       { "@context": "https://schema.org", "@type": "ProfilePage", url: abs(authorHref(author)), mainEntity: { ...person(author), description: author.summary, worksFor: [PROVIDER, { "@type": "EducationalOrganization", name: author.school }] } },
       breadcrumbs([["Home", "/"], [plainName(author), authorHref(author)]]),
+    ]}
+  />
+);
+
+export const PostLd = ({ post }: { post: Post }) => (
+  <JsonLd
+    data={[
+      { "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, description: post.summary, datePublished: post.date, url: abs(postHref(post)), image: abs("/og-image.png"), inLanguage: "en-GB", author: person(post.author), publisher: PROVIDER },
+      breadcrumbs([["Home", "/"], ["Blog", "/blog"], [post.title, postHref(post)]]),
     ]}
   />
 );

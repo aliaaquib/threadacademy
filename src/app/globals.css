@@ -1157,6 +1157,166 @@ body:has(.author-page) { --cream: #fff; }
 .legal-body b { color: var(--ink); }
 @media (max-width: 760px) { .legal { padding-top: 40px; } .legal-intro { font-size: var(--fs-body); } }
 
+/* about, contact and blog */
+.pg { max-width: var(--page); margin: 0 auto; padding: 0 24px; }
+.pg ::selection { background: var(--lime); color: var(--lime-ink); }
+body:has(.pg-hero, .contact) { background: radial-gradient(1100px 620px at 50% 0, var(--tint-learn), transparent 72%) no-repeat var(--cream); }
+.pg-hero { padding: 88px 0 72px; }
+.pg-hero h1, .contact-intro h1 { font-size: var(--fs-h1); line-height: 1.03; letter-spacing: -.03em; }
+.pg-hero p { max-width: 46ch; margin: 20px 0 32px; font-size: 20px; line-height: 1.55; color: var(--text); text-wrap: pretty; }
+.pg section > h2 { font-size: var(--fs-h2); }
+
+.about-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 56px; }
+.about-hero h1 { max-width: 13ch; }
+.about-why { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: center; padding: 72px 0; border-top: 1px solid var(--line-strong); }
+.about-why h2 { margin-bottom: 20px; font-size: var(--fs-h2); }
+.about-why div > p { max-width: 60ch; font-size: var(--fs-lead); line-height: 1.65; color: var(--text); }
+.about-why div > p + p { margin-top: 16px; }
+.about-why figure { margin: 0; }
+.about-why blockquote { margin: 0; font: 500 clamp(24px, 2.7vw, 32px)/1.28 var(--font-display), Georgia, serif; letter-spacing: -.015em; text-wrap: pretty; }
+.about-why figcaption, .contact-person, .post-by { display: flex; align-items: center; gap: 14px; font-size: var(--fs-sm); line-height: 1.5; color: var(--muted); }
+.about-why figcaption { margin-top: 28px; }
+.about-why img, .contact-person img, .post-by img { flex: none; border-radius: 50%; object-fit: cover; }
+.about-why figcaption a, .contact-person a, .post-by a { font-weight: 800; color: var(--ink); text-decoration: none; }
+.about-why figcaption a { display: block; font-size: var(--fs-body); }
+:is(.about-why figcaption, .contact-person, .post-by) a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.about-lesson { padding: 72px 0 88px; border-top: 1px solid var(--line-strong); }
+.about-lesson > p { margin-top: 12px; font-size: var(--fs-lead); color: var(--text); }
+.about-lesson ol { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px; margin: 48px 0 0; padding: 84px 0 0; list-style: none; }
+.about-thread { position: absolute; top: 0; left: 0; width: 100%; height: 60px; overflow: visible; }
+.about-thread path { fill: none; stroke: var(--olive); stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 1; }
+.about-lesson li { position: relative; }
+/* the hole the thread passes through */
+.about-lesson li::before { content: ""; position: absolute; top: -62px; left: 0; width: 16px; height: 16px; border: 3px solid var(--olive); border-radius: 50%; background: var(--lime); }
+.about-lesson h3 { font: 800 var(--fs-body)/1.4 var(--font-body), sans-serif; letter-spacing: 0; color: var(--olive); }
+.about-lesson li > p { font-size: var(--fs-ui); line-height: 1.6; color: var(--text); }
+.about-lesson li > .about-example { margin: 10px 0 14px; font: 500 24px/1.25 var(--font-display), Georgia, serif; letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .about-thread path { animation: sew linear both; animation-timeline: view(); animation-range: entry 60% cover 50%; }
+  }
+}
+@keyframes sew { from { stroke-dashoffset: .75; } to { stroke-dashoffset: 0; } }
+
+.about-courses > div { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 28px 0 20px; }
+.about-courses > p { color: var(--text); }
+.about-courses > div a { position: relative; display: grid; align-content: end; gap: 6px; min-height: 232px; padding: 28px; border-radius: 16px; background: #dcefa0; color: var(--lime-ink); text-decoration: none; transition: background .2s var(--ease); }
+.about-courses > div a + a { background: #cfe0f3; color: #173a66; }
+.about-courses > div a:hover { background: #d2ea88; }
+.about-courses > div a + a:hover { background: #bfd5ee; }
+.about-courses span { font-weight: 700; }
+.about-courses b { font: 500 clamp(30px, 3.6vw, 44px)/1.05 var(--font-display), Georgia, serif; letter-spacing: -.02em; }
+.about-courses small { font-size: var(--fs-ui); }
+.about-courses svg { position: absolute; top: 28px; right: 28px; width: 24px; height: 24px; transition: transform .25s var(--ease); }
+.about-courses a:hover svg { transform: translateX(4px); }
+
+.about-promises { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 56px; margin-top: 88px; padding: 64px; border-radius: 16px; background: var(--lime-ink); color: #dfe6c6; }
+.about-promises h2 { color: var(--lime); }
+.about-promises ul { margin: 0; padding: 0; list-style: none; }
+.about-promises li { padding: 20px 0; border-top: 1px solid rgb(216 255 62 / .22); font-size: var(--fs-lead); line-height: 1.55; text-wrap: pretty; }
+.about-promises li:first-child { padding-top: 0; border-top: 0; }
+.about-promises li:last-child { padding-bottom: 0; }
+.about-promises b { color: #fff; }
+.about-promises a { text-underline-offset: 3px; }
+.about-promises :focus-visible { outline-color: var(--lime); }
+.about-help { padding: 88px 0 0; text-align: center; }
+.about-help > p { margin: 14px auto 28px; font-size: var(--fs-lead); color: var(--text); text-wrap: balance; }
+
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 88px; align-items: start; padding-top: 88px; }
+.contact-intro > p { margin: 18px 0 36px; font-size: 20px; line-height: 1.5; color: var(--text); }
+.contact-email { display: block; margin-bottom: 20px; font: 500 clamp(20px, 2.9vw, 33px)/1.2 var(--font-display), Georgia, serif; letter-spacing: -.02em; overflow-wrap: anywhere; text-decoration-color: var(--olive); text-decoration-thickness: 2px; text-underline-offset: 8px; }
+.contact-email:hover { color: var(--olive); }
+.contact-person { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line-strong); font-size: var(--fs-ui); }
+.contact-person p { max-width: 34ch; }
+.contact-reasons { padding: 36px 36px 28px; border-radius: 16px; background: var(--card); box-shadow: 0 24px 48px -28px rgb(39 51 0 / .28); }
+.contact .contact-reasons > h2 { font-size: 26px; }
+.contact-reasons ul { margin: 16px 0 0; padding: 0; list-style: none; }
+.contact-reasons li a { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin: 0 -16px; padding: 18px 16px; border-radius: 12px; font-size: var(--fs-ui); line-height: 1.5; color: var(--text); text-decoration: none; transition: background .2s var(--ease); }
+.contact-reasons li + li { border-top: 1px solid var(--line); }
+.contact-reasons li b { display: block; margin-bottom: 2px; font-size: 17px; color: var(--ink); }
+.contact-reasons li a:hover { background: var(--tint-learn); }
+.contact-reasons li svg { flex: none; color: var(--olive); transition: transform .25s var(--ease); }
+.contact-reasons li a:hover svg { transform: translateX(4px); }
+.contact-reasons > p { margin-top: 16px; padding-top: 18px; border-top: 1px solid var(--line); font-size: var(--fs-sm); color: var(--muted); }
+
+/* blog: the layout of the blog on aaquibali.com, in our fonts and green */
+body:has(.blog) { --cream: #fffefd; }
+.blog { max-width: 832px; padding-top: 80px; }
+.blog > h1 { font-size: clamp(36px, 4.4vw, 48px); }
+.blog-lede { margin-top: 10px; color: var(--muted); }
+.post-tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 36px 0 40px; }
+.post-tags button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px; border: 1px solid #e2e0da; border-radius: 999px; background: #fff; font-size: var(--fs-sm); font-weight: 600; color: var(--text); cursor: pointer; transition: background .15s var(--ease); }
+.post-tags button:hover { background: #f6f5f2; }
+.post-tags button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
+.post-tags span { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: rgb(0 0 0 / .06); font-size: var(--fs-2xs); }
+.post-tags [aria-pressed="true"] span { background: rgb(255 255 255 / .2); }
+.posts { display: grid; gap: 24px; margin: 0; padding: 0; list-style: none; }
+.post-poster { display: block; width: 100%; height: auto; background: #f6f5f2; }
+.post-card { position: relative; display: grid; grid-template-columns: 320px minmax(0, 1fr); border: 2px dashed rgb(0 0 0 / .16); border-radius: 16px; background: #fff; overflow: hidden; transition: border-color .3s; }
+.post-card:hover { border-color: rgb(0 0 0 / .36); }
+.post-card:has(a:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
+.post-card .post-poster { height: 100%; }
+.post-card > div { align-self: center; padding: 24px; }
+.post-card h2 { font-size: 24px; line-height: 1.2; }
+.post-card h2 a { text-decoration: none; outline: 0; }
+.post-card h2 a::after { content: ""; position: absolute; inset: 0; } /* the whole card is the link */
+.post-card h2 + p { margin: 8px 0 14px; font-size: var(--fs-ui); line-height: 1.6; color: var(--text); }
+.post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: var(--fs-xs); color: var(--muted); }
+.post-meta span { margin-right: 4px; padding: 2px 10px; border-radius: 999px; background: var(--tint-learn); font-weight: 700; color: var(--olive); }
+.post-read { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 8px 16px; border-radius: 999px; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 3px 10px rgb(0 0 0 / .08); font-size: var(--fs-xs); font-weight: 700; }
+.post-read svg { transition: transform .2s var(--ease); }
+.post-card:hover .post-read svg { transform: translateX(4px); }
+
+.post > * { max-width: 640px; margin-inline: auto; }
+.post-back { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin-bottom: 20px; font-size: var(--fs-sm); font-weight: 600; color: var(--muted); text-decoration: none; }
+.post-back:hover { color: var(--ink); }
+.post-back svg { transform: scaleX(-1); }
+.post article > .post-poster { border-radius: 16px; }
+.post-head { margin-top: 28px; }
+.post-head h1 { margin: 14px 0 12px; font-size: clamp(30px, 4vw, 40px); line-height: 1.1; }
+.post-head h1 + p { font-size: var(--fs-lead); line-height: 1.55; color: var(--muted); }
+.post-by { margin-top: 20px; gap: 8px; }
+.post-body { margin-top: 40px; }
+.post-body :is(p, li) { font-size: 17px; }
+.post-body a { font-weight: 700; color: var(--olive); text-underline-offset: 3px; }
+.post-body h2 { margin: 44px 0 10px; font-size: 24px; }
+.post-body p + p, .post-body p + ul, .post-body ul + p { margin-top: 16px; }
+.post-body ul { gap: 10px; }
+.post-body li::marker { color: var(--olive); }
+.post-body :is(.cms-table, .code-block) { margin: 24px 0; }
+.post-body td { font-variant-numeric: tabular-nums; }
+.post-more { max-width: 784px; margin-top: 72px; }
+.post-more > h2 { margin-bottom: 24px; font-size: 28px; }
+
+@media (max-width: 900px) {
+  .about-why, .contact, .about-promises { grid-template-columns: 1fr; gap: 44px; }
+  .about-promises { gap: 28px; padding: 44px 32px; }
+  .about-lesson ol { grid-template-columns: 1fr; gap: 36px; margin-top: 36px; padding: 0 0 0 40px; }
+  .about-thread { display: none; }
+  .about-lesson li::before { top: 4px; left: -40px; z-index: 1; }
+  .about-lesson li:not(:last-child)::after { content: ""; position: absolute; top: 14px; bottom: -44px; left: -34px; width: 4px; border-radius: 2px; background: var(--olive); }
+}
+@media (max-width: 760px) {
+  .pg { padding: 0 18px; }
+  .pg-hero { padding: 48px 0; }
+  .pg-hero p, .contact-intro > p { font-size: var(--fs-lead); }
+  .about-hero { grid-template-columns: 1fr; gap: 32px; }
+  .about-hero > svg { width: 220px; justify-self: center; }
+  .about-why, .about-lesson { padding: 52px 0; }
+  .about-courses > div { grid-template-columns: 1fr; gap: 14px; }
+  .about-courses > div a { min-height: 180px; padding: 22px; }
+  .about-promises { margin-top: 64px; padding: 36px 22px; }
+  .about-help { padding-top: 64px; }
+  .blog { padding-top: 40px; }
+  .post-tags { margin: 24px 0 28px; }
+  .post-card { grid-template-columns: 1fr; }
+  .contact { padding-top: 48px; }
+  .contact-email { font-size: clamp(19px, 6.1vw, 30px); }
+  .contact-reasons { padding: 28px 22px 22px; }
+  .post-more { margin-top: 56px; }
+}
+
 /* sign in / sign up (Cognito's layout: logo only, one centred card, mascot peeking over the corner) */
 .auth-page { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; padding: 20px 24px 48px; }
 .auth-brand { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; text-decoration: none; }

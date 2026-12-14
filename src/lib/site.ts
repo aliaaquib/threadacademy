@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 export const SITE_URL = "https://threadacademy.org";
 export const SITE_NAME = "Thread Academy";
 // Public contact address: shown on the terms and privacy pages, and where note problem reports are emailed.
-export const CONTACT_EMAIL = "imaaquibali@gmail.com";
+export const CONTACT_EMAIL = "threadacademy.org@gmail.com";
 
 // The CMS: the "Become a contributor" form sends requests to its /api/contribute endpoint. Override when testing locally.
 export const CMS_URL = process.env.NEXT_PUBLIC_CMS_URL ?? "https://cms.threadacademy.org";

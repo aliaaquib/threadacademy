@@ -4,7 +4,7 @@
 
 Thread Academy is for secondary-school students studying for exams such as Cambridge IGCSE, and for teachers who want free material to use in class or set as homework. Lessons are written by subject teachers and follow the official exam syllabus.
 
-Live now: Cambridge IGCSE Computer Science (0478). Other subjects and exam boards (Pearson Edexcel, AQA, A Level) are listed on the site and are being written.
+Live now: Cambridge IGCSE Computer Science (0478) and Cambridge Lower Secondary Computing (0860). Other subjects and exam boards (Pearson Edexcel, AQA, A Level) are listed on the site and are being written.
 
 ## Main pages
 
@@ -14,6 +14,8 @@ Live now: Cambridge IGCSE Computer Science (0478). Other subjects and exam board
 - [IGCSE Computer Science key terms](https://threadacademy.org/learn/cambridge-igcse/computer-science/key-terms): definitions, A to Z or by topic
 - [IGCSE Computer Science quizzes](https://threadacademy.org/learn/cambridge-igcse/computer-science/quiz): self-marking quizzes per sub-topic
 - [IGCSE Computer Science flashcards](https://threadacademy.org/learn/cambridge-igcse/computer-science/flashcards): flashcards per sub-topic
+- [Cambridge Lower Secondary Computing (0860)](https://threadacademy.org/learn/cambridge-lower-secondary/computing): Stage 7, Stage 8 and Stage 9
+- [Blog](https://threadacademy.org/blog): revision plans, exam skills and guides for parents
 
 ## Example lessons
 
@@ -23,6 +25,8 @@ Live now: Cambridge IGCSE Computer Science (0478). Other subjects and exam board
 
 ## More
 
+- [About](https://threadacademy.org/about): who writes the lessons and how they work
+- [Contact](https://threadacademy.org/contact)
 - [Sitemap](https://threadacademy.org/sitemap.xml): every public page
 - [Terms of Use](https://threadacademy.org/terms)
 - [Privacy Policy and contact details](https://threadacademy.org/privacy)
