@@ -1,4 +1,16 @@
 import type { LucideName } from "@/components/icons";
+import { CMS_URL } from "@/lib/site";
+
+/** Sends a contributor or teacher account request to the CMS, which saves it and emails the admins. Returns what went wrong, or null once it is saved. */
+export async function sendRequest(data: object): Promise<string | null> {
+  try {
+    const res = await fetch(`${CMS_URL}/api/contribute`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+    const out = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+    return res.ok && out.ok ? null : (out.error ?? "We couldn't send your request. Please try again.");
+  } catch {
+    return "We couldn't reach Thread Academy. Check your connection and try again.";
+  }
+}
 
 // Why help write lessons: shown in the Contribute popup and on /contribute.
 // shortcut: these benefits are promises; make sure each one is real (contributors page, references) before launch.

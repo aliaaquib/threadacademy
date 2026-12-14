@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Lucide } from "./icons";
-import { CMS_URL } from "@/lib/site";
+import { sendRequest } from "@/lib/contribute";
 import { SUBJECTS } from "@/lib/subjects";
 
 // Must match the lists in the CMS (lib/requests.ts), which checks every answer again.
@@ -27,22 +27,12 @@ export default function ContributeForm() {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget));
     setSending(true);
-    setError("");
-    try {
-      const res = await fetch(`${CMS_URL}/api/contribute`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, consent: data.consent === "on" }),
-      });
-      const out = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
-      if (res.ok && out.ok) {
-        setSent(true);
-        window.scrollTo(0, 0);
-      } else setError(out.error ?? "We couldn't send your request. Please try again.");
-    } catch {
-      setError("We couldn't reach Thread Academy. Check your connection and try again.");
-    }
+    const problem = await sendRequest({ ...data, consent: data.consent === "on" });
     setSending(false);
+    setError(problem ?? "");
+    if (problem) return;
+    setSent(true);
+    window.scrollTo(0, 0);
   };
 
   if (sent)

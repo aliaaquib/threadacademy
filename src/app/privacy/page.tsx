@@ -4,7 +4,7 @@ import LegalPage, { CONTACT, OWNER } from "@/components/LegalPage";
 
 export const metadata: Metadata = pageMeta("Privacy Policy · Thread Academy", "What information Thread Academy collects when you use our free lessons, why we collect it, and the choices and rights you have.", "/privacy");
 
-// Keep this in step with the code: no cookies yet; lesson progress and the cookie choice are kept in the browser; Vercel Web Analytics (cookieless) counts visits.
+// Keep this in step with the code: the only cookie keeps teachers signed in to the CMS; lesson progress and the cookie choice are kept in the browser; Vercel Web Analytics (cookieless) counts visits.
 const SECTIONS = [
   {
     id: "summary",
@@ -43,7 +43,7 @@ const SECTIONS = [
           <b>When you use your account.</b> The lessons you&rsquo;ve finished, the subjects you&rsquo;ve voted for and the subjects you&rsquo;ve asked to hear about.
         </p>
         <p>
-          <b>When you contribute or contact us.</b> Your name, email and what you send us.
+          <b>When you ask for a teacher account, contribute or contact us.</b> Your name, email, the subject you want to write and anything else you send us.
         </p>
       </>
     ),
@@ -65,11 +65,11 @@ const SECTIONS = [
     title: "Cookies",
     body: (
       <p>
-        Thread Academy doesn&rsquo;t set any cookies at the moment, and it doesn&rsquo;t use advertising trackers. We count visits with Vercel Web Analytics, which
+        Thread Academy doesn&rsquo;t set any cookies when you read lessons, and it doesn&rsquo;t use advertising trackers. We count visits with Vercel Web Analytics, which
         doesn&rsquo;t use cookies and doesn&rsquo;t identify you; it tells us things like which pages are read, roughly which country visits come from and what kind
         of device is used. Your browser keeps your lesson progress and your cookie choice on your own device; they aren&rsquo;t sent to us. When you first visit,
         we ask whether you accept non-essential cookies. We won&rsquo;t load anything non-essential unless you accept, and you can change your mind by clearing this
-        site&rsquo;s data in your browser. When accounts open, we&rsquo;ll use one essential cookie to keep you signed in.
+        site&rsquo;s data in your browser. Teachers who sign in to write lessons get one essential cookie, which keeps them signed in for a week.
       </p>
     ),
   },
@@ -139,7 +139,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="9 December 2026"
+      updated="14 December 2026"
       intro={
         <p>
           This policy explains what information Thread Academy collects, why, and the choices you have. It should be read with our <a href="/terms">Terms of Use</a>.
