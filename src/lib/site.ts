@@ -22,16 +22,17 @@ export const SOCIAL_LINKS: { name: string; url: string }[] = [
   { name: "X", url: "" },
 ].filter((s) => s.url);
 
-// The share picture, rendered by app/og-image.png/route.tsx.
+// The home page's share picture, rendered by app/og-image.png/route.tsx. Every other page has its own (pageMeta).
 export const OG_IMAGE = { url: "/og-image.png", width: 1200, height: 630, alt: "Thread Academy: school subjects, explained step by step" };
 
-// Per-page title, description and sharing preview.
+// Per-page title, description and sharing preview, with the page's own picture from app/og/[...path]/route.tsx.
 export function pageMeta(title: string, description: string, path: string): Metadata {
+  const image = { ...OG_IMAGE, url: `/og${path}.png`, alt: title };
   return {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { type: "website", siteName: SITE_NAME, locale: "en_GB", title, description, url: path, images: [OG_IMAGE] },
-    twitter: { card: "summary_large_image", title, description, images: [OG_IMAGE] },
+    openGraph: { type: "website", siteName: SITE_NAME, locale: "en_GB", title, description, url: path, images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }

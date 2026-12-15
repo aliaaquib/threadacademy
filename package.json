@@ -9,7 +9,8 @@
     "build": "next build",
     "start": "npx serve out",
     "typecheck": "tsc --noEmit",
-    "prebuild": "node scripts/sync-content.mjs"
+    "prebuild": "node scripts/sync-content.mjs",
+    "postbuild": "node scripts/check-previews.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
