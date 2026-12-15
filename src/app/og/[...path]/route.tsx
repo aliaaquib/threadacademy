@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 import { Silky } from "@/components/Silky";
 import { COURSES } from "@/lib/courses";
 import { POSTS, postHref } from "@/lib/posts";
+import { LABS, LAB_SUBJECTS, labHref, labSubjectHref } from "@/lib/labs";
 
 // Each page's own sharing picture, /og/<page address>.png, which pageMeta (lib/site.ts) points to.
 // Rendered once at build time like app/og-image.png (the home page's), in the same style.
@@ -15,6 +16,7 @@ type Preview = { kicker: string; title: string; tag: string };
 const PAGES: Record<string, Preview> = {
   "/subjects": { kicker: "Thread Academy", title: "Choose your subject", tag: "Every board and level" },
   "/about": { kicker: "Thread Academy", title: "About Thread Academy", tag: "Free lessons for everyone" },
+  "/labs": { kicker: "Thread Academy", title: "Labs", tag: "Try it yourself" },
   "/blog": { kicker: "Thread Academy", title: "Blog", tag: "Revision plans and exam skills" },
   "/contact": { kicker: "Thread Academy", title: "Contact us", tag: "We reply by email" },
   "/contribute": { kicker: "Thread Academy", title: "Help write free lessons", tag: "Become a contributor" },
@@ -28,6 +30,8 @@ const PAGES: Record<string, Preview> = {
 
 function previews() {
   const all = new Map(Object.entries(PAGES));
+  for (const s of LAB_SUBJECTS) all.set(labSubjectHref(s), { kicker: "Thread Academy Labs", title: `${s.name} labs`, tag: "Try it yourself" });
+  for (const l of LABS) all.set(labHref(l), { kicker: "Thread Academy lab", title: l.title, tag: "Try it yourself" });
   for (const p of POSTS) all.set(postHref(p), { kicker: "Thread Academy blog", title: p.title, tag: `${p.minutes} min read` });
   for (const c of COURSES) {
     const course = `${c.board} ${c.title}`;
