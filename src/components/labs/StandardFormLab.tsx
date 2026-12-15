@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from "react";
 
 // The seven standard form classroom games live in one self-contained page (public/labs), shown here in a frame
 // that grows to fit it. The page reports its height; "Open on its own" gives teachers a clean tab for the board.
-const SRC = "/labs/standard-form-games.html";
+// Vercel serves public .html files only without the extension (".html" is a 404 there); the dev server needs it.
+const SRC = process.env.NODE_ENV === "development" ? "/labs/standard-form-games.html" : "/labs/standard-form-games";
 
 export default function StandardFormLab() {
   const frame = useRef<HTMLIFrameElement>(null);
