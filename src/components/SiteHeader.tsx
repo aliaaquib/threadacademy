@@ -28,6 +28,7 @@ const FEATURE_GROUPS = [
   {
     title: "Practise & prepare",
     items: [
+      { name: "Labs", icon: "flask", tint: "#e3efe6", href: "/labs" },
       { name: "Quizzes", icon: "quiz", tint: "#fde8ec" },
       { name: "Exam questions", icon: "pencil", tint: "#fdf3d6" },
       { name: "Past papers", icon: "scroll", tint: "#e3f3f6" },
@@ -40,7 +41,7 @@ const FEATURE_GROUPS = [
 // Same icon + tint as each item's row in the menus, so search rows look identical.
 const SEARCH_ITEMS: SearchItem[] = [
   ...SUBJECTS.map((x) => ({ name: x.name, kind: "Subject", href: subjectHref(x.name), tint: x.tint, icon: x.icon })),
-  ...FEATURE_GROUPS.flatMap((g) => g.items).map((f) => ({ name: f.name, kind: "Feature", href: soonHref(f.name), tint: f.tint, icon: <FeatureIcon name={f.icon} /> })),
+  ...FEATURE_GROUPS.flatMap((g) => g.items).map((f) => ({ name: f.name, kind: "Feature", href: f.href ?? soonHref(f.name), tint: f.tint, icon: <FeatureIcon name={f.icon} /> })),
   ...TOOL_CATEGORIES.flatMap((c) => c.tools).map((t) => ({ name: t.name, kind: "Teacher tool", href: soonHref(t.name), tint: t.tint, icon: <FeatureIcon name={t.icon} />, ai: t.ai })),
 ];
 // Empty search shows the same Popular list as the Subjects menu.
@@ -163,7 +164,7 @@ export default function SiteHeader() {
                 <div className="mega-subjects" key={g.title}>
                   <small>{g.title}</small>
                   {g.items.map((f) => (
-                    <a href={soonHref(f.name)} className="mega-subject" key={f.name} style={{ "--tint": f.tint } as React.CSSProperties}>
+                    <a href={f.href ?? soonHref(f.name)} className="mega-subject" key={f.name} style={{ "--tint": f.tint } as React.CSSProperties}>
                       <i aria-hidden="true"><FeatureIcon name={f.icon} /></i>
                       <span>{f.name}</span>
                       <Chevron />
@@ -287,7 +288,7 @@ export default function SiteHeader() {
         <details>
           <summary>Features</summary>
           {FEATURE_GROUPS.flatMap((g) => g.items).map((f) => (
-            <a href={soonHref(f.name)} key={f.name}>{f.name}</a>
+            <a href={f.href ?? soonHref(f.name)} key={f.name}>{f.name}</a>
           ))}
         </details>
         <details>
