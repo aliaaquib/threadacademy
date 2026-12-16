@@ -40,6 +40,15 @@ export const CMS_SUBJECTS = CMS.map((c) => {
   return { name: listed?.name ?? c.title, code: listed?.code ?? (c.codes.join("/") || undefined), base, listed: listed?.name, level: c.level, href: c.live ? `/learn/${c.id}` : undefined };
 });
 
+/** A board can be opened once an admin has added a subject to it in the CMS. */
+export const isLiveBoard = (boardId: string) => CMS_SUBJECTS.some((x) => x.level.startsWith(`${boardId}/`));
+
+/** Every subject of a level in examBoards.ts order, then any the CMS added that aren't listed; no href = no lessons yet. */
+export const levelSubjects = (boardId: string, levelId: string) => {
+  const added = CMS_SUBJECTS.filter((x) => x.level === `${boardId}/${levelId}`);
+  return [...listedOn(boardId, levelId).map((x) => ({ ...x, href: added.find((a) => a.listed === x.name)?.href })), ...added.filter((a) => !a.listed)];
+};
+
 const TINTS = LISTED.map((x) => x.tint);
 // Subjects added in the CMS that aren't in the list above join it, with their first letters as the icon.
 export const SUBJECTS = [

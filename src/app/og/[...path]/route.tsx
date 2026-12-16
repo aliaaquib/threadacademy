@@ -25,6 +25,8 @@ const PAGES: Record<string, Preview> = {
   "/terms": { kicker: "Thread Academy", title: "Terms of Use", tag: "Legal" },
   "/signin": { kicker: "For teachers", title: "Welcome back, teacher", tag: "Sign in" },
   "/signup": { kicker: "For teachers", title: "Create your free teacher account", tag: "Write lessons" },
+  "/browse": { kicker: "Thread Academy", title: "Browse by curriculum", tag: "Every stage, unit and topic" },
+  "/browse/subjects": { kicker: "Thread Academy", title: "Browse by subject", tag: "Every stage, unit and topic" },
   "/coming-soon": { kicker: "Thread Academy", title: "Coming soon", tag: "We're working on it" },
 };
 

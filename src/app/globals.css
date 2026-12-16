@@ -378,7 +378,7 @@ img { display: block; max-width: 100%; height: auto; }
 .board.is-soon .board-head { cursor: default; }
 .board.is-soon .board-head b { color: var(--muted); }
 .levels button:disabled { cursor: default; background: none; color: var(--muted); opacity: .7; }
-.levels .soon { margin-left: 8px; padding: 1px 7px; border-radius: 999px; background: var(--cream-2); font-size: var(--fs-2xs); font-weight: 700; }
+:is(.levels, .subject-card) .soon { margin-left: 8px; padding: 1px 7px; border-radius: 999px; background: var(--cream-2); font-size: var(--fs-2xs); font-weight: 700; }
 .finder-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
 .finder-bar h2 { font-size: var(--fs-h3); }
 .finder-bar h2 span { color: var(--muted); }
@@ -1522,3 +1522,21 @@ body:has(.blog) { --cream: #fffefd; }
 .lab-subjects .subject-card i { background: var(--card); }
 .lab-subjects .subject-card small { color: var(--text); }
 .lab-subjects .subject-card:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--tint), var(--ink) 7%); border-color: color-mix(in srgb, var(--tint), var(--ink) 25%); }
+
+/* /browse and /browse/subjects: folding lists, Curriculum or Subject first, down to each topic. */
+.browse { max-width: 860px; margin: 0 auto; padding: 64px 24px 0; }
+.browse h1 { font-size: var(--fs-h2); }
+.browse-path { margin: 8px 0 24px; color: var(--muted); font-size: var(--fs-sm); }
+.browse-switch { display: inline-flex; gap: 4px; margin-bottom: 28px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.browse-switch a { padding: 8px 16px; border-radius: 9px; font-size: var(--fs-ui); font-weight: 700; color: var(--muted); text-decoration: none; }
+.browse-switch a[aria-current] { background: var(--lime); color: var(--ink); }
+.browse-tree, .browse-tree ul { list-style: none; margin: 0; padding: 0; }
+.browse-tree ul { margin-left: 14px; padding-left: 16px; border-left: 1px solid var(--line); }
+.browse-tree > li { border-bottom: 1px solid var(--line); }
+.browse-tree summary, .browse-tree li > a, .browse-tree li > span { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 4px; color: var(--ink); }
+.browse-tree summary { font-weight: 700; cursor: pointer; }
+.browse-tree > li > details > summary { font-size: var(--fs-lead); }
+.browse-tree li > span { color: var(--muted); }
+.browse-tree small { font-size: var(--fs-sm); font-weight: 600; color: var(--muted); }
+.browse-tree .soon { padding: 1px 7px; border-radius: 999px; background: var(--cream-2); font-size: var(--fs-2xs); font-weight: 700; color: var(--muted); }
+.browse-open { display: inline-block; margin: 0 0 6px 4px; font-size: var(--fs-sm); font-weight: 700; }

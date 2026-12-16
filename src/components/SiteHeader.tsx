@@ -12,7 +12,7 @@ import { soonHref } from "@/lib/site";
 
 type MenuId = "course" | "features" | "tools" | null;
 
-const LINKS = [["Blog", "/blog"]];
+const LINKS = [["Browse", "/browse"], ["Blog", "/blog"]];
 
 const FEATURE_GROUPS = [
   {
