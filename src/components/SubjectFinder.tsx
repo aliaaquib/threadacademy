@@ -2,14 +2,13 @@
 
 import { useMemo, useRef, useState } from "react";
 import { BOARDS, type BoardSubject } from "@/lib/examBoards";
-import { CMS_SUBJECTS, POPULAR, listedOn, styleOf } from "@/lib/subjects";
+import { CMS_SUBJECTS, isLiveBoard, levelSubjects, listedOn, styleOf } from "@/lib/subjects";
+import { soonHref } from "@/lib/site";
 import { writingNote } from "@/lib/writing";
 import { ArrowDown, Chevron, Lucide, SearchIcon } from "./icons";
 import AccountPrompt, { type AccountAsk } from "./AccountPrompt";
 import ContributeDialog from "./ContributeDialog";
 
-// A level can be chosen once an admin has added a subject to it in the CMS.
-const isLive = (b: string, l?: string) => CMS_SUBJECTS.some((x) => (l ? x.level === `${b}/${l}` : x.level.startsWith(`${b}/`)));
 
 // Highlight colour for the chosen grade in the heading, one per grade (cycles if there are more grades).
 const GRADE_TINTS = ["#e4f59c", "#d7e6fa", "#fbdcc4", "#e6dcfb", "#c9efd9", "#fbd3dc"];
@@ -61,12 +60,13 @@ export default function SubjectFinder() {
   const board = BOARDS.find((b) => b.id === boardId)!;
   const lvl = board.levels.find((l) => l.id === levelId)!;
   const ready = chosen && (grade !== null || !lvl.grades); // a level without grades goes straight to its subjects
-  // Open subjects are listed first; those added in the CMS without lessons yet are "being written"; the rest "need contributors".
+  // Every subject of the level, in the order of examBoards.ts; one without lessons yet (no href) shows as Soon.
+  // Below them, those added in the CMS without lessons yet are "being written"; the rest "need contributors".
   const level = useMemo(() => {
     const added = CMS_SUBJECTS.filter((x) => x.level === `${boardId}/${levelId}`);
     return {
       ...lvl,
-      subjects: added.filter((x) => x.href),
+      subjects: levelSubjects(boardId, levelId),
       writing: added.filter((x) => !x.href),
       wanted: listedOn(boardId, levelId).filter((x) => !added.some((a) => a.listed === x.name)),
     };
@@ -74,11 +74,8 @@ export default function SubjectFinder() {
   const [note, setNote] = useState<AccountAsk>(null);
 
   const q = query.trim().toLowerCase();
-  // Popular = the first subject of this level for each site-wide POPULAR subject (falls back to the first 6).
-  const popular = useMemo(() => {
-    const p = POPULAR.map((name) => level.subjects.find((x) => x.base === name)).filter((x) => x !== undefined);
-    return p.length ? p : level.subjects.slice(0, 6);
-  }, [level]);
+  // Popular = the level's first 6 subjects, kept in their listed order.
+  const popular = useMemo(() => level.subjects.slice(0, 6), [level]);
   const hasMore = popular.length < level.subjects.length;
   const expanded = showAll || !hasMore;
   const subjects = q
@@ -150,7 +147,7 @@ export default function SubjectFinder() {
         ) : (
         <nav className="boards" aria-label="Curricula">
           {BOARDS.map((b) => {
-            const live = isLive(b.id);
+            const live = isLiveBoard(b.id); // then all its levels can be chosen
             const open = live && openId === b.id;
             return (
               <div className={`board${open ? " is-open" : ""}${live ? "" : " is-soon"}`} key={b.id}>
@@ -165,9 +162,8 @@ export default function SubjectFinder() {
                   {b.levels.map((l) => {
                     return (
                       <li key={l.id}>
-                        <button type="button" disabled={!isLive(b.id, l.id)} onClick={() => pick(b.id, l.id)}>
+                        <button type="button" onClick={() => pick(b.id, l.id)}>
                           {l.name}
-                          {!isLive(b.id, l.id) && <small className="soon">Soon</small>}
                         </button>
                       </li>
                     );
@@ -205,7 +201,7 @@ export default function SubjectFinder() {
                 return (
                   <li key={x.name}>
                     <a
-                      href={x.href}
+                      href={x.href ?? soonHref(`${level.name} ${x.name}`)}
                       className="subject-card"
                       style={{ "--tint": st.tint } as React.CSSProperties}
                       aria-disabled={ready ? undefined : "true"}
@@ -213,7 +209,7 @@ export default function SubjectFinder() {
                     >
                       <i aria-hidden="true">{st.icon}</i>
                       <span>
-                        <b>{x.name}</b>
+                        <b>{x.name}{!x.href && <span className="soon">Soon</span>}</b>
                         {x.code && <small>{x.code}</small>}
                       </span>
                       <Chevron />
@@ -224,7 +220,7 @@ export default function SubjectFinder() {
             </ul>
           ) : (
             <p className="finder-empty">
-              {q ? <>No {level.name} subjects match &ldquo;{query.trim()}&rdquo;. Try another name or a syllabus code.</> : "No lessons are open here yet. The subjects being written are listed below."}
+              {q ? <>No {level.name} subjects match &ldquo;{query.trim()}&rdquo;. Try another name or a syllabus code.</> : "No subjects are listed here yet."}
             </p>
           )}
 
