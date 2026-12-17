@@ -75,6 +75,16 @@ function Block({ block, id }: { block: CmsBlock; id: string }) {
           {block.caption && <figcaption>{rich(block.caption)}</figcaption>}
         </figure>
       );
+    case "question":
+      return (
+        <div className="short-q">
+          <p>{rich(block.question)}</p>
+          <details>
+            <summary>Show answer</summary>
+            <p>{rich(block.answer)}</p>
+          </details>
+        </div>
+      );
     case "check":
       return <Check id={id} question={block.question} options={block.options} answer={block.answer} explain={rich(block.explain)} />;
   }

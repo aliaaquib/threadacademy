@@ -1,16 +1,23 @@
 import type { Paper } from "./types";
 
 // Cambridge Lower Secondary Physics: the physics strand of Lower Secondary Science, in our teacher's own outline.
-// Only Stage 7 is planned so far; Stages 8 and 9 show as coming soon. Codes must match cms/courses.json in the CMS once it is added there.
+// Stages 7, 8 and 9 are planned. SKIP leaves a gap in the numbering, to keep our teacher's codes (Stage 9 has no 12.6). Codes must match cms/courses.json in the CMS once it is added there.
 // A sub-topic's `tag` marks one taught briefly ("Brief coverage") or through a class practical ("Practical activity").
 const BRIEF = "Brief coverage";
 const PRACTICAL = "Practical activity";
-const t = (n: number, title: string, ...subs: (string | [string, string])[]) => ({
+const SKIP = null;
+const unit = (stage: string) => (n: number, title: string, ...subs: (string | [string, string] | null)[]) => ({
   n,
-  stage: "Stage 7",
+  stage,
   title,
-  subtopics: subs.map((s, i) => (typeof s === "string" ? { code: `${n}.${i + 1}`, title: s } : { code: `${n}.${i + 1}`, title: s[0], tag: s[1] })),
+  subtopics: subs.flatMap((s, i) => {
+    const code = `${n}.${i + 1}`;
+    return s === SKIP ? [] : typeof s === "string" ? [{ code, title: s }] : [{ code, title: s[0], tag: s[1] }];
+  }),
 });
+const t = unit("Stage 7");
+const t8 = unit("Stage 8");
+const t9 = unit("Stage 9");
 
 export const PAPERS: Paper[] = [
   {
@@ -58,6 +65,99 @@ export const PAPERS: Paper[] = [
       ),
     ],
   },
-  { title: "Stage 8", topics: [] },
-  { title: "Stage 9", topics: [] },
+  {
+    title: "Stage 8",
+    topics: [
+      t8(6, "Forces",
+        "Speed",
+        "Precision and accuracy: what's the difference?",
+        "Distance–time graphs",
+        "Acceleration and speed–time graphs",
+        ["Presenting data from racing", PRACTICAL],
+        "Balanced and unbalanced forces",
+        "Friction",
+        ["Changing ideas about motion", BRIEF],
+        "Tension and upthrust",
+        ["Presenting data from springs", PRACTICAL],
+        "Levers",
+        "Calculating moments",
+        "Centre of mass and stability",
+        "Pressure",
+        "Using pressure",
+        "Pressure in liquids",
+        "Pressure in gases",
+        "Diffusion of gases and liquids",
+      ),
+      t8(7, "Light",
+        "How do we see things?",
+        "The law of reflection",
+        "Reflection and images",
+        "Refraction: air and water",
+        "Refraction: air and glass",
+        "The speed of light",
+        "Dispersion",
+        "Colour",
+        "Looking at coloured objects",
+        ["Changing ideas about light", BRIEF],
+        "The eye and the camera",
+      ),
+      t8(8, "Magnetism",
+        "The properties of magnets",
+        "Magnetic fields",
+        "Electromagnets",
+        "Using electromagnets",
+        ["Risk, variables and tables: investigating electromagnets", PRACTICAL],
+      ),
+      t8(9, "Energy",
+        "The world's energy needs",
+        "Generating electricity",
+        "Non-renewable resources: fossil fuels",
+        "Renewable resources: solar and geothermal",
+        "Renewable resources: water and wind",
+        "Renewable resources: biofuels and bioplastics",
+      ),
+      t8(10, "The Earth in space",
+        "Galaxies",
+        "Asteroids",
+        ["Magnetic Earth", BRIEF],
+      ),
+    ],
+  },
+  {
+    title: "Stage 9",
+    topics: [
+      t9(11, "Forces",
+        "Floating and sinking",
+        "Using ideas about density",
+      ),
+      t9(12, "Energy",
+        "Hot and cold",
+        "Conservation of energy",
+        "Energy transfer: conduction",
+        "Energy transfer: convection",
+        "Energy transfer: radiation",
+        SKIP,
+        "Cooling by evaporation",
+      ),
+      t9(13, "Sound",
+        "Loudness and amplitude",
+        "Pitch and frequency",
+        "Hearing, decibels and risk",
+        "Adding up and cancelling out",
+      ),
+      t9(14, "Electricity",
+        "Current in series and parallel circuits",
+        "Voltage in series and parallel circuits",
+        "Resistance",
+        ["Planning investigations: resistance of a wire", PRACTICAL],
+        "Energy and power",
+      ),
+      t9(15, "The Earth in space",
+        "The origin of the Universe",
+        "Collisions, asteroids and mass extinctions",
+        "Collisions and the Moon",
+        "The life cycle of stars",
+      ),
+    ],
+  },
 ];

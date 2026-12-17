@@ -48,7 +48,7 @@ export const PHYSICS_INFO: CourseInfo = {
   author: AAQUIB_ALI,
   href: "/learn/cambridge-lower-secondary/physics",
   intro:
-    "Study the physics of Cambridge Lower Secondary Science one short lesson at a time, starting with Stage 7: energy, forces, sound, electricity and the Earth in space. Lessons are being written now.",
+    "Study the physics of Cambridge Lower Secondary Science one short lesson at a time, through Stages 7, 8 and 9: energy, forces, sound, light, electricity, magnetism and the Earth in space. Each lesson has worked calculations, labelled diagrams, short questions and instant-marked MCQs.",
 };
 
 // Subjects an admin added in the CMS open by themselves once they have a published lesson.
