@@ -78,7 +78,7 @@ export default function AboutPage() {
         <section className="about-courses">
           <h2>What you can study now</h2>
           <div>
-            {COURSES.map((c) => (
+            {COURSES.filter(lessonCount).map((c) => (
               <a href={c.href} key={c.id}>
                 <span>{c.board}</span>
                 <b>{c.title}</b>

@@ -103,6 +103,13 @@ export default function CourseNotes({ course, mode = "notes" }: { course: Course
 
       {course.papers.map((paper) => {
         const topics = paper.topics.filter(matches);
+        if (!paper.topics.length && !q)
+          return (
+            <section className="paper" key={paper.title} aria-label={paper.title}>
+              <p className="paper-tag">{paper.title}</p>
+              <p className="paper-soon">Coming soon</p>
+            </section>
+          );
         if (!topics.length) return null;
         return (
           <section className="paper" key={paper.title} aria-label={paper.title}>
@@ -127,11 +134,15 @@ export default function CourseNotes({ course, mode = "notes" }: { course: Course
                             {first ? (
                               <a href={first.href + m.path} className="sub-link">
                                 <span className="sub-name" title={name}>{name}</span>
+                                {s.tag && <em className="sub-tag">{s.tag}</em>}
                               </a>
                             ) : (
                               <span className="sub-link is-soon">
                                 <span className="sub-name" title={name}>{name}</span>
-                                <em className="sub-tag">Being written</em>
+                                <span className="sub-tags">
+                                  {s.tag && <em className="sub-tag">{s.tag}</em>}
+                                  <em className="sub-tag">Being written</em>
+                                </span>
                               </span>
                             )}
                           </li>

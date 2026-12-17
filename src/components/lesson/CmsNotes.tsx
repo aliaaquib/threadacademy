@@ -68,6 +68,13 @@ function Block({ block, id }: { block: CmsBlock; id: string }) {
       );
     case "worked":
       return <WorkedExample title={block.title} steps={block.steps.map(rich)} result={rich(block.result)} />;
+    case "image":
+      return (
+        <figure className="lesson-figure">
+          <img src={block.src} alt={block.alt} loading="lazy" />
+          {block.caption && <figcaption>{rich(block.caption)}</figcaption>}
+        </figure>
+      );
     case "check":
       return <Check id={id} question={block.question} options={block.options} answer={block.answer} explain={rich(block.explain)} />;
   }

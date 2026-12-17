@@ -36,9 +36,24 @@ export const COMPUTING_INFO: CourseInfo = {
     "Study Cambridge Lower Secondary Computing (0860) one short lesson at a time, from Stage 7 to Stage 9. Each lesson has instant checks, worked examples, a quiz and flashcards, and the programming examples use Python.",
 };
 
+export const PHYSICS_INFO: CourseInfo = {
+  id: "cambridge-lower-secondary/physics",
+  key: "ls-physics",
+  topicWord: "Unit",
+  code: "",
+  board: "Cambridge Lower Secondary",
+  level: "Lower Secondary",
+  title: "Physics",
+  icon: "λ",
+  author: AAQUIB_ALI,
+  href: "/learn/cambridge-lower-secondary/physics",
+  intro:
+    "Study the physics of Cambridge Lower Secondary Science one short lesson at a time, starting with Stage 7: energy, forces, sound, electricity and the Earth in space. Lessons are being written now.",
+};
+
 // Subjects an admin added in the CMS open by themselves once they have a published lesson.
 export const CMS_INFO: CourseInfo[] = CMS.flatMap((c, i) => {
-  if (!c.live || [CS_INFO.id, COMPUTING_INFO.id].includes(c.id)) return [];
+  if (!c.live || [CS_INFO.id, COMPUTING_INFO.id, PHYSICS_INFO.id].includes(c.id)) return [];
   const [boardId, levelId] = c.level.split("/");
   const info = {
     id: c.id,
@@ -54,6 +69,6 @@ export const CMS_INFO: CourseInfo[] = CMS.flatMap((c, i) => {
   return [{ ...info, intro: `Study ${info.board} ${info.title}${inBrackets(info)} one short lesson at a time. Each lesson has notes, instant checks, a quiz and flashcards. New lessons are added as our teachers finish them.` }];
 });
 
-export const COURSE_INFO = [CS_INFO, COMPUTING_INFO, ...CMS_INFO];
+export const COURSE_INFO = [CS_INFO, COMPUTING_INFO, PHYSICS_INFO, ...CMS_INFO];
 /** The course a page belongs to, from any address inside it. */
 export const courseInfoAt = (href: string) => COURSE_INFO.find((c) => href === c.href || href.startsWith(`${c.href}/`))!;

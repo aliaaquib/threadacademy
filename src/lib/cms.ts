@@ -11,7 +11,8 @@ export type CmsBlock =
   | { type: "table"; caption?: string; head: string[]; rows: string[][] }
   | { type: "callout"; kind: "tip" | "mistake"; text: string }
   | { type: "worked"; title: string; steps: string[]; result: string }
-  | ({ type: "check" } & CmsCheck);
+  | ({ type: "check" } & CmsCheck)
+  | { type: "image"; src: string; alt: string; caption?: string }; // src: its address on the site, set by sync-content
 export type CmsNote = { id: string; title: string; summary: string; blocks: CmsBlock[] };
 export type CmsSubtopic = {
   course: string;
