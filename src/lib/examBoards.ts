@@ -3,7 +3,8 @@ import CMS from "@/content/cms-subjects.json";
 // shortcut: syllabus codes typed from memory; check each against the board's website before launch.
 // `base` is one of SUBJECTS (src/lib/subjects.ts) and gives the card its icon and colour.
 
-export type BoardSubject = { name: string; code?: string; base: string };
+// href: a course written in code (src/lib/courses) that the CMS has no lessons for yet.
+export type BoardSubject = { name: string; code?: string; base: string; href?: string };
 // upcoming: being written now. wanted: not started. Both are shown under "Subjects that need contributors" on /subjects.
 // grades: what the visitor picks after the curriculum; a level without grades can't be chosen yet.
 export type Level = { id: string; name: string; grades?: string[]; subjects: BoardSubject[]; upcoming?: BoardSubject[]; wanted?: BoardSubject[] };
@@ -27,7 +28,7 @@ const LISTED: Board[] = [
         id: "lower-secondary",
         name: "Lower Secondary",
         grades: ["Stage 7", "Stage 8", "Stage 9"],
-        subjects: [s("English", "1111", "English Language"), s("Mathematics", "1112"), s("Science", "1113", "Physics"), s("Computing", "0860")],
+        subjects: [s("English", "1111", "English Language"), s("Mathematics", "1112"), s("Science", "1113", "Physics"), { ...s("Physics"), href: "/learn/cambridge-lower-secondary/physics" }, s("Computing", "0860")],
       },
       {
         id: "igcse",

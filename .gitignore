@@ -6,4 +6,5 @@ next-env.d.ts
 .DS_Store
 # copied from the CMS repo by scripts/sync-content.mjs
 src/content/
+public/lesson-images/
 .cms-cache/

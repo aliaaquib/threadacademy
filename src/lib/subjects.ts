@@ -46,7 +46,7 @@ export const isLiveBoard = (boardId: string) => CMS_SUBJECTS.some((x) => x.level
 /** Every subject of a level in examBoards.ts order, then any the CMS added that aren't listed; no href = no lessons yet. */
 export const levelSubjects = (boardId: string, levelId: string) => {
   const added = CMS_SUBJECTS.filter((x) => x.level === `${boardId}/${levelId}`);
-  return [...listedOn(boardId, levelId).map((x) => ({ ...x, href: added.find((a) => a.listed === x.name)?.href })), ...added.filter((a) => !a.listed)];
+  return [...listedOn(boardId, levelId).map((x) => ({ ...x, href: added.find((a) => a.listed === x.name)?.href ?? x.href })), ...added.filter((a) => !a.listed)];
 };
 
 const TINTS = LISTED.map((x) => x.tint);

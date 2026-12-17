@@ -16,10 +16,10 @@ function subjectNode(level: string, x: { name: string; code?: string; href?: str
       name: `${course.topicWord ?? "Topic"} ${t.no ?? t.n}: ${t.title}`,
       children: t.subtopics.map((s) => {
         const href = s.lessons?.find((l) => l.href)?.href;
-        return { name: `${s.no ?? s.code} ${s.title}`, href, soon: !href };
+        return { name: `${s.no ?? s.code} ${s.title}`, note: s.tag, href, soon: !href };
       }),
     }));
-  const children = course.papers.length === 1 ? units(course.papers[0].topics) : course.papers.map((p) => ({ name: p.title, children: units(p.topics) }));
+  const children = course.papers.length === 1 ? units(course.papers[0].topics) : course.papers.map((p) => (p.topics.length ? { name: p.title, children: units(p.topics) } : { name: p.title, soon: true }));
   return { name: x.name, note: x.code, href: course.href, children };
 }
 

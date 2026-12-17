@@ -747,6 +747,8 @@ a.sub-link:hover .sub-name { text-decoration: underline; text-underline-offset: 
 .check-input[readonly] { border-color: var(--lime-ink); background: var(--tint-learn); }
 .lesson-figure { margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
 .lesson-figure svg { display: block; width: 100%; max-width: 440px; margin: 0 auto; }
+.lesson-figure img { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+.lesson-figure figcaption { margin-top: 10px; font-size: var(--fs-sm); color: var(--muted); text-align: center; }
 /* CMS note blocks: lists and tables */
 .note-card > ul { display: grid; gap: 8px; margin: 0; padding-left: 22px; line-height: 1.7; color: var(--text); }
 .cms-table { max-width: 100%; overflow-wrap: normal; overflow-x: auto; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--card); }
@@ -1540,3 +1542,5 @@ body:has(.blog) { --cream: #fffefd; }
 .browse-tree small { font-size: var(--fs-sm); font-weight: 600; color: var(--muted); }
 .browse-tree .soon { padding: 1px 7px; border-radius: 999px; background: var(--cream-2); font-size: var(--fs-2xs); font-weight: 700; color: var(--muted); }
 .browse-open { display: inline-block; margin: 0 0 6px 4px; font-size: var(--fs-sm); font-weight: 700; }
+.sub-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.paper-soon { margin: 0; padding: 36px 28px 24px; font-weight: 700; color: var(--muted); }

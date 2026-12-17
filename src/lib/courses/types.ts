@@ -4,7 +4,8 @@ import type { Author } from "@/lib/authors";
 export type CourseLesson = { title: string; href?: string; id?: string; steps?: string[] };
 // `terms` are the sub-topic's key terms: [term, definition], shown on its notes and on the course key-terms page.
 // `no` is the number shown when each stage starts again at Unit 1; `code` and `n` stay unique in the course.
-export type SubTopic = { code: string; no?: string; title: string; lessons?: CourseLesson[]; terms?: [string, string][] };
+// `tag` is a short note shown beside it, e.g. "Brief coverage".
+export type SubTopic = { code: string; no?: string; title: string; tag?: string; lessons?: CourseLesson[]; terms?: [string, string][] };
 export type Topic = { n: number; no?: number; stage?: string; title: string; subtopics: SubTopic[] };
 export type Paper = { title: string; topics: Topic[] };
 
