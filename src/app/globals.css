@@ -568,6 +568,8 @@ img { display: block; max-width: 100%; height: auto; }
   .mobile-menu details a { display: block; padding: 10px 16px; text-decoration: none; color: var(--text); }
   .mobile-menu .mobile-soon { display: block; padding: 10px 16px; color: var(--muted); }
   .mobile-link { display: block; padding: 14px 8px; font-weight: 800; text-decoration: none; }
+  .mobile-menu details a.mobile-all { padding-bottom: 14px; font-weight: 700; color: var(--lime-ink); }
+  .mobile-contribute { width: 100%; margin-top: 10px; justify-content: center; }
   .mobile-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 }
 

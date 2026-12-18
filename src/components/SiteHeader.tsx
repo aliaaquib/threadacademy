@@ -273,33 +273,37 @@ export default function SiteHeader() {
           <SearchIcon />
           <span>Search</span>
         </button>
-        <details open>
+        <details>
           <summary>Subjects</summary>
-          {SUBJECTS.map((sub) =>
-            LIVE_SUBJECTS.includes(sub.name) ? (
-              <a href={subjectHref(sub.name)} key={sub.name}>{sub.name}</a>
+          {POPULAR.slice(0, 5).map((name) =>
+            LIVE_SUBJECTS.includes(name) ? (
+              <a href={subjectHref(name)} key={name}>{name}</a>
             ) : (
-              <span className="mobile-soon" aria-disabled="true" key={sub.name}>
-                {sub.name} <em className="soon">{WRITING_SUBJECTS.includes(sub.name) ? "Being written" : "Soon"}</em>
+              <span className="mobile-soon" aria-disabled="true" key={name}>
+                {name} <em className="soon">{WRITING_SUBJECTS.includes(name) ? "Being written" : "Soon"}</em>
               </span>
             ),
           )}
+          <a href="/browse/subjects" className="mobile-all">See all subjects →</a>
         </details>
         <details>
           <summary>Features</summary>
-          {FEATURE_GROUPS.flatMap((g) => g.items).map((f) => (
+          {FEATURE_GROUPS.flatMap((g) => g.items).filter((f) => f.name !== "All features").slice(0, 5).map((f) => (
             <a href={f.href ?? soonHref(f.name)} key={f.name}>{f.name}</a>
           ))}
+          <a href={soonHref("All features")} className="mobile-all">See all features →</a>
         </details>
         <details>
-          <summary>Teacher Tool</summary>
-          {TOOL_CATEGORIES.map((c) => (
+          <summary>Teacher Tools</summary>
+          {TOOL_CATEGORIES.slice(0, 5).map((c) => (
             <a href={soonHref(c.name)} key={c.name}>{c.name}</a>
           ))}
+          <a href={soonHref("Teacher tools")} className="mobile-all">See all {TOOL_COUNT} tools →</a>
         </details>
         {LINKS.map(([name, href]) => (
           <a href={href} className="mobile-link" key={href}>{name}</a>
         ))}
+        <button type="button" className="hbtn dark mobile-contribute" aria-haspopup="dialog" onClick={() => { setMobileOpen(false); setContribute("Thread Academy"); }}>Become a contributor</button>
       </div>
       <ContributeDialog subject={contribute} onClose={() => setContribute(null)} />
       <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} items={SEARCH_ITEMS} popular={SEARCH_POPULAR} />
