@@ -7,7 +7,7 @@ import { SUBJECTS } from "@/lib/subjects";
 
 // Must match the lists in the CMS (lib/requests.ts), which checks every answer again.
 const ROLES = ["Secondary school student", "Sixth form / A Level student", "University student", "Teacher or tutor", "Other"];
-const LEVELS = ["IGCSE / GCSE", "A Level", "Both"];
+const LEVELS = ["IGCSE / O Level", "A Level", "Both"];
 const HOURS = ["1–2 hours a week", "3–5 hours a week", "More than 5 hours a week"];
 
 // The "Become a contributor" form on /contribute. Requests go to the CMS, which saves them and emails the admins.

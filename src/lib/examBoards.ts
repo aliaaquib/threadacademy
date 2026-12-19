@@ -32,13 +32,13 @@ const LISTED: Board[] = [
       },
       {
         id: "igcse",
-        name: "IGCSE",
+        name: "IGCSE & O Level",
         grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"],
         subjects: [s("Computer Science", "0478"), s("ICT", "0417"), s("Mathematics", "0580"), s("Physics", "0625"), s("Chemistry", "0620"), s("Biology", "0610")],
       },
       {
         id: "as-a-level",
-        name: "International AS & A Level",
+        name: "A Level",
         subjects: [s("Computer Science", "9618"), s("Mathematics", "9709"), s("Physics", "9702"), s("Chemistry", "9701"), s("Biology", "9700")],
       },
     ],
@@ -223,3 +223,5 @@ const LISTED: Board[] = [
 // Exam boards an admin typed in the CMS follow the listed ones, each with one level holding all its subjects.
 const ADDED = new Map(CMS.filter((c) => c.level.startsWith("cms-")).map((c) => [c.level.split("/")[0], c.board]));
 export const BOARDS: Board[] = [...LISTED, ...[...ADDED].map(([id, name]) => ({ id, name, levels: [{ id: "all", name: "All levels", subjects: [] }] }))];
+// Only Cambridge is shown on the site for now; the other boards stay listed above, hidden.
+export const SHOWN_BOARDS = BOARDS.filter((b) => b.id === "caie");

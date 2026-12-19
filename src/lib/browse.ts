@@ -1,4 +1,4 @@
-import { BOARDS } from "./examBoards";
+import { SHOWN_BOARDS as BOARDS } from "./examBoards";
 import { isLiveBoard, levelSubjects } from "./subjects";
 import { COURSES } from "./courses";
 import { soonHref } from "./site";
