@@ -3,7 +3,7 @@ import CMS_TOPICS from "@/content/cms-topics.json";
 import { PAPERS as CS_PAPERS, FAQS as CS_FAQS } from "./igcseComputerScience";
 import { PAPERS as COMPUTING_PAPERS, FAQS as COMPUTING_FAQS } from "./lowerSecondaryComputing";
 import { PAPERS as PHYSICS_PAPERS } from "./lowerSecondaryPhysics";
-import { CMS_INFO, COMPUTING_INFO, CS_INFO, GEOGRAPHY_INFO, PHYSICS_INFO } from "./info";
+import { CMS_INFO, COMPUTING_INFO, CS_INFO, ECONOMICS_INFO, GEOGRAPHY_INFO, PHYSICS_INFO } from "./info";
 import type { Course, Topic } from "./types";
 
 // Geography's topics come from the CMS, split into its two exam papers and the skills tested across both.
@@ -20,6 +20,7 @@ export const COURSES: Course[] = [
   { ...COMPUTING_INFO, papers: COMPUTING_PAPERS, faqs: COMPUTING_FAQS },
   { ...PHYSICS_INFO, papers: PHYSICS_PAPERS, faqs: [] },
   { ...GEOGRAPHY_INFO, papers: GEOGRAPHY_PAPERS, faqs: [] },
+  { ...ECONOMICS_INFO, papers: [{ title: "Syllabus topics", topics: (CMS_TOPICS as Record<string, Topic[]>)[ECONOMICS_INFO.id] ?? [] }], faqs: [] },
   ...CMS_INFO.map((c) => ({ ...c, papers: [{ title: "All topics", topics: (CMS_TOPICS as Record<string, Topic[]>)[c.id] }], faqs: [] })),
 ];
 export const CS = COURSES[0];
