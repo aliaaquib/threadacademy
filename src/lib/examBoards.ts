@@ -34,7 +34,7 @@ const LISTED: Board[] = [
         id: "igcse",
         name: "IGCSE & O Level",
         grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"],
-        subjects: [s("Computer Science", "0478"), s("ICT", "0417"), s("Mathematics", "0580"), s("Physics", "0625"), s("Chemistry", "0620"), s("Biology", "0610")],
+        subjects: [s("Computer Science", "0478"), s("ICT", "0417"), s("Mathematics", "0580"), s("Physics", "0625"), s("Chemistry", "0620"), s("Biology", "0610"), s("Economics", "0455/2281")],
       },
       {
         id: "as-a-level",

@@ -44,6 +44,13 @@ function StatusSection({ kind, items, onOpen }: { kind: keyof typeof STATUS; ite
   );
 }
 
+// Subjects with lessons on a shown board: listed first, before a curriculum is chosen, and open straight away.
+const AVAILABLE = CMS_SUBJECTS.flatMap((x) => {
+  const [b, l] = x.level.split("/");
+  const lv = BOARDS.find((y) => y.id === b)?.levels.find((y) => y.id === l);
+  return x.href && lv ? [{ ...x, code: [x.code, lv.name].filter(Boolean).join(" · ") }] : [];
+});
+
 export default function SubjectFinder() {
   const [boardId, setBoardId] = useState(BOARDS[0].id);
   const [openId, setOpenId] = useState<string | null>(BOARDS[0].id);
@@ -59,7 +66,7 @@ export default function SubjectFinder() {
 
   const board = BOARDS.find((b) => b.id === boardId)!;
   const lvl = board.levels.find((l) => l.id === levelId)!;
-  const ready = chosen && (grade !== null || !lvl.grades); // a level without grades goes straight to its subjects
+  const ready = !chosen || grade !== null || !lvl.grades; // a level without grades goes straight to its subjects
   // Every subject of the level, in the order of examBoards.ts; one without lessons yet (no href) shows as Soon.
   // Below them, those added in the CMS without lessons yet are "being written"; the rest "need contributors".
   const level = useMemo(() => {
@@ -78,7 +85,9 @@ export default function SubjectFinder() {
   const popular = useMemo(() => level.subjects.slice(0, 6), [level]);
   const hasMore = popular.length < level.subjects.length;
   const expanded = showAll || !hasMore;
-  const subjects = q
+  const subjects = !chosen
+    ? AVAILABLE.filter((x) => !q || x.name.toLowerCase().includes(q) || x.code.toLowerCase().includes(q))
+    : q
     ? level.subjects.filter((x) => x.name.toLowerCase().includes(q) || x.code?.toLowerCase().includes(q))
     : expanded
       ? level.subjects
@@ -179,18 +188,18 @@ export default function SubjectFinder() {
         <div className="finder-main">
           <div className="finder-bar">
             <h2>
-              {chosen ? board.name : "Pick a curriculum to start"} {chosen && <span>· {level.name}{grade && <> · <mark className="finder-grade" style={{ background: GRADE_TINTS[(level.grades ?? []).indexOf(grade) % GRADE_TINTS.length] }}>{grade}</mark></>}</span>}
+              {chosen ? board.name : "Available now"} {chosen && <span>· {level.name}{grade && <> · <mark className="finder-grade" style={{ background: GRADE_TINTS[(level.grades ?? []).indexOf(grade) % GRADE_TINTS.length] }}>{grade}</mark></>}</span>}
             </h2>
             <label className="finder-search">
               <SearchIcon />
-              <input type="text" inputMode="search" placeholder="Search subjects" value={query} onChange={(e) => setQuery(e.target.value)} aria-label={`Search ${level.name} subjects`} />
+              <input type="text" inputMode="search" placeholder="Search subjects" value={query} onChange={(e) => setQuery(e.target.value)} aria-label={chosen ? `Search ${level.name} subjects` : "Search available subjects"} />
             </label>
           </div>
 
           {!q && (
             <p className="finder-label">
-              {ready ? `Step ${lvl.grades ? 3 : 2} · Choose your subject` : expanded ? "All subjects" : "Popular subjects"}
-              {!ready && <span className="finder-lock"> · choose your {chosen ? "grade" : "curriculum"} first</span>}
+              {!chosen ? "Subjects with lessons" : ready ? `Step ${lvl.grades ? 3 : 2} · Choose your subject` : expanded ? "All subjects" : "Popular subjects"}
+              {!chosen ? <span className="finder-lock"> · or choose your curriculum to see every subject</span> : !ready && <span className="finder-lock"> · choose your grade first</span>}
             </p>
           )}
 
@@ -199,7 +208,7 @@ export default function SubjectFinder() {
               {subjects.map((x) => {
                 const st = styleOf(x.base);
                 return (
-                  <li key={x.name}>
+                  <li key={`${x.name}:${x.code}`}>
                     <a
                       href={x.href ?? soonHref(`${level.name} ${x.name}`)}
                       className="subject-card"
@@ -220,11 +229,11 @@ export default function SubjectFinder() {
             </ul>
           ) : (
             <p className="finder-empty">
-              {q ? <>No {level.name} subjects match &ldquo;{query.trim()}&rdquo;. Try another name or a syllabus code.</> : "No subjects are listed here yet."}
+              {q ? <>No {chosen ? level.name : "available"} subjects match &ldquo;{query.trim()}&rdquo;. Try another name or a syllabus code.</> : "No subjects are listed here yet."}
             </p>
           )}
 
-          {!q && hasMore && (
+          {chosen && !q && hasMore && (
             <div className="finder-more">
               <button type="button" className="btn btn-raised" aria-expanded={showAll} aria-controls="subject-cards" onClick={() => setShowAll((v) => !v)}>
                 <ArrowDown />
@@ -233,14 +242,14 @@ export default function SubjectFinder() {
             </div>
           )}
 
-          {!q && level.writing.length ? (
+          {chosen && !q && level.writing.length ? (
             <StatusSection
               kind="writing"
               items={level.writing}
               onOpen={(name) => setNote(writingNote(name))}
             />
           ) : null}
-          {!q && level.wanted?.length ? <StatusSection kind="wanted" items={level.wanted} onOpen={setContribute} /> : null}
+          {chosen && !q && level.wanted?.length ? <StatusSection kind="wanted" items={level.wanted} onOpen={setContribute} /> : null}
         </div>
       </div>
       <AccountPrompt ask={ask} onClose={closeAsk} />
