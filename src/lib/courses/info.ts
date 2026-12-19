@@ -81,9 +81,24 @@ export const ECONOMICS_INFO: CourseInfo = {
   pastPapers: true,
 };
 
+export const MATHS_INFO: CourseInfo = {
+  id: "cambridge-igcse/mathematics",
+  key: "igcse-mathematics",
+  code: "0580",
+  board: "Cambridge IGCSE",
+  level: "IGCSE",
+  title: "Mathematics",
+  icon: "÷",
+  author: AAQUIB_ALI,
+  href: "/learn/cambridge-igcse/mathematics",
+  intro:
+    "Study Cambridge IGCSE Mathematics (0580) one short lesson at a time, across 24 chapters in six units, for both Core and Extended. Extended-only content is clearly marked. Each lesson has detailed notes, step-by-step worked examples, instant checks, exam-style questions, a quiz and flashcards.",
+  pastPapers: true,
+};
+
 // Subjects an admin added in the CMS open by themselves once they have a published lesson.
 export const CMS_INFO: CourseInfo[] = CMS.flatMap((c, i) => {
-  if (!c.live || [CS_INFO.id, COMPUTING_INFO.id, PHYSICS_INFO.id, GEOGRAPHY_INFO.id, ECONOMICS_INFO.id].includes(c.id)) return [];
+  if (!c.live || [CS_INFO.id, COMPUTING_INFO.id, PHYSICS_INFO.id, GEOGRAPHY_INFO.id, ECONOMICS_INFO.id, MATHS_INFO.id].includes(c.id)) return [];
   const [boardId, levelId] = c.level.split("/");
   const info = {
     id: c.id,
@@ -99,6 +114,6 @@ export const CMS_INFO: CourseInfo[] = CMS.flatMap((c, i) => {
   return [{ ...info, intro: `Study ${info.board} ${info.title}${inBrackets(info)} one short lesson at a time. Each lesson has notes, instant checks, a quiz and flashcards. New lessons are added as our teachers finish them.` }];
 });
 
-export const COURSE_INFO = [CS_INFO, COMPUTING_INFO, PHYSICS_INFO, GEOGRAPHY_INFO, ECONOMICS_INFO, ...CMS_INFO];
+export const COURSE_INFO = [CS_INFO, COMPUTING_INFO, PHYSICS_INFO, GEOGRAPHY_INFO, ECONOMICS_INFO, MATHS_INFO, ...CMS_INFO];
 /** The course a page belongs to, from any address inside it. */
 export const courseInfoAt = (href: string) => COURSE_INFO.find((c) => href === c.href || href.startsWith(`${c.href}/`))!;
