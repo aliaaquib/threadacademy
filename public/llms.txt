@@ -2,14 +2,14 @@
 
 > Free online lessons for school subjects, with step-by-step explanations, worked examples, practice questions, quizzes, flashcards and revision notes. No account or payment needed.
 
-Thread Academy is for secondary-school students studying for exams such as Cambridge IGCSE, and for teachers who want free material to use in class or set as homework. Lessons are written by subject teachers and follow the official exam syllabus.
+Thread Academy is for secondary-school students studying for Cambridge exams (IGCSE, O Level and A Level), and for teachers who want free material to use in class or set as homework. Lessons are written by subject teachers and follow the official exam syllabus.
 
-Live now: Cambridge IGCSE Computer Science (0478) and Cambridge Lower Secondary Computing (0860). Other subjects and exam boards (Pearson Edexcel, AQA, A Level) are listed on the site and are being written.
+Live now: Cambridge IGCSE Computer Science (0478), Geography (0460), Economics (0455 / O Level 2281), and Cambridge Lower Secondary Computing and Physics. More Cambridge IGCSE, O Level and A Level subjects are being written.
 
 ## Main pages
 
 - [Home](https://threadacademy.org/): what Thread Academy is
-- [Subjects](https://threadacademy.org/subjects): choose an exam board, level and subject
+- [Subjects](https://threadacademy.org/subjects): choose a Cambridge level and subject
 - [Cambridge IGCSE Computer Science (0478)](https://threadacademy.org/learn/cambridge-igcse/computer-science): every topic, with notes for each sub-topic
 - [IGCSE Computer Science key terms](https://threadacademy.org/learn/cambridge-igcse/computer-science/key-terms): definitions, A to Z or by topic
 - [IGCSE Computer Science quizzes](https://threadacademy.org/learn/cambridge-igcse/computer-science/quiz): self-marking quizzes per sub-topic

@@ -23,8 +23,8 @@ const REASONS = [
   },
   {
     title: "I want a topic you don’t have",
-    text: "Tell us your exam board, level and topic. It helps us decide what to write next.",
-    href: mail("Topic request", "Exam board:\r\nLevel:\r\nSubject and topic:\r\n"),
+    text: "Tell us your level and topic. It helps us decide what to write next.",
+    href: mail("Topic request", "Level (IGCSE / O Level or A Level):\r\nSubject and topic:\r\n"),
   },
   {
     title: "I’m a teacher",

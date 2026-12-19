@@ -56,7 +56,7 @@ const SECTIONS = [
           class and share links to them with students. For anything else, such as reprinting lessons, please ask us first.
         </p>
         <p>
-          Exam board names, such as Cambridge, Pearson Edexcel, AQA, IB, College Board and CBSE, are used only to say which course a lesson matches. Thread Academy is not
+          The Cambridge name is used only to say which course a lesson matches. Thread Academy is not
           linked to or endorsed by any exam board.
         </p>
       </>

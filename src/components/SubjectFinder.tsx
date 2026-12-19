@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { BOARDS, type BoardSubject } from "@/lib/examBoards";
+import { SHOWN_BOARDS as BOARDS, type BoardSubject } from "@/lib/examBoards";
 import { CMS_SUBJECTS, isLiveBoard, levelSubjects, listedOn, styleOf } from "@/lib/subjects";
 import { soonHref } from "@/lib/site";
 import { writingNote } from "@/lib/writing";
