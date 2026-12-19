@@ -3,7 +3,7 @@ import CMS_TOPICS from "@/content/cms-topics.json";
 import { PAPERS as CS_PAPERS, FAQS as CS_FAQS } from "./igcseComputerScience";
 import { PAPERS as COMPUTING_PAPERS, FAQS as COMPUTING_FAQS } from "./lowerSecondaryComputing";
 import { PAPERS as PHYSICS_PAPERS } from "./lowerSecondaryPhysics";
-import { CMS_INFO, COMPUTING_INFO, CS_INFO, ECONOMICS_INFO, GEOGRAPHY_INFO, PHYSICS_INFO } from "./info";
+import { CMS_INFO, COMPUTING_INFO, CS_INFO, ECONOMICS_INFO, GEOGRAPHY_INFO, MATHS_INFO, PHYSICS_INFO } from "./info";
 import type { Course, Topic } from "./types";
 
 // Geography's topics come from the CMS, split into its two exam papers and the skills tested across both.
@@ -14,6 +14,10 @@ const GEOGRAPHY_PAPERS = [
   { title: "Geographical Skills", topics: geo.filter((t) => t.n >= 11) },
 ];
 
+// Maths has 24 chapters, grouped into six units of four.
+const maths = (CMS_TOPICS as Record<string, Topic[]>)[MATHS_INFO.id] ?? [];
+const MATHS_PAPERS = [1, 2, 3, 4, 5, 6].map((u) => ({ title: `Unit ${u}`, topics: maths.filter((t) => Math.ceil(t.n / 4) === u) }));
+
 // Every live course. Subjects added in the CMS open by themselves with its topic list; the first three keep their own topics (and FAQs) here.
 export const COURSES: Course[] = [
   { ...CS_INFO, papers: CS_PAPERS, faqs: CS_FAQS },
@@ -21,6 +25,7 @@ export const COURSES: Course[] = [
   { ...PHYSICS_INFO, papers: PHYSICS_PAPERS, faqs: [] },
   { ...GEOGRAPHY_INFO, papers: GEOGRAPHY_PAPERS, faqs: [] },
   { ...ECONOMICS_INFO, papers: [{ title: "Syllabus topics", topics: (CMS_TOPICS as Record<string, Topic[]>)[ECONOMICS_INFO.id] ?? [] }], faqs: [] },
+  { ...MATHS_INFO, papers: MATHS_PAPERS, faqs: [] },
   ...CMS_INFO.map((c) => ({ ...c, papers: [{ title: "All topics", topics: (CMS_TOPICS as Record<string, Topic[]>)[c.id] }], faqs: [] })),
 ];
 export const CS = COURSES[0];
