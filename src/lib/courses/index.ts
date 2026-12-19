@@ -3,14 +3,23 @@ import CMS_TOPICS from "@/content/cms-topics.json";
 import { PAPERS as CS_PAPERS, FAQS as CS_FAQS } from "./igcseComputerScience";
 import { PAPERS as COMPUTING_PAPERS, FAQS as COMPUTING_FAQS } from "./lowerSecondaryComputing";
 import { PAPERS as PHYSICS_PAPERS } from "./lowerSecondaryPhysics";
-import { CMS_INFO, COMPUTING_INFO, CS_INFO, PHYSICS_INFO } from "./info";
+import { CMS_INFO, COMPUTING_INFO, CS_INFO, GEOGRAPHY_INFO, PHYSICS_INFO } from "./info";
 import type { Course, Topic } from "./types";
+
+// Geography's topics come from the CMS, split into its two exam papers and the skills tested across both.
+const geo = (CMS_TOPICS as Record<string, Topic[]>)[GEOGRAPHY_INFO.id] ?? [];
+const GEOGRAPHY_PAPERS = [
+  { title: "Paper 1 – Physical Geography", topics: geo.filter((t) => t.n <= 5) },
+  { title: "Paper 2 – Human Geography", topics: geo.filter((t) => t.n >= 6 && t.n <= 10) },
+  { title: "Geographical Skills", topics: geo.filter((t) => t.n >= 11) },
+];
 
 // Every live course. Subjects added in the CMS open by themselves with its topic list; the first three keep their own topics (and FAQs) here.
 export const COURSES: Course[] = [
   { ...CS_INFO, papers: CS_PAPERS, faqs: CS_FAQS },
   { ...COMPUTING_INFO, papers: COMPUTING_PAPERS, faqs: COMPUTING_FAQS },
   { ...PHYSICS_INFO, papers: PHYSICS_PAPERS, faqs: [] },
+  { ...GEOGRAPHY_INFO, papers: GEOGRAPHY_PAPERS, faqs: [] },
   ...CMS_INFO.map((c) => ({ ...c, papers: [{ title: "All topics", topics: (CMS_TOPICS as Record<string, Topic[]>)[c.id] }], faqs: [] })),
 ];
 export const CS = COURSES[0];

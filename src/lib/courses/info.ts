@@ -51,9 +51,24 @@ export const PHYSICS_INFO: CourseInfo = {
     "Study the physics of Cambridge Lower Secondary Science one short lesson at a time, through Stages 7, 8 and 9: energy, forces, sound, light, electricity, magnetism and the Earth in space. Each lesson has worked calculations, labelled diagrams, short questions and instant-marked MCQs.",
 };
 
+export const GEOGRAPHY_INFO: CourseInfo = {
+  id: "cambridge-igcse/geography",
+  key: "igcse-geography",
+  code: "0460",
+  board: "Cambridge IGCSE",
+  level: "IGCSE",
+  title: "Geography",
+  icon: "◎",
+  author: AAQUIB_ALI,
+  href: "/learn/cambridge-igcse/geography",
+  intro:
+    "Study Cambridge IGCSE Geography (0460) one short lesson at a time, across Paper 1 (Physical Geography), Paper 2 (Human Geography) and the geographical skills tested in every paper. Each lesson has clear notes with case studies, instant checks, exam-style questions, a quiz and flashcards.",
+  pastPapers: true,
+};
+
 // Subjects an admin added in the CMS open by themselves once they have a published lesson.
 export const CMS_INFO: CourseInfo[] = CMS.flatMap((c, i) => {
-  if (!c.live || [CS_INFO.id, COMPUTING_INFO.id, PHYSICS_INFO.id].includes(c.id)) return [];
+  if (!c.live || [CS_INFO.id, COMPUTING_INFO.id, PHYSICS_INFO.id, GEOGRAPHY_INFO.id].includes(c.id)) return [];
   const [boardId, levelId] = c.level.split("/");
   const info = {
     id: c.id,
@@ -69,6 +84,6 @@ export const CMS_INFO: CourseInfo[] = CMS.flatMap((c, i) => {
   return [{ ...info, intro: `Study ${info.board} ${info.title}${inBrackets(info)} one short lesson at a time. Each lesson has notes, instant checks, a quiz and flashcards. New lessons are added as our teachers finish them.` }];
 });
 
-export const COURSE_INFO = [CS_INFO, COMPUTING_INFO, PHYSICS_INFO, ...CMS_INFO];
+export const COURSE_INFO = [CS_INFO, COMPUTING_INFO, PHYSICS_INFO, GEOGRAPHY_INFO, ...CMS_INFO];
 /** The course a page belongs to, from any address inside it. */
 export const courseInfoAt = (href: string) => COURSE_INFO.find((c) => href === c.href || href.startsWith(`${c.href}/`))!;
