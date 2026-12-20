@@ -55,6 +55,7 @@ export default function NumberSystems() {
       <Recall>
         <Check
           id="recall-1"
+          save={false}
           question="In the number 4 706, what is the 7 worth?"
           options={["7", "70", "700", "7 000"]}
           answer={2}
@@ -62,6 +63,7 @@ export default function NumberSystems() {
         />
         <Check
           id="recall-2"
+          save={false}
           question="What is 2 × 2 × 2 × 2?"
           options={["8", "16", "32", "6"]}
           answer={1}

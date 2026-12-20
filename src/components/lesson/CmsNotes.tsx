@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import type { CmsBlock, CmsNote } from "@/lib/cms";
 import { Callout, WorkedExample } from "./Blocks";
-import { Check, Note } from "./Interactive";
+import { Check, Note, StepByStep } from "./Interactive";
 
 // Teachers write **bold**, *italic* and `code`; everything else is plain text (never HTML).
 export function rich(text: string): React.ReactNode {
@@ -67,6 +67,7 @@ function Block({ block, id }: { block: CmsBlock; id: string }) {
         </Callout>
       );
     case "worked":
+      if (block.reveal || block.kind === "chain") return <StepByStep chain={block.kind === "chain"} title={block.title} steps={block.steps.map(rich)} result={rich(block.result)} />;
       return <WorkedExample title={block.title} steps={block.steps.map(rich)} result={rich(block.result)} />;
     case "image":
       return (

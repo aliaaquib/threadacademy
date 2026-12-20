@@ -10,7 +10,7 @@ export type CmsBlock =
   | { type: "list"; items: string[] }
   | { type: "table"; caption?: string; head: string[]; rows: string[][] }
   | { type: "callout"; kind: "tip" | "mistake"; text: string }
-  | { type: "worked"; title: string; steps: string[]; result: string }
+  | { type: "worked"; title: string; steps: string[]; result: string; reveal?: boolean; kind?: "chain" } // reveal or chain: shown one step at a time
   | ({ type: "check" } & CmsCheck)
   | { type: "image"; src: string; alt: string; caption?: string } // src: its address on the site, set by sync-content
   | { type: "question"; question: string; answer: string }; // a short question; students reveal the answer

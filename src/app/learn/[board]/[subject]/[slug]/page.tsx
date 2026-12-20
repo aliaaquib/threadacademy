@@ -54,7 +54,7 @@ export default async function CmsNotesPage({ params }: Props) {
       {recall?.length ? (
         <Recall>
           {recall.map((c, i) => (
-            <Check key={i} id={`recall-${i + 1}`} question={c.question} options={c.options} answer={c.answer} explain={rich(c.explain)} />
+            <Check key={i} id={`recall-${i + 1}`} save={false} question={c.question} options={c.options} answer={c.answer} explain={rich(c.explain)} />
           ))}
         </Recall>
       ) : null}

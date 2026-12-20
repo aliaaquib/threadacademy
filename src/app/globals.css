@@ -792,6 +792,16 @@ a.sub-link:hover .sub-name { text-decoration: underline; text-underline-offset: 
 .lesson-body .worked-title { margin-top: 6px; font: 600 20px var(--font-display), Georgia, serif; color: var(--ink); }
 .worked ol { display: grid; gap: 6px; margin: 12px 0 0; padding-left: 22px; line-height: 1.6; color: var(--text); }
 .worked-result { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #b9d3c1; }
+.reveal-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 14px; }
+.reveal-all { padding: 0; border: 0; background: none; font: 700 var(--fs-sm) var(--font-body), sans-serif; color: var(--muted); text-decoration: underline; cursor: pointer; }
+.reveal-count { margin-left: auto; font-size: var(--fs-sm); color: var(--muted); }
+.lesson-body .chain .worked-label { color: #8a5a12; }
+.worked.chain { background: #fbf3e2; }
+.chain ol { list-style: none; padding-left: 0; gap: 0; }
+.chain li { position: relative; padding: 10px 14px; border: 1px solid #e6d3ad; border-radius: 10px; background: var(--cream); }
+.chain li + li { margin-top: 26px; }
+.chain li + li::before { content: "↓"; position: absolute; top: -24px; left: 50%; transform: translateX(-50%); font-weight: 800; color: #8a5a12; }
+.chain .worked-result { border-top-color: #e6d3ad; }
 
 /* exam corner, key terms, key points, next up */
 .exam { display: grid; gap: 14px; padding: 22px; border-radius: 18px; background: var(--tint-revise); }
