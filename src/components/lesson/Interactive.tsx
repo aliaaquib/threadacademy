@@ -2,6 +2,7 @@
 
 import { useContext, useEffect, useId, useRef, useState } from "react";
 import { CONTACT_EMAIL } from "@/lib/site";
+import { Lucide } from "../icons";
 import { StepCtx, useProgress } from "./Progress";
 
 // One teaching step. Its knot on the lesson thread is stitched once the step's check is answered correctly.
@@ -32,8 +33,11 @@ function useSolve(id: string) {
 }
 
 // Multiple-choice check with instant feedback. A wrong pick is greyed out and the learner tries again.
-export function Check({ id, question, options, answer, explain }: { id: string; question: string; options: string[]; answer: number; explain: React.ReactNode }) {
-  const { solved, solve } = useSolve(id);
+// save={false} (quick recall warm-ups): the answer is not kept, so it resets on refresh.
+export function Check({ id, question, options, answer, explain, save = true }: { id: string; question: string; options: string[]; answer: number; explain: React.ReactNode; save?: boolean }) {
+  const kept = useSolve(id);
+  const [fresh, setFresh] = useState(false);
+  const { solved, solve } = save ? kept : { solved: fresh, solve: () => setFresh(true) };
   const [wrong, setWrong] = useState<number[]>([]);
   const pick = (i: number) => (i === answer ? solve() : setWrong((w) => [...w, i]));
   const qid = useId();
@@ -62,6 +66,40 @@ export function Check({ id, question, options, answer, explain }: { id: string; 
           </p>
         ) : null}
       </div>
+    </div>
+  );
+}
+
+// A worked example or chain of reasoning shown one step at a time, so students think about each step before seeing it.
+export function StepByStep({ chain, title, steps, result }: { chain: boolean; title: string; steps: React.ReactNode[]; result: React.ReactNode }) {
+  const [shown, setShown] = useState(1);
+  const done = shown > steps.length;
+  return (
+    <div className={`worked${chain ? " chain" : ""}`}>
+      <p className="worked-label">
+        <Lucide name={chain ? "share" : "pen-line"} size={16} /> {chain ? "Chain of reasoning" : "Worked example"}
+      </p>
+      <p className="worked-title">{title}</p>
+      <ol aria-live="polite">
+        {steps.slice(0, shown).map((s, i) => (
+          <li key={i}>{s}</li>
+        ))}
+      </ol>
+      {done ? (
+        <p className="worked-result">{result}</p>
+      ) : (
+        <div className="reveal-row">
+          <button type="button" className="check-opt" onClick={() => setShown(shown + 1)}>
+            {shown === steps.length ? (chain ? "Show the conclusion" : "Show the answer") : "Next step"}
+          </button>
+          <button type="button" className="reveal-all" onClick={() => setShown(steps.length + 1)}>
+            Show all
+          </button>
+          <span className="reveal-count">
+            Step {shown} of {steps.length}
+          </span>
+        </div>
+      )}
     </div>
   );
 }
