@@ -505,5 +505,16 @@
  "We'll read it and email you, usually within a week. Keep an eye on your inbox (and spam folder).": "Okuyup genellikle bir hafta içinde e-posta göndereceğiz. Gelen kutunu (ve spam klasörünü) kontrol et.",
  "We'll choose your subjects and email you a password to sign in with. Keep an eye on your inbox (and spam folder).": "Derslerini ayarlayıp giriş şifreni e-postayla göndereceğiz. Gelen kutunu (ve spam klasörünü) kontrol et.",
  "We couldn't send your request. Please try again.": "İsteğin gönderilemedi. Lütfen tekrar dene.",
- "We couldn't reach Thread Academy. Check your connection and try again.": "Thread Academy'ye ulaşılamadı. Bağlantını kontrol edip tekrar dene."
+ "We couldn't reach Thread Academy. Check your connection and try again.": "Thread Academy'ye ulaşılamadı. Bağlantını kontrol edip tekrar dene.",
+ "quiz": "testi",
+ "flashcards": "kartları",
+ "(# mark)": "(# puan)",
+ "Question: #. Tap to show the answer.": "Soru: #. Cevabı görmek için dokunun.",
+ "Answer: #. Tap to show the question.": "Cevap: #. Soruyu görmek için dokunun.",
+ "notes": "notları",
+ "quizzes": "testleri",
+ "key terms": "terimleri",
+ "Where # is taught: # sub-topic": "“#” nerede işleniyor: # alt konu",
+ "Where # is taught: # sub-topics": "“#” nerede işleniyor: # alt konu",
+ "A-Z": "A-Z"
 }

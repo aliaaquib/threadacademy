@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { getLang, onLang, plain } from "@/lib/i18n";
 import { inBrackets, type Course, type Topic } from "@/lib/courses/types";
 import { Chevron, SearchIcon } from "./icons";
 
@@ -19,14 +20,17 @@ function collect(TOPICS: Topic[]): Term[] {
       else byName.set(key, { term, def, where: [where] });
     }
   }
-  return [...byName.values()].sort((a, b) => a.term.localeCompare(b.term));
+  return [...byName.values()];
 }
 const inTopic = (t: Term, n: string) => t.where.some((w) => String(w.topic) === n);
-const slug = (h: string) => `kt-${h.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`;
+const slug = (h: string) => `kt-${h.replace(/[^\p{L}\p{N}]+/gu, "-").toLowerCase()}`;
+// The term as the reader sees it, so A-Z follows their language.
+const shownAs = (t: Term) => plain(t.term) ?? t.term;
 
 export default function KeyTermsList({ course }: { course: Course }) {
   const topics = useMemo(() => course.papers.flatMap((p) => p.topics), [course]);
-  const TERMS = useMemo(() => collect(topics), [topics]);
+  const lang = useSyncExternalStore(onLang, getLang, () => "en" as const);
+  const TERMS = useMemo(() => collect(topics).sort((a, b) => shownAs(a).localeCompare(shownAs(b), lang)), [topics, lang]);
   // Only topics that have terms go in the filter.
   const TERM_TOPICS = topics.filter((t) => TERMS.some((x) => inTopic(x, String(t.n))));
   const [query, setQuery] = useState("");
@@ -41,15 +45,15 @@ export default function KeyTermsList({ course }: { course: Course }) {
   const lockUntil = useRef(0);
 
   const q = query.trim().toLowerCase();
-  const shown = TERMS.filter((t) => (!q || `${t.term} ${t.def}`.toLowerCase().includes(q)) && (!topic || inTopic(t, topic)));
+  const shown = TERMS.filter((t) => (!q || `${t.term} ${t.def} ${plain(t.term) ?? ""} ${plain(t.def) ?? ""}`.toLowerCase().includes(q)) && (!topic || inTopic(t, topic)));
 
   // A-Z groups by first letter; By topic groups by the sub-topic that teaches the term.
   const groups = new Map<string, Term[]>();
   for (const t of shown) {
-    const keys = group === "az" ? [t.term[0].toUpperCase()] : t.where.map((w) => `${w.code} - ${w.title}`);
+    const keys = group === "az" ? [shownAs(t)[0].toUpperCase()] : t.where.map((w) => `${w.code} - ${w.title}`);
     for (const k of keys) groups.set(k, [...(groups.get(k) ?? []), t]);
   }
-  const heads = [...groups.keys()].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  const heads = [...groups.keys()].sort((a, b) => a.localeCompare(b, lang, { numeric: true }));
   const headKey = heads.join();
 
   // The lit letter is the last section whose top has scrolled up to the sticky letter bar.

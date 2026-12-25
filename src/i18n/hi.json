@@ -505,5 +505,16 @@
  "We'll read it and email you, usually within a week. Keep an eye on your inbox (and spam folder).": "हम इसे पढ़कर आमतौर पर एक हफ़्ते में ईमेल करेंगे। अपना इनबॉक्स (और स्पैम फ़ोल्डर) देखते रहें।",
  "We'll choose your subjects and email you a password to sign in with. Keep an eye on your inbox (and spam folder).": "हम आपके विषय तय करके साइन इन के लिए पासवर्ड ईमेल करेंगे। अपना इनबॉक्स (और स्पैम फ़ोल्डर) देखते रहें।",
  "We couldn't send your request. Please try again.": "अनुरोध भेजा नहीं जा सका। कृपया फिर कोशिश करें।",
- "We couldn't reach Thread Academy. Check your connection and try again.": "Thread Academy से संपर्क नहीं हो सका। कनेक्शन जाँचकर फिर कोशिश करें।"
+ "We couldn't reach Thread Academy. Check your connection and try again.": "Thread Academy से संपर्क नहीं हो सका। कनेक्शन जाँचकर फिर कोशिश करें।",
+ "quiz": "क्विज़",
+ "flashcards": "फ्लैशकार्ड",
+ "(# mark)": "(# अंक)",
+ "Question: #. Tap to show the answer.": "प्रश्न: #. उत्तर देखने के लिए टैप करें।",
+ "Answer: #. Tap to show the question.": "उत्तर: #. प्रश्न देखने के लिए टैप करें।",
+ "notes": "नोट्स",
+ "quizzes": "क्विज़",
+ "key terms": "मुख्य शब्द",
+ "Where # is taught: # sub-topic": "“#” कहाँ पढ़ाया गया है: # उप-विषय",
+ "Where # is taught: # sub-topics": "“#” कहाँ पढ़ाया गया है: # उप-विषय",
+ "A-Z": "A-Z"
 }

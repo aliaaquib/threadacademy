@@ -4,6 +4,7 @@ import { useState } from "react";
 import { inBrackets, type Course, type Topic } from "@/lib/courses/types";
 import { Chevron, SearchIcon } from "./icons";
 import { authorHref } from "@/lib/authors";
+import { matches as nameMatches } from "@/lib/i18n";
 import KeyTermsList from "./KeyTermsList";
 
 export type CourseMode = "notes" | "quiz" | "flashcards" | "key-terms";
@@ -36,7 +37,7 @@ export default function CourseNotes({ course, mode = "notes" }: { course: Course
 
   const q = query.trim().toLowerCase();
   const matches = (t: Topic) =>
-    !q || `${course.topicWord ?? "topic"} ${t.no ?? t.n} ${t.title}`.toLowerCase().includes(q) || t.subtopics.some((s) => `${s.no ?? s.code} ${s.title} ${(s.lessons ?? []).map((l) => l.title).join(" ")}`.toLowerCase().includes(q));
+    !q || [t.title, ...t.subtopics.map((s) => s.title)].some((x) => nameMatches(x, q)) || `${course.topicWord ?? "topic"} ${t.no ?? t.n} ${t.title}`.toLowerCase().includes(q) || t.subtopics.some((s) => `${s.no ?? s.code} ${s.title} ${(s.lessons ?? []).map((l) => l.title).join(" ")}`.toLowerCase().includes(q));
   const allTopics = course.papers.flatMap((p) => p.topics);
   const allOpen = allTopics.every((t) => open.has(t.n));
 
