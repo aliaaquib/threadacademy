@@ -505,5 +505,16 @@
  "We'll read it and email you, usually within a week. Keep an eye on your inbox (and spam folder).": "Мы прочитаем её и ответим по почте, обычно в течение недели. Проверяйте входящие (и папку «Спам»).",
  "We'll choose your subjects and email you a password to sign in with. Keep an eye on your inbox (and spam folder).": "Мы настроим ваши предметы и пришлём пароль для входа по почте. Проверяйте входящие (и папку «Спам»).",
  "We couldn't send your request. Please try again.": "Не удалось отправить заявку. Попробуйте ещё раз.",
- "We couldn't reach Thread Academy. Check your connection and try again.": "Нет связи с Thread Academy. Проверьте подключение и попробуйте ещё раз."
+ "We couldn't reach Thread Academy. Check your connection and try again.": "Нет связи с Thread Academy. Проверьте подключение и попробуйте ещё раз.",
+ "quiz": "тест",
+ "flashcards": "карточки",
+ "(# mark)": "(# балл)",
+ "Question: #. Tap to show the answer.": "Вопрос: #. Нажмите, чтобы увидеть ответ.",
+ "Answer: #. Tap to show the question.": "Ответ: #. Нажмите, чтобы увидеть вопрос.",
+ "notes": "конспект",
+ "quizzes": "тесты",
+ "key terms": "термины",
+ "Where # is taught: # sub-topic": "Где изучается «#»: # подтема",
+ "Where # is taught: # sub-topics": "Где изучается «#», число подтем: #",
+ "A-Z": "А-Я"
 }

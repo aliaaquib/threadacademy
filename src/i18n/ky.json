@@ -505,5 +505,16 @@
  "We'll read it and email you, usually within a week. Keep an eye on your inbox (and spam folder).": "Окуп чыгып, адатта бир жумада почта аркылуу жооп беребиз. Келген каттарды (жана спам папкасын) карап туруңуз.",
  "We'll choose your subjects and email you a password to sign in with. Keep an eye on your inbox (and spam folder).": "Предметтериңизди тандап, кирүү үчүн сырсөздү почтаңызга жөнөтөбүз. Келген каттарды (жана спам папкасын) карап туруңуз.",
  "We couldn't send your request. Please try again.": "Сурамыңыз жөнөтүлгөн жок. Кайра аракет кылыңыз.",
- "We couldn't reach Thread Academy. Check your connection and try again.": "Thread Academy менен байланыш жок. Интернетти текшерип, кайра аракет кылыңыз."
+ "We couldn't reach Thread Academy. Check your connection and try again.": "Thread Academy менен байланыш жок. Интернетти текшерип, кайра аракет кылыңыз.",
+ "quiz": "тест",
+ "flashcards": "карточкалар",
+ "(# mark)": "(# балл)",
+ "Question: #. Tap to show the answer.": "Суроо: #. Жоопту көрүү үчүн басыңыз.",
+ "Answer: #. Tap to show the question.": "Жооп: #. Суроону көрүү үчүн басыңыз.",
+ "notes": "конспект",
+ "quizzes": "тесттер",
+ "key terms": "терминдер",
+ "Where # is taught: # sub-topic": "«#» кайда окутулат: # тема",
+ "Where # is taught: # sub-topics": "«#» кайда окутулат: # тема",
+ "A-Z": "A-Z"
 }
