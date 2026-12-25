@@ -67,7 +67,7 @@ const SECTIONS = [
       <p>
         Thread Academy doesn&rsquo;t set any cookies when you read lessons, and it doesn&rsquo;t use advertising trackers. We count visits with Vercel Web Analytics, which
         doesn&rsquo;t use cookies and doesn&rsquo;t identify you; it tells us things like which pages are read, roughly which country visits come from and what kind
-        of device is used. Your browser keeps your lesson progress and your cookie choice on your own device; they aren&rsquo;t sent to us. When you first visit,
+        of device is used. Your browser keeps your lesson progress, your language and your cookie choice on your own device; they aren&rsquo;t sent to us. When you first visit,
         we ask whether you accept non-essential cookies. We won&rsquo;t load anything non-essential unless you accept, and you can change your mind by clearing this
         site&rsquo;s data in your browser. Teachers who sign in to write lessons get one essential cookie, which keeps them signed in for a week.
       </p>

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SearchIcon, Sparkle } from "./icons";
+import { matches } from "@/lib/i18n";
 
 export type SearchItem = { name: string; kind: string; href: string; tint: string; icon: React.ReactNode; ai?: boolean };
 
@@ -15,7 +16,7 @@ export default function SearchDialog({ open, onClose, items, popular }: Props) {
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return q ? items.filter((i) => i.name.toLowerCase().includes(q) || i.kind.toLowerCase().includes(q)) : popular;
+    return q ? items.filter((i) => matches(i.name, q) || matches(i.kind, q)) : popular;
   }, [query, items, popular]);
 
   useEffect(() => {
@@ -92,7 +93,7 @@ export default function SearchDialog({ open, onClose, items, popular }: Props) {
           ))}
         </ul>
       ) : (
-        <p className="search-empty">No results for “{query.trim()}”. Try a subject, like Physics.</p>
+        <p className="search-empty">No results for “<span>{query.trim()}</span>”. Try a subject, like Physics.</p>
       )}
     </dialog>
   );

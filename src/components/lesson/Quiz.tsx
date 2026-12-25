@@ -146,7 +146,7 @@ function NotesDialog({ open, onClose, current, notes }: { open: boolean; onClose
             </div>
           </header>
           <hr className="notes-rule" />
-          <div className="notes-body lesson-body">{notes.body}</div>
+          <div className="notes-body lesson-body" lang="en">{notes.body}</div>
         </div>
       </LessonProgress>
     </dialog>
@@ -284,7 +284,7 @@ function Match({ q, done, foot }: Props<"match">) {
   };
   return (
     <>
-      <p className="quiz-q">{q.q}</p>
+      <p className="quiz-q" lang="en">{q.q}</p>
       <div className="quiz-match">
         {q.pairs.map((p, i) => {
           const r = order[i];
@@ -350,7 +350,7 @@ function Gaps({ q, done, foot }: Props<"gaps">) {
   });
   return (
     <>
-      {q.q && <p className="quiz-q">{q.q}</p>}
+      {q.q && <p className="quiz-q" lang="en">{q.q}</p>}
       <p className={q.q ? "quiz-gaps is-block" : "quiz-q quiz-gaps"}>{parts}</p>
       <div className="quiz-bank">
         <label className="quiz-toggle">
@@ -395,7 +395,7 @@ function Choice({ q, done, foot }: Props<"choice">) {
   const ready = picked.length === need;
   return (
     <>
-      <p className="quiz-q">{q.q}</p>
+      <p className="quiz-q" lang="en">{q.q}</p>
       <div className={`quiz-options${q.options.length === 2 ? " is-pair" : ""}`} role="group">
         {q.options.map((o, i) => {
           const right = q.answer.includes(i);
@@ -430,7 +430,7 @@ function Written({ q, done, foot }: Props<"written">) {
   };
   return (
     <>
-      <p className="quiz-q">{q.q}</p>
+      <p className="quiz-q" lang="en">{q.q}</p>
       <textarea className="quiz-text" value={text} onChange={(e) => setText(e.target.value)} placeholder="Type your answer here..." aria-label="Your answer" rows={3} readOnly={!!ticks} />
       {ticks && (
         <fieldset className="quiz-scheme">

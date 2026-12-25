@@ -3,6 +3,7 @@
 import { courseInfoAt } from "@/lib/courses/info";
 import { useEffect, useRef, useState } from "react";
 import { Chevron } from "../icons";
+import LanguageToggle from "../LanguageToggle";
 
 export type NoteInfo = { id: string; title: string; summary: string };
 export type SubTopicLink = { code: string; title: string; href?: string };
@@ -118,6 +119,7 @@ export function NotesBar({ backHref, backLabel = "Back to the course", current, 
       <span className="notes-progress" role="progressbar" aria-label={progressLabel} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
         <i style={{ width: `${progress * 100}%` }} />
       </span>
+      <LanguageToggle />
     </header>
   );
 }

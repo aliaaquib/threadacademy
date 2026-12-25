@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import { SHOWN_BOARDS as BOARDS, type BoardSubject } from "@/lib/examBoards";
 import { CMS_SUBJECTS, isLiveBoard, levelSubjects, listedOn, styleOf } from "@/lib/subjects";
 import { soonHref } from "@/lib/site";
+import { matches } from "@/lib/i18n";
 import { writingNote } from "@/lib/writing";
 import { ArrowDown, Chevron, Lucide, SearchIcon } from "./icons";
 import AccountPrompt, { type AccountAsk } from "./AccountPrompt";
@@ -86,9 +87,9 @@ export default function SubjectFinder() {
   const hasMore = popular.length < level.subjects.length;
   const expanded = showAll || !hasMore;
   const subjects = !chosen
-    ? AVAILABLE.filter((x) => !q || x.name.toLowerCase().includes(q) || x.code.toLowerCase().includes(q))
+    ? AVAILABLE.filter((x) => !q || matches(x.name, q) || x.code.toLowerCase().includes(q))
     : q
-    ? level.subjects.filter((x) => x.name.toLowerCase().includes(q) || x.code?.toLowerCase().includes(q))
+    ? level.subjects.filter((x) => matches(x.name, q) || x.code?.toLowerCase().includes(q))
     : expanded
       ? level.subjects
       : popular;
