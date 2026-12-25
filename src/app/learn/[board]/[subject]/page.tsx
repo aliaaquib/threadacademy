@@ -19,7 +19,7 @@ export default async function CoursePage({ params }: Props) {
   const course = courseOf(await params);
   return (
     <>
-      <CourseLd course={course} minutes={cmsMinutes(course.id) + (course === CS ? 12 : 0)} /> {/* + IGCSE CS 1.1, written in code */}
+      <CourseLd course={course} minutes={cmsMinutes(course.id) + (course === CS ? 35 : 0)} /> {/* + IGCSE CS 1.1, written in code */}
       <SiteHeader />
       <main id="main" className="course">
         <CourseNotes course={course} />

@@ -104,8 +104,11 @@ export function StepByStep({ chain, title, steps, result }: { chain: boolean; ti
   );
 }
 
+const BASES = { binary: 2, denary: 10, hex: 16 };
+const DIGITS = { binary: /^[01]+$/, denary: /^\d+$/, hex: /^[\da-f]+$/i };
+
 // Type-in check for conversions. A binary answer with the right value but missing leading zeros isn't accepted, as in the exam.
-export function NumberCheck({ id, question, answer, kind, bits = 8, explain }: { id: string; question: React.ReactNode; answer: string; kind: "binary" | "denary"; bits?: number; explain: React.ReactNode }) {
+export function NumberCheck({ id, question, answer, kind, bits = 8, explain }: { id: string; question: React.ReactNode; answer: string; kind: keyof typeof BASES; bits?: number; explain: React.ReactNode }) {
   const { solved, solve } = useSolve(id);
   const [value, setValue] = useState("");
   const [msg, setMsg] = useState<"wrong" | "invalid" | "short" | null>(null);
@@ -114,9 +117,9 @@ export function NumberCheck({ id, question, answer, kind, bits = 8, explain }: {
   const check = (e: React.FormEvent) => {
     e.preventDefault();
     const v = value.replace(/\s/g, "");
-    if (kind === "binary" ? !/^[01]+$/.test(v) : !/^\d+$/.test(v)) return setMsg("invalid");
-    const n = parseInt(v, kind === "binary" ? 2 : 10);
-    const target = parseInt(answer, kind === "binary" ? 2 : 10);
+    if (!DIGITS[kind].test(v)) return setMsg("invalid");
+    const n = parseInt(v, BASES[kind]);
+    const target = parseInt(answer, BASES[kind]);
     if (n !== target) return setMsg("wrong");
     if (kind === "binary" && v.length < bits) return setMsg("short");
     setMsg(null);
@@ -131,10 +134,10 @@ export function NumberCheck({ id, question, answer, kind, bits = 8, explain }: {
         <input
           id={inputId}
           className="check-input"
-          inputMode="numeric"
+          inputMode={kind === "hex" ? "text" : "numeric"}
           autoComplete="off"
           spellCheck={false}
-          placeholder={kind === "binary" ? "e.g. 00000000" : "e.g. 42"}
+          placeholder={{ binary: "e.g. 00000000", denary: "e.g. 42", hex: "e.g. 3F" }[kind]}
           value={solved ? answer : value}
           readOnly={solved}
           onChange={(e) => {
@@ -150,7 +153,7 @@ export function NumberCheck({ id, question, answer, kind, bits = 8, explain }: {
             <b>Correct.</b> {explain}
           </p>
         ) : msg === "invalid" ? (
-          <p className="is-wrong">{kind === "binary" ? "Use only 0s and 1s." : "Type a whole number, like 42."}</p>
+          <p className="is-wrong">{{ binary: "Use only 0s and 1s.", denary: "Type a whole number, like 42.", hex: "Use only 0 to 9 and A to F." }[kind]}</p>
         ) : msg === "short" ? (
           <p className="is-wrong">
             <b>Right value, but write all {bits} bits.</b> Add zeros on the left until there are {bits} digits.
