@@ -1,4 +1,5 @@
 {
+  "rewrites": [{ "source": "/play/:app", "destination": "/play/:app/index" }],
   "redirects": [
     { "source": "/learn/cambridge-igcse/computer-science/binary-and-denary", "destination": "/learn/cambridge-igcse/computer-science/number-systems", "permanent": true },
     { "source": "/learn/cambridge-lower-secondary/computing/selection-with-if-then-and-else/:rest*", "destination": "/learn/cambridge-lower-secondary/computing/selection-and-logic-in-flowcharts/:rest*", "permanent": true },

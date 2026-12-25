@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { ArrowRight } from "@/components/icons";
+import { PLAY_APPS } from "@/lib/play";
 import { pageMeta } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta(
@@ -10,7 +11,7 @@ export const metadata: Metadata = pageMeta(
   "/play",
 );
 
-// Games that live on their own sites; the hands-on labs are at /labs.
+// One card per app in lib/play.ts; the hands-on labs are at /labs.
 export default function PlayPage() {
   return (
     <>
@@ -21,17 +22,20 @@ export default function PlayPage() {
           <p>Explore maps and puzzles for every subject. Free, no account needed.</p>
         </header>
         <ul className="game-cards">
-          <li>
-            <a href="https://terrapin.threadacademy.org" target="_blank" rel="noopener" className="game-card">
-              <img src="/play/terrapin.webp" alt="" width={1000} height={1200} />
-              <b>Terrapin</b>
-              <span>Find countries, capitals, flags, rivers and mountains on the map.</span>
-              <span className="game-card-go">
-                Play now
-                <ArrowRight />
-              </span>
-            </a>
-          </li>
+          {PLAY_APPS.map((a) => (
+            <li key={a.href}>
+              {/* a plain link: the app is its own page outside Next.js */}
+              <a href={a.href} className="game-card">
+                <img src={`${a.href}.webp`} alt="" width={1000} height={1200} />
+                <b>{a.name}</b>
+                <span>{a.text}</span>
+                <span className="game-card-go">
+                  Play now
+                  <ArrowRight />
+                </span>
+              </a>
+            </li>
+          ))}
         </ul>
       </main>
       <SiteFooter />
