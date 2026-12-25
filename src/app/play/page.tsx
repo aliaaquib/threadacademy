@@ -22,7 +22,7 @@ export default function PlayPage() {
         </header>
         <ul className="game-cards">
           <li>
-            <a href="https://whereabouts-coral.vercel.app" target="_blank" rel="noopener" className="game-card">
+            <a href="https://terrapin.threadacademy.org" target="_blank" rel="noopener" className="game-card">
               <img src="/play/terrapin.webp" alt="" width={1000} height={1200} />
               <b>Terrapin</b>
               <span>Find countries, capitals, flags, rivers and mountains on the map.</span>
