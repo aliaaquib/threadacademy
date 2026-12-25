@@ -379,6 +379,12 @@ img { display: block; max-width: 100%; height: auto; }
 .board.is-soon .board-head b { color: var(--muted); }
 .levels button:disabled { cursor: default; background: none; color: var(--muted); opacity: .7; }
 :is(.levels, .subject-card) .soon { margin-left: 8px; padding: 1px 7px; border-radius: 999px; background: var(--cream-2); font-size: var(--fs-2xs); font-weight: 700; }
+/* /features and /teacher-tools: subject cards in titled groups; ones not built yet aren't links */
+.feature-group { margin-top: 36px; }
+.pg .feature-group h2 { margin-bottom: 14px; font-size: var(--fs-h3); }
+.subject-card.is-soon { color: var(--muted); background: transparent; }
+.subject-card.is-soon:hover { border-color: var(--line); }
+.subject-card.is-soon:hover i { background: var(--tint); transform: none; }
 .finder-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
 .finder-bar h2 { font-size: var(--fs-h3); }
 .finder-bar h2 span { color: var(--muted); }
