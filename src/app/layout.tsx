@@ -10,8 +10,8 @@ import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 const display = Petrona({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-display", display: "swap" });
 const body = Nunito({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
-const TITLE = "Thread Academy · School subjects, explained step by step";
-const DESCRIPTION = "Free lessons for school subjects, with step-by-step explanations, worked examples, practice questions and revision notes. Start with IGCSE Computer Science.";
+const TITLE = "Thread Academy · Free IGCSE revision notes and quizzes";
+const DESCRIPTION = "Free Cambridge IGCSE revision notes, quizzes and flashcards for Computer Science, Mathematics, Biology, Economics and Geography. No account needed.";
 
 // Sharing previews: pages set their own title and description with pageMeta (lib/site.ts).
 export const metadata: Metadata = {

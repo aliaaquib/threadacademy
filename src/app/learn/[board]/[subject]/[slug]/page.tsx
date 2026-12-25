@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/site";
 import { ExamCorner, ExamQuestion, NextUp, Recall } from "@/components/lesson/Blocks";
 import { CmsNotesBody, rich } from "@/components/lesson/CmsNotes";
 import { Check, KeyTerms, NotesFeedback, Summary } from "@/components/lesson/Interactive";
 import { NextRow, NotesPage } from "@/components/lesson/NotesPage";
 import { courseOf, courseParams, type CourseParams } from "@/lib/courses";
-import { inBrackets } from "@/lib/courses/types";
+import { lessonMeta } from "@/lib/courses/meta";
 import { cmsSlugs, cmsSubtopic } from "@/lib/cms";
 
 // Notes for any sub-topic written in the CMS; IGCSE CS 1.1 Number systems is written in code in its own folder.
@@ -16,10 +15,8 @@ export const generateStaticParams = () => courseParams().flatMap((p) => cmsSlugs
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await params;
   const course = courseOf(p);
-  const { data, topic, current } = cmsSubtopic(course, p.slug);
-  // Short CMS descriptions get the course context added, so search snippets aren't thin.
-  const description = data.description.length < 110 ? `${data.description} Free ${course.level} ${course.title}${inBrackets(course)} notes with instant checks${data.notes.exam?.length ? " and exam-style questions" : ", a quiz and flashcards"}.` : data.description;
-  return pageMeta(`${current.code} ${data.title} · ${course.level} ${course.title}${topic.stage ? ` ${topic.stage}` : ""}`, description, `${course.href}/${data.slug}`);
+  const { data, topic } = cmsSubtopic(course, p.slug);
+  return lessonMeta(course, "notes", { ...data, stage: topic.stage, exam: !!data.notes.exam?.length });
 }
 
 export default async function CmsNotesPage({ params }: Props) {

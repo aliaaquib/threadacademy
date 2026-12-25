@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/site";
 import SiteFooter from "@/components/SiteFooter";
 import { Quiz, type QuizQuestion } from "@/components/lesson/Quiz";
 import { CS as COURSE } from "@/lib/courses";
+import { lessonMeta } from "@/lib/courses/meta";
 import { NOTES, NumberSystemsNotes } from "../notes";
 
 // Quiz for sub-topic 1.1 Number systems: Cambridge IGCSE Computer Science 0478 (2026–2028), 1.1 points 1, 2(a) and 2(b)(i).
 // shortcut: written without a teacher review yet; check every answer before launch.
-export const metadata: Metadata = pageMeta(
-  "Number systems quiz · IGCSE Computer Science",
-  "Test yourself on binary and denary: matching, gap fills, conversions and an exam-style question, marked as you go.",
-  "/learn/cambridge-igcse/computer-science/number-systems/quiz",
-);
+export const metadata: Metadata = lessonMeta(COURSE, "quiz", {
+  slug: "number-systems",
+  title: "Number systems",
+  description: "Why computers use binary, and how to convert between binary and denary.",
+});
 
 const TOPIC = COURSE.papers[0].topics[0];
 const SUBTOPICS = TOPIC.subtopics.map((s) => ({ code: s.code, title: s.title, href: s.lessons?.find((l) => l.href)?.href }));
