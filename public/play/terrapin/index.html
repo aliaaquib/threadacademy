@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Terrapin</title>
+<meta name="description" content="Terrapin is a free world geography quiz by Thread Academy. Find countries, capitals, flags, rivers, mountains and more on the map, in English, Russian, Kyrgyz or Hindi.">
+<link rel="canonical" href="https://threadacademy.org/play/terrapin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/play/terrapin/logo.svg" type="image/svg+xml">
+<link rel="preload" href="/play/terrapin/flags.webp" as="image">
+<link rel="stylesheet" href="/play/terrapin/style.css">
+</head>
+<body>
+<header class="top">
+  <button id="back" type="button" aria-label="Back"></button>
+  <h1 id="title" tabindex="-1"></h1>
+  <div class="tools">
+    <button id="world-options" type="button" aria-label="Map options" aria-expanded="false"></button>
+    <button id="world-search" type="button" aria-label="Search" aria-expanded="false"></button>
+  </div>
+</header>
+
+<main id="menu">
+  <div class="corner"><label class="lang"><span id="lang-now" aria-hidden="true">EN</span><select id="lang" aria-label="Language" title="Language"><option value="en" lang="en">English</option><option value="ru" lang="ru">Русский</option><option value="ky" lang="ky">Кыргызча</option><option value="hi" lang="hi">हिन्दी</option></select></label><a href="#settings" aria-label="Settings" title="Settings"></a><a href="#stats" aria-label="Statistics" title="Statistics"></a><a href="#themes" aria-label="Map theme" title="Map theme"></a></div>
+  <div class="world" aria-hidden="true"><canvas id="globe"></canvas><p id="pin"></p></div>
+  <h1 class="logo">
+    <svg viewBox="4 13 86 47" aria-hidden="true"><path fill="#171914" d="M4 50a30 30 0 0 1 60 0v0a3 3 0 0 1-3 3H54v3a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4v-3H26v3a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4v-3H7a3 3 0 0 1-3-3z"/><path fill="#171914" fill-rule="evenodd" transform="translate(78 25) rotate(24)" d="M0 28C-3 20-11 11-11 0A11 11 0 1 1 11 0C11 11 3 20 0 28ZM0-4.5A4.5 4.5 0 1 0 0 4.5A4.5 4.5 0 1 0 0-4.5Z"/></svg>
+    <span><b>Terrapin</b><small>by Thread Academy</small></span>
+  </h1>
+  <nav><a class="go" href="#start">Start game</a><a href="#world">View world</a><a href="#scores" hidden>Best scores</a><a href="#credits">Credits</a><a href="/play">Play &amp; Learn</a></nav>
+  <footer><span>© 2026 Thread Academy</span><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Map data: Natural Earth</a></footer>
+</main>
+
+<main id="start" class="page" hidden>
+  <div class="strip"><ol id="crumbs" aria-label="Chosen so far"></ol><button id="cols" type="button"></button></div>
+  <div id="tiles"></div>
+  <div class="row" id="list-tools"></div>
+</main>
+
+<main id="stage" hidden>
+  <svg id="map" role="img" aria-label="Map"></svg>
+  <div class="zoom">
+    <button id="in" type="button" aria-label="Zoom in">+</button>
+    <button id="out" type="button" aria-label="Zoom out">−</button>
+  </div>
+
+  <section id="play" hidden>
+    <div class="hud"><button id="pause" type="button" aria-label="Pause"></button><time id="time"></time><p><span id="score"></span><span id="round"></span></p></div>
+    <div class="news"><div id="feedback" role="status"></div><div id="fact" class="card"></div></div>
+    <div id="shape" class="card" hidden></div>
+    <div class="dock card" id="dock">
+      <div class="prompt"><h1 id="ask" tabindex="-1"></h1><div id="clue"></div></div>
+      <div id="answers"></div>
+      <div id="moves"><button id="aside" type="button"></button><button class="go" id="next" type="button"></button></div>
+      <div id="limit" aria-hidden="true"><i></i></div>
+    </div>
+    <div id="paused" hidden>
+      <button id="help" type="button" aria-label="How to play"></button>
+      <h2>Game paused</h2><button class="go" id="resume" type="button">Resume game</button><button id="end" type="button">End game</button>
+    </div>
+  </section>
+
+  <section id="done" class="panel" hidden>
+    <p id="done-what"></p>
+    <dl id="result"></dl>
+    <p id="record"></p>
+    <button class="go" id="again" type="button">Play again</button>
+    <button id="retry" type="button">Practise the ones you missed</button>
+    <div id="missed"></div>
+  </section>
+
+  <section id="world" class="panel" hidden>
+    <div id="options" hidden>
+      <label class="switch"><input type="checkbox" id="show-names"> Show names</label>
+      <label class="switch"><input type="checkbox" id="show-list"> Show list</label>
+      <label class="switch"><input type="checkbox" id="show-known"> Colour by what I know</label>
+      <div id="known-key" hidden><i class="m0"></i>New<i class="m1"></i>Learning<i class="m2"></i>Nearly<i class="m3"></i>Known</div>
+      <label class="field">Change view <select id="world-kind"></select></label>
+      <label class="field" id="group-field">Group <select id="world-group"></select></label>
+    </div>
+    <div id="info" aria-live="polite"></div>
+    <div id="listing" hidden><label class="field">Search <input id="search" type="search" autocomplete="off" placeholder="Type a name"></label><ul id="found"></ul></div>
+  </section>
+  <p id="ruler" hidden><i></i><span></span></p>
+</main>
+
+<main id="scores" class="page" hidden>
+  <div class="strip"><label>Subject <select id="scores-subject"></select></label><label>Game type <select id="scores-type"></select></label></div>
+  <table><thead><tr><th>Region</th><th>Level</th><th>Score</th><th>Time</th></tr></thead><tbody id="scores-rows"></tbody></table>
+  <button id="remove" type="button">Remove records</button>
+</main>
+
+<main id="credits" class="page" hidden>
+  <p class="logo"><svg viewBox="4 13 86 47" aria-hidden="true"><path fill="#171914" d="M4 50a30 30 0 0 1 60 0v0a3 3 0 0 1-3 3H54v3a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4v-3H26v3a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4v-3H7a3 3 0 0 1-3-3z"/><path fill="#171914" fill-rule="evenodd" transform="translate(78 25) rotate(24)" d="M0 28C-3 20-11 11-11 0A11 11 0 1 1 11 0C11 11 3 20 0 28ZM0-4.5A4.5 4.5 0 1 0 0 4.5A4.5 4.5 0 1 0 0-4.5Z"/></svg><span><b>Terrapin</b><small>by Thread Academy</small></span></p>
+    <p>Map and places: <a href="https://www.naturalearthdata.com">Natural Earth</a>, which shows borders as they are controlled on the ground. Country facts and flags: <a href="https://github.com/mledoze/countries">mledoze/countries</a>, under the Open Database License. Emblems: <a href="https://github.com/ergashev2000/coat-of-arms">coat-of-arms</a>, mostly from Wikimedia Commons.</p>
+    <p>Countries are the 193 UN members plus Vatican City and Palestine. Facts were last checked in December 2026. Populations are United Nations estimates for 2026, and a city’s counts its built-up area across city limits. Winds, currents and trenches are simplified drawings.</p>
+</main>
+
+<main id="stats" class="page" hidden>
+  <div id="totals"></div>
+  <h2>By subject</h2>
+  <div id="by-subject"></div>
+  <div class="two"><section><h2 id="hard-title">Hardest</h2><ul id="hardest"></ul></section><section><h2>Easiest</h2><ul id="easiest"></ul></section></div>
+  <button id="reset" type="button">Clear all statistics and scores</button>
+</main>
+
+<main id="settings" class="page" hidden>
+  <label class="switch">Sound<input type="checkbox" id="set-sound"></label>
+  <a class="switch" href="#themes">Map theme<b id="theme-now"></b></a>
+  <label class="switch">Transparency<select id="set-see"></select></label>
+  <label class="switch">Zoom buttons<select id="set-zoom"></select></label>
+  <label class="switch">Confirm by<select id="set-confirm"></select></label>
+  <label class="switch">Show country info<input type="checkbox" id="set-info"></label>
+</main>
+
+<main id="themes" class="page" hidden></main>
+
+<dialog id="how">
+  <form method="dialog">
+    <h2>How to play</h2>
+    <ul id="how-list"></ul>
+    <button class="go">OK</button>
+  </form>
+</dialog>
+
+<dialog id="list-editor">
+  <form method="dialog">
+    <h2>Your list</h2>
+    <label class="field">Name <input id="list-name" maxlength="40" required autocomplete="off"></label>
+    <label class="field">Find places to add <input id="list-search" type="search" autocomplete="off"></label>
+    <div id="list-items"></div>
+    <p id="list-count" role="status"></p>
+    <div class="row"><button class="go" id="list-save" value="save">Save list</button><button value="cancel" formnovalidate>Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="sure">
+  <form method="dialog"><h2 id="sure-text"></h2><div class="row"><button class="danger" id="sure-yes" value="yes"></button><button value="no">Keep it</button></div></form>
+</dialog>
+
+<script src="/play/terrapin/lib/d3.min.js"></script>
+<script src="/play/terrapin/lib/topojson-client.min.js"></script>
+<script src="/play/terrapin/data.js"></script>
+<script src="/play/terrapin/lang.js"></script>
+<script src="/play/terrapin/game.js"></script>
+<script src="/play/terrapin/map.js"></script>
+<script src="/play/terrapin/app.js"></script>
+</body>
+</html>
