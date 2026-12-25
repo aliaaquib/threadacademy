@@ -20,7 +20,7 @@ const LINKS = [["Play & Learn", "/play"], ["Blog", "/blog"]];
 const SEARCH_ITEMS: SearchItem[] = [
   ...SUBJECTS.map((x) => ({ name: x.name, kind: "Subject", href: subjectHref(x.name), tint: x.tint, icon: x.icon })),
   ...FEATURE_GROUPS.flatMap((g) => g.items).map((f) => ({ name: f.name, kind: "Feature", href: f.href ?? soonHref(f.name), tint: f.tint, icon: <FeatureIcon name={f.icon} /> })),
-  ...TOOL_CATEGORIES.flatMap((c) => c.tools).map((t) => ({ name: t.name, kind: "Teacher tool", href: soonHref(t.name), tint: t.tint, icon: <FeatureIcon name={t.icon} />, ai: t.ai })),
+  ...TOOL_CATEGORIES.flatMap((c) => c.tools).map((t) => ({ name: t.name, kind: "Teacher tool", href: t.href ?? soonHref(t.name), tint: t.tint, icon: <FeatureIcon name={t.icon} />, ai: t.ai })),
 ];
 // Empty search shows the same Popular list as the Subjects menu.
 const SEARCH_POPULAR = POPULAR.map((n) => SEARCH_ITEMS.find((i) => i.kind === "Subject" && i.name === n)!);
@@ -188,7 +188,7 @@ export default function SiteHeader() {
                 <small>{activeTools.name}</small>
                 <div className="tools-grid">
                   {activeTools.tools.map((t) => (
-                    <a href={soonHref(t.name)} className="mega-subject" key={t.name} style={{ "--tint": t.tint } as React.CSSProperties}>
+                    <a href={t.href ?? soonHref(t.name)} className="mega-subject" key={t.name} style={{ "--tint": t.tint } as React.CSSProperties}>
                       <i aria-hidden="true"><FeatureIcon name={t.icon} /></i>
                       <span>
                         {t.name}

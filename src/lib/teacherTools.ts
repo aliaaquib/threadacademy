@@ -1,7 +1,8 @@
-// shortcut: placeholder tool list for the Teacher Tool menu; replace with the real tools as they are built.
+// shortcut: placeholder tool list for the Teacher Tool menu; tools without an href aren't built yet.
+const PLANGEN = "https://plangen.aaquibali.com";
 const TINTS = ["#eef7cf", "#e7f0fb", "#fbeee3", "#efebfb", "#e4f4ec", "#fde8ec", "#fdf3d6", "#e3f3f6", "#f1e9f7", "#e9f3dc"];
 
-type Tool = { name: string; icon: string; ai: boolean };
+type Tool = { name: string; icon: string; ai: boolean; href?: string };
 
 const CATEGORIES: { name: string; tools: Tool[] }[] = [
   {
@@ -38,9 +39,9 @@ const CATEGORIES: { name: string; tools: Tool[] }[] = [
   {
     name: "Planning and resources",
     tools: [
-      { name: "Lesson Plan Generator", icon: "book", ai: true },
+      { name: "Lesson Plan Generator", icon: "book", ai: true, href: `${PLANGEN}/plans/new` },
       { name: "Worksheet Generator", icon: "scroll", ai: true },
-      { name: "Scheme of Work Planner", icon: "chart", ai: true },
+      { name: "Unit Plan Generator", icon: "chart", ai: true, href: `${PLANGEN}/unit-plans` },
       { name: "Slide Outline Generator", icon: "video", ai: true },
     ],
   },
