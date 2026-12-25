@@ -1554,6 +1554,20 @@ body:has(.blog) { --cream: #fffefd; }
 .lab-subjects .subject-card small { color: var(--text); }
 .lab-subjects .subject-card:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--tint), var(--ink) 7%); border-color: color-mix(in srgb, var(--tint), var(--ink) 25%); }
 
+/* Play & Learn (/play): picture cards, three in a row; the top padding keeps the picture's labels clear of the text */
+.game-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.game-card { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 6px; height: 100%; padding: 60% 18px 18px; overflow: hidden; border-radius: 22px; font-size: var(--fs-sm); background: #171914; color: #fff; text-decoration: none; line-height: 1.45; }
+.game-card > img { position: absolute; inset: 0 0 auto; z-index: -2; width: 100%; height: auto; transition: transform .4s var(--ease); }
+.game-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 42%, rgb(23 25 20 / .9) 62%, #171914 80%); }
+.game-card b { font-size: 22px; font-weight: 800; line-height: 1.15; }
+.game-card-go { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 8px; padding: 0 16px 0 18px; border-radius: 999px; background: #fff; color: var(--ink); font-weight: 700; }
+.game-card-go svg { rotate: -45deg; transition: translate .25s var(--ease); }
+.game-card:is(:hover, :focus-visible) > img { transform: scale(1.04); }
+.game-card:is(:hover, :focus-visible) .game-card-go svg { translate: 2px -2px; }
+@media (max-width: 780px) { .game-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .game-cards { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .game-card > img, .game-card-go svg { transition: none; } }
+
 /* /browse and /browse/subjects: folding lists, Curriculum or Subject first, down to each topic. */
 .browse { max-width: 860px; margin: 0 auto; padding: 64px 24px 0; }
 .browse h1 { font-size: var(--fs-h2); }

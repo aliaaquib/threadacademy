@@ -16,6 +16,7 @@ type Preview = { kicker: string; title: string; tag: string };
 const PAGES: Record<string, Preview> = {
   "/subjects": { kicker: "Thread Academy", title: "Choose your subject", tag: "Every Cambridge level" },
   "/about": { kicker: "Thread Academy", title: "About Thread Academy", tag: "Free lessons for everyone" },
+  "/play": { kicker: "Thread Academy", title: "Play & Learn", tag: "Learn by playing" },
   "/labs": { kicker: "Thread Academy", title: "Labs", tag: "Try it yourself" },
   "/blog": { kicker: "Thread Academy", title: "Blog", tag: "Revision plans and exam skills" },
   "/contact": { kicker: "Thread Academy", title: "Contact us", tag: "We reply by email" },

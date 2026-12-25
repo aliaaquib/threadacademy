@@ -14,7 +14,7 @@ import { soonHref } from "@/lib/site";
 
 type MenuId = "course" | "features" | "tools" | null;
 
-const LINKS = [["Browse", "/browse"], ["Blog", "/blog"]];
+const LINKS = [["Play & Learn", "/play"], ["Blog", "/blog"]];
 
 // Same icon + tint as each item's row in the menus, so search rows look identical.
 const SEARCH_ITEMS: SearchItem[] = [
