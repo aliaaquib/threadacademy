@@ -66,7 +66,7 @@ export function Flashcards({ id, title, backHref, current, topic, cards, next, n
         {at + 1} of {deck.length}
       </span>
       <span className="fc-side">{side}</span>
-      <span className="fc-text">{text}</span>
+      <span className="fc-text" lang="en">{text}</span>
       <em className="fc-hint">{side === "Front" ? "Tap card to flip" : "Tap card to flip back"}</em>
     </span>
   );

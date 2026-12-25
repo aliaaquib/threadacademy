@@ -5,6 +5,7 @@ import { Silky, SilkyIcon } from "./Silky";
 import { Lucide } from "./icons";
 import { sendRequest } from "@/lib/contribute";
 import { CMS_URL } from "@/lib/site";
+import LanguageToggle from "./LanguageToggle";
 
 // Teacher accounts only: students need none. Signing in posts straight to the CMS, which opens it or sends them back here with ?error=1.
 // Asking for an account sends a request the admin sees in the CMS; the admin picks the subjects and the CMS emails a one-time password.
@@ -38,6 +39,7 @@ export default function AuthForm({ mode }: { mode: "signin" | "signup" }) {
         <SilkyIcon plain size={38} />
         <span className="wordmark">Thread <b>Academy</b></span>
       </a>
+      <LanguageToggle />
 
       <main id="main" className="auth-main">
         <div className="auth-card">

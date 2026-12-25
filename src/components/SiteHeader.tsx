@@ -9,6 +9,7 @@ import { TOOL_CATEGORIES, TOOL_COUNT, toolsHref } from "@/lib/teacherTools";
 import { LIVE_SUBJECTS, POPULAR, SUBJECTS, subjectHref } from "@/lib/subjects";
 import { WRITING_SUBJECTS } from "@/lib/writing";
 import ContributeDialog from "./ContributeDialog";
+import LanguageToggle from "./LanguageToggle";
 import { soonHref } from "@/lib/site";
 
 type MenuId = "course" | "features" | "tools" | null;
@@ -105,7 +106,7 @@ export default function SiteHeader() {
           <span className="wordmark">Thread <b>Academy</b></span>
         </a>
 
-        <nav ref={navRef} aria-label="Primary" className="primary-nav">
+        <nav ref={navRef} aria-label="Main menu" className="primary-nav">
           <div className="dropdown" {...hover("course")}>
             <button type="button" className="nav-item" aria-expanded={open === "course"} aria-controls="menu-course"
               onPointerDown={(e) => (pointerRef.current = e.pointerType)}
@@ -224,7 +225,7 @@ export default function SiteHeader() {
               </span>
             )}
           </button>
-          <button type="button" className="hbtn dark contribute-btn" aria-haspopup="dialog" onClick={() => { setMobileOpen(false); setContribute("Thread Academy"); }}>Contribute</button>
+          <LanguageToggle />
           <button
             type="button"
             className="hbtn ghost menu-toggle"

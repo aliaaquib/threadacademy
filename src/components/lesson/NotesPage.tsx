@@ -66,10 +66,10 @@ export function NotesPage({ id, subject, backHref, current, topic, minutes, note
                 </div>
               </header>
               <hr className="notes-rule" />
-              <div className="notes-body lesson-body">{children}</div>
+              <div className="notes-body lesson-body" lang="en">{children}</div>
             </div>
           </div>
-          {end && <div className="notes-body notes-end lesson-body">{end}</div>}
+          {end && <div className="notes-body notes-end lesson-body" lang="en">{end}</div>}
         </main>
       </LessonProgress>
       <SiteFooter />
