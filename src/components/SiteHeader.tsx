@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { SilkyIcon } from "./Silky";
 import SearchDialog, { type SearchItem } from "./SearchDialog";
 import { Chevron, FeatureIcon, SearchIcon, Sparkle } from "./icons";
-import { TOOL_CATEGORIES, TOOL_COUNT } from "@/lib/teacherTools";
+import { FEATURE_GROUPS } from "@/lib/features";
+import { TOOL_CATEGORIES, TOOL_COUNT, toolsHref } from "@/lib/teacherTools";
 import { LIVE_SUBJECTS, POPULAR, SUBJECTS, subjectHref } from "@/lib/subjects";
 import { WRITING_SUBJECTS } from "@/lib/writing";
 import ContributeDialog from "./ContributeDialog";
@@ -13,30 +14,6 @@ import { soonHref } from "@/lib/site";
 type MenuId = "course" | "features" | "tools" | null;
 
 const LINKS = [["Browse", "/browse"], ["Blog", "/blog"]];
-
-const FEATURE_GROUPS = [
-  {
-    title: "Learn & understand",
-    items: [
-      { name: "Video lessons", icon: "video", tint: "#eef7cf" },
-      { name: "Revision notes", icon: "book", tint: "#e7f0fb" },
-      { name: "Cheat sheets", icon: "clipboard", tint: "#fbeee3" },
-      { name: "Flashcards", icon: "cards", tint: "#efebfb" },
-      { name: "All features", icon: "grid", tint: "#e4f4ec" },
-    ],
-  },
-  {
-    title: "Practise & prepare",
-    items: [
-      { name: "Labs", icon: "flask", tint: "#e3efe6", href: "/labs" },
-      { name: "Quizzes", icon: "quiz", tint: "#fde8ec" },
-      { name: "Exam questions", icon: "pencil", tint: "#fdf3d6" },
-      { name: "Past papers", icon: "scroll", tint: "#e3f3f6" },
-      { name: "AI marking", icon: "wand", tint: "#f1e9f7" },
-      { name: "Revision sessions", icon: "timer", tint: "#e9f3dc" },
-    ],
-  },
-];
 
 // Same icon + tint as each item's row in the menus, so search rows look identical.
 const SEARCH_ITEMS: SearchItem[] = [
@@ -204,7 +181,7 @@ export default function SiteHeader() {
                     <Chevron />
                   </button>
                 ))}
-                <a href={soonHref("Teacher tools")} className="tools-all">All {TOOL_COUNT} tools →</a>
+                <a href="/teacher-tools" className="tools-all">All {TOOL_COUNT} tools →</a>
               </div>
               <div className="mega-subjects">
                 <small>{activeTools.name}</small>
@@ -291,14 +268,14 @@ export default function SiteHeader() {
           {FEATURE_GROUPS.flatMap((g) => g.items).filter((f) => f.name !== "All features").slice(0, 5).map((f) => (
             <a href={f.href ?? soonHref(f.name)} key={f.name}>{f.name}</a>
           ))}
-          <a href={soonHref("All features")} className="mobile-all">See all features →</a>
+          <a href="/features" className="mobile-all">See all features →</a>
         </details>
         <details>
           <summary>Teacher Tools</summary>
           {TOOL_CATEGORIES.slice(0, 5).map((c) => (
-            <a href={soonHref(c.name)} key={c.name}>{c.name}</a>
+            <a href={toolsHref(c.name)} onClick={() => setMobileOpen(false)} key={c.name}>{c.name}</a>
           ))}
-          <a href={soonHref("Teacher tools")} className="mobile-all">See all {TOOL_COUNT} tools →</a>
+          <a href="/teacher-tools" className="mobile-all">See all {TOOL_COUNT} tools →</a>
         </details>
         {LINKS.map(([name, href]) => (
           <a href={href} className="mobile-link" key={href}>{name}</a>

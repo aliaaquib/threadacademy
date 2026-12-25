@@ -24,7 +24,7 @@ const SUBJECT_GROUPS: Column[] = [
 ];
 
 // Links that have a page so far; the rest go to the Coming soon page (soonHref).
-const PAGES: Record<string, string> = { About: "/about", Blog: "/blog", Contact: "/contact", Terms: "/terms", Privacy: "/privacy", Cookies: "/privacy#cookies" };
+const PAGES: Record<string, string> = { Features: "/features", "All teacher tools": "/teacher-tools", About: "/about", Blog: "/blog", Contact: "/contact", Terms: "/terms", Privacy: "/privacy", Cookies: "/privacy#cookies" };
 const SUBJECT_NAMES = new Set(SUBJECT_GROUPS.flatMap((g) => g.links));
 
 // Desktop and tablet show every column open with a plain heading; phones show the button and fold each column (Cognito's footer).

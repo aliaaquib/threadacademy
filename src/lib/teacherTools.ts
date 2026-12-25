@@ -62,3 +62,7 @@ export const TOOL_CATEGORIES = CATEGORIES.map((c) => ({
 }));
 
 export const TOOL_COUNT = CATEGORIES.reduce((n, c) => n + c.tools.length, 0);
+
+/** A category's section on the Teacher tools page. */
+export const groupId = (name: string) => name.toLowerCase().replace(/\W+/g, "-");
+export const toolsHref = (category: string) => `/teacher-tools#${groupId(category)}`;
