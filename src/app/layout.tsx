@@ -11,7 +11,7 @@ const display = Petrona({ subsets: ["latin"], weight: ["500", "600"], variable: 
 const body = Nunito({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 const TITLE = "Thread Academy · Free IGCSE revision notes and quizzes";
-const DESCRIPTION = "Free Cambridge IGCSE revision notes, quizzes and flashcards for Computer Science, Mathematics, Biology, Chemistry, Economics, Geography and History. No account needed.";
+const DESCRIPTION = "Free Cambridge IGCSE revision notes, quizzes and flashcards for Computer Science, Mathematics, English, Biology, Chemistry, Economics, Geography and History. No account needed.";
 
 // Sharing previews: pages set their own title and description with pageMeta (lib/site.ts).
 export const metadata: Metadata = {

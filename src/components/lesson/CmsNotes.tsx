@@ -77,6 +77,19 @@ function Block({ block, id }: { block: CmsBlock; id: string }) {
           {block.caption && <figcaption>{rich(block.caption)}</figcaption>}
         </figure>
       );
+    case "audio":
+      return (
+        <figure className="lesson-audio">
+          <figcaption>{block.title}</figcaption>
+          <audio controls preload="metadata" src={block.src} aria-label={block.title} />
+          <details>
+            <summary>Show transcript</summary>
+            {block.transcript.map((t, i) => (
+              <p key={i}>{rich(t)}</p>
+            ))}
+          </details>
+        </figure>
+      );
     case "simulator":
       return <Simulator name={block.sim}>{rich(block.task)}</Simulator>;
     case "question":
