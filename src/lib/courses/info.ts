@@ -126,9 +126,24 @@ export const CHEMISTRY_INFO: CourseInfo = {
   pastPapers: true,
 };
 
+export const HISTORY_INFO: CourseInfo = {
+  id: "cambridge-igcse/history",
+  key: "igcse-history",
+  code: "0470",
+  board: "Cambridge IGCSE",
+  level: "IGCSE",
+  title: "History",
+  icon: styleOf("History").icon,
+  author: AAQUIB_ALI,
+  href: "/learn/cambridge-igcse/history",
+  intro:
+    "Study Cambridge IGCSE History (0470) one short lesson at a time: the six topics of the core content, all five depth studies and the exam skills. You need only the depth study that your school chooses. Each lesson has in-depth revision notes with maps, timelines, tables, model answers, instant checks, exam-style questions, a quiz and flashcards.",
+  pastPapers: true,
+};
+
 // Subjects an admin added in the CMS open by themselves once they have a published lesson.
 export const CMS_INFO: CourseInfo[] = CMS.flatMap((c, i) => {
-  if (!c.live || [CS_INFO.id, COMPUTING_INFO.id, PHYSICS_INFO.id, GEOGRAPHY_INFO.id, ECONOMICS_INFO.id, MATHS_INFO.id, BIOLOGY_INFO.id, CHEMISTRY_INFO.id].includes(c.id)) return [];
+  if (!c.live || [CS_INFO.id, COMPUTING_INFO.id, PHYSICS_INFO.id, GEOGRAPHY_INFO.id, ECONOMICS_INFO.id, MATHS_INFO.id, BIOLOGY_INFO.id, CHEMISTRY_INFO.id, HISTORY_INFO.id].includes(c.id)) return [];
   const [boardId, levelId] = c.level.split("/");
   const info = {
     id: c.id,
@@ -144,6 +159,6 @@ export const CMS_INFO: CourseInfo[] = CMS.flatMap((c, i) => {
   return [{ ...info, intro: `Study ${info.board} ${info.title}${inBrackets(info)} one short lesson at a time. Each lesson has notes, instant checks, a quiz and flashcards. New lessons are added as our teachers finish them.` }];
 });
 
-export const COURSE_INFO = [CS_INFO, COMPUTING_INFO, PHYSICS_INFO, GEOGRAPHY_INFO, ECONOMICS_INFO, MATHS_INFO, BIOLOGY_INFO, CHEMISTRY_INFO, ...CMS_INFO];
+export const COURSE_INFO = [CS_INFO, COMPUTING_INFO, PHYSICS_INFO, GEOGRAPHY_INFO, ECONOMICS_INFO, MATHS_INFO, BIOLOGY_INFO, CHEMISTRY_INFO, HISTORY_INFO, ...CMS_INFO];
 /** The course a page belongs to, from any address inside it. */
 export const courseInfoAt = (href: string) => COURSE_INFO.find((c) => href === c.href || href.startsWith(`${c.href}/`))!;
