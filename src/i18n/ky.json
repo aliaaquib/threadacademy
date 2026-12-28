@@ -516,5 +516,14 @@
  "key terms": "терминдер",
  "Where # is taught: # sub-topic": "«#» кайда окутулат: # тема",
  "Where # is taught: # sub-topics": "«#» кайда окутулат: # тема",
- "A-Z": "A-Z"
+ "A-Z": "A-Z",
+ "Study Cambridge IGCSE Chemistry (#) one short lesson at a time, across # chapters in six units, for both Core and Extended. Extended-only content is clearly marked. Each lesson has in-depth revision notes with labelled diagrams, tables, worked calculations, instant checks, exam-style questions, a quiz and flashcards.": "Cambridge IGCSE Chemistry (#) курсун кыска сабактар менен окуңуз: алты бөлүктө # бөлүм, Core жана Extended үчүн. Extended гана болгон материал белгиленген. Ар бир сабакта схемалары, таблицалары бар толук конспект, чыгарылган эсептер, текшерүү, экзамен үлгүсүндөгү суроолор, тест жана карточкалар бар.",
+ "Test yourself on any sub-topic of Cambridge IGCSE Chemistry (#) with quick self-marking quizzes. They cover the key facts so you can be sure you know everything.": "Cambridge IGCSE Chemistry (#) курсунун каалаган темасы боюнча өзүн өзү текшерген тез тесттер менен билимиңизди сынаңыз. Алар негизги фактылардын баарын камтыйт.",
+ "Use active recall to memorise the key facts for any sub-topic of Cambridge IGCSE Chemistry (#) with flashcards.": "Cambridge IGCSE Chemistry (#) курсунун каалаган темасынын негизги фактыларын карточкалар жана активдүү эстөө менен жаттаңыз.",
+ "Unit # – Particles, bonding and calculations": "#-бөлүм – Бөлүкчөлөр, байланыштар жана эсептөөлөр",
+ "Unit # – Electricity, energy and reactions": "#-бөлүм – Электр, энергия жана реакциялар",
+ "Unit # – Acids, salts and the Periodic Table": "#-бөлүм – Кислоталар, туздар жана Мезгилдик таблица",
+ "Unit # – Metals and the environment": "#-бөлүм – Металлдар жана айлана-чөйрө",
+ "Unit # – Organic chemistry": "#-бөлүм – Органикалык химия",
+ "Unit # – Experiments and analysis": "#-бөлүм – Эксперименттер жана анализ"
 }

@@ -516,5 +516,14 @@
  "key terms": "термины",
  "Where # is taught: # sub-topic": "Где изучается «#»: # подтема",
  "Where # is taught: # sub-topics": "Где изучается «#», число подтем: #",
- "A-Z": "А-Я"
+ "A-Z": "А-Я",
+ "Study Cambridge IGCSE Chemistry (#) one short lesson at a time, across # chapters in six units, for both Core and Extended. Extended-only content is clearly marked. Each lesson has in-depth revision notes with labelled diagrams, tables, worked calculations, instant checks, exam-style questions, a quiz and flashcards.": "Изучайте Cambridge IGCSE Chemistry (#) короткими уроками: # главы в шести разделах, для Core и Extended. Материал только для Extended отмечен. В каждом уроке есть подробный конспект со схемами и таблицами, расчёты с решениями, проверки, вопросы в стиле экзамена, тест и карточки.",
+ "Test yourself on any sub-topic of Cambridge IGCSE Chemistry (#) with quick self-marking quizzes. They cover the key facts so you can be sure you know everything.": "Проверьте себя по любой теме курса Cambridge IGCSE Chemistry (#) с помощью быстрых тестов с автоматической проверкой. Они охватывают все ключевые факты.",
+ "Use active recall to memorise the key facts for any sub-topic of Cambridge IGCSE Chemistry (#) with flashcards.": "Запоминайте ключевые факты по любой теме курса Cambridge IGCSE Chemistry (#) с помощью карточек и активного вспоминания.",
+ "Unit # – Particles, bonding and calculations": "Раздел # – Частицы, связи и расчёты",
+ "Unit # – Electricity, energy and reactions": "Раздел # – Электричество, энергия и реакции",
+ "Unit # – Acids, salts and the Periodic Table": "Раздел # – Кислоты, соли и Периодическая таблица",
+ "Unit # – Metals and the environment": "Раздел # – Металлы и окружающая среда",
+ "Unit # – Organic chemistry": "Раздел # – Органическая химия",
+ "Unit # – Experiments and analysis": "Раздел # – Эксперименты и анализ"
 }

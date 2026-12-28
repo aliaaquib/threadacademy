@@ -516,5 +516,14 @@
  "key terms": "मुख्य शब्द",
  "Where # is taught: # sub-topic": "“#” कहाँ पढ़ाया गया है: # उप-विषय",
  "Where # is taught: # sub-topics": "“#” कहाँ पढ़ाया गया है: # उप-विषय",
- "A-Z": "A-Z"
+ "A-Z": "A-Z",
+ "Study Cambridge IGCSE Chemistry (#) one short lesson at a time, across # chapters in six units, for both Core and Extended. Extended-only content is clearly marked. Each lesson has in-depth revision notes with labelled diagrams, tables, worked calculations, instant checks, exam-style questions, a quiz and flashcards.": "Cambridge IGCSE Chemistry (#) को छोटे पाठों में पढ़ें: छह इकाइयों में # अध्याय, Core और Extended दोनों के लिए। केवल Extended वाली सामग्री चिह्नित है। हर पाठ में चित्रों और तालिकाओं सहित विस्तृत नोट्स, हल की गई गणनाएँ, त्वरित जाँच, परीक्षा जैसे प्रश्न, क्विज़ और फ़्लैशकार्ड हैं।",
+ "Test yourself on any sub-topic of Cambridge IGCSE Chemistry (#) with quick self-marking quizzes. They cover the key facts so you can be sure you know everything.": "Cambridge IGCSE Chemistry (#) के किसी भी उप-टॉपिक पर अपने आप जाँचे जाने वाले त्वरित क्विज़ से खुद को परखें। इनमें सभी मुख्य तथ्य शामिल हैं।",
+ "Use active recall to memorise the key facts for any sub-topic of Cambridge IGCSE Chemistry (#) with flashcards.": "Cambridge IGCSE Chemistry (#) के किसी भी उप-टॉपिक के मुख्य तथ्य फ़्लैशकार्ड और सक्रिय स्मरण से याद करें।",
+ "Unit # – Particles, bonding and calculations": "इकाई # – कण, आबंध और गणनाएँ",
+ "Unit # – Electricity, energy and reactions": "इकाई # – विद्युत, ऊर्जा और अभिक्रियाएँ",
+ "Unit # – Acids, salts and the Periodic Table": "इकाई # – अम्ल, लवण और आवर्त सारणी",
+ "Unit # – Metals and the environment": "इकाई # – धातुएँ और पर्यावरण",
+ "Unit # – Organic chemistry": "इकाई # – कार्बनिक रसायन",
+ "Unit # – Experiments and analysis": "इकाई # – प्रयोग और विश्लेषण"
 }
