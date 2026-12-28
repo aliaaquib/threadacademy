@@ -3,7 +3,7 @@ import CMS_TOPICS from "@/content/cms-topics.json";
 import { PAPERS as CS_PAPERS, FAQS as CS_FAQS } from "./igcseComputerScience";
 import { PAPERS as COMPUTING_PAPERS, FAQS as COMPUTING_FAQS } from "./lowerSecondaryComputing";
 import { PAPERS as PHYSICS_PAPERS } from "./lowerSecondaryPhysics";
-import { BIOLOGY_INFO, CHEMISTRY_INFO, CMS_INFO, COMPUTING_INFO, CS_INFO, ECONOMICS_INFO, GEOGRAPHY_INFO, HISTORY_INFO, MATHS_INFO, PHYSICS_INFO } from "./info";
+import { BIOLOGY_INFO, CHEMISTRY_INFO, CMS_INFO, COMPUTING_INFO, CS_INFO, ECONOMICS_INFO, ENGLISH_INFO, GEOGRAPHY_INFO, HISTORY_INFO, MATHS_INFO, PHYSICS_INFO } from "./info";
 import type { Course, Topic } from "./types";
 
 // Geography's topics come from the CMS, split into its two exam papers and the skills tested across both.
@@ -47,6 +47,16 @@ const HISTORY_PAPERS = [
   { title: "Exam skills – All papers", topics: hist.filter((t) => t.n >= 12) },
 ];
 
+// English as a Second Language is grouped by the skills in its exam.
+const esl = (CMS_TOPICS as Record<string, Topic[]>)[ENGLISH_INFO.id] ?? [];
+const ENGLISH_PAPERS = [
+  { title: "Reading – The exam and reading", topics: esl.filter((t) => t.n <= 3) },
+  { title: "Writing – Skills and exam tasks", topics: esl.filter((t) => t.n === 4 || t.n === 5) },
+  { title: "Language – Grammar and vocabulary", topics: esl.filter((t) => t.n >= 6 && t.n <= 8) },
+  { title: "Listening and speaking", topics: esl.filter((t) => t.n === 9 || t.n === 10) },
+  { title: "Practice papers", topics: esl.filter((t) => t.n >= 11) },
+];
+
 // Every live course. Subjects added in the CMS open by themselves with its topic list; the first three keep their own topics (and FAQs) here.
 export const COURSES: Course[] = [
   { ...CS_INFO, papers: CS_PAPERS, faqs: CS_FAQS },
@@ -58,6 +68,7 @@ export const COURSES: Course[] = [
   { ...BIOLOGY_INFO, papers: BIOLOGY_PAPERS, faqs: [] },
   { ...CHEMISTRY_INFO, papers: CHEMISTRY_PAPERS, faqs: [] },
   { ...HISTORY_INFO, papers: HISTORY_PAPERS, faqs: [] },
+  { ...ENGLISH_INFO, papers: ENGLISH_PAPERS, faqs: [] },
   ...CMS_INFO.map((c) => ({ ...c, papers: [{ title: "All topics", topics: (CMS_TOPICS as Record<string, Topic[]>)[c.id] }], faqs: [] })),
 ];
 export const CS = COURSES[0];

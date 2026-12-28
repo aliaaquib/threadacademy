@@ -43,7 +43,7 @@ const read = (dir, file) => {
 const dirs = (path) => readdirSync(path, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
 
 const all = [];
-// Pictures in notes are copied to public/lesson-images/<course>/<slug>/, which is rebuilt each time.
+// Pictures and recordings in notes are copied to public/lesson-images/<course>/<slug>/, which is rebuilt each time.
 const images = join(root, "public", "lesson-images");
 rmSync(images, { recursive: true, force: true });
 for (const board of dirs(contentDir)) {
@@ -60,9 +60,9 @@ for (const board of dirs(contentDir)) {
       if (Object.values(files).some((f) => f === null)) continue;
       for (const p of validateSubtopic(files, code)) problems.push(`${dir}: ${p.where}: ${p.message}`);
       const { meta, notes, quiz, flashcards, keyTerms } = files;
-      for (const b of (notes.notes ?? []).flatMap((n) => n.blocks ?? []).filter((b) => b?.type === "image")) {
+      for (const b of (notes.notes ?? []).flatMap((n) => n.blocks ?? []).filter((b) => b?.type === "image" || b?.type === "audio")) {
         if (!existsSync(join(dir, b.src ?? ""))) {
-          problems.push(`${dir}: picture ${b.src} is not in the folder`);
+          problems.push(`${dir}: ${b.type} ${b.src} is not in the folder`);
           continue;
         }
         const to = join(images, board, subject, slug);
