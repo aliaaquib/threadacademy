@@ -3,7 +3,7 @@ import CMS_TOPICS from "@/content/cms-topics.json";
 import { PAPERS as CS_PAPERS, FAQS as CS_FAQS } from "./igcseComputerScience";
 import { PAPERS as COMPUTING_PAPERS, FAQS as COMPUTING_FAQS } from "./lowerSecondaryComputing";
 import { PAPERS as PHYSICS_PAPERS } from "./lowerSecondaryPhysics";
-import { BIOLOGY_INFO, CHEMISTRY_INFO, CMS_INFO, COMPUTING_INFO, CS_INFO, ECONOMICS_INFO, GEOGRAPHY_INFO, MATHS_INFO, PHYSICS_INFO } from "./info";
+import { BIOLOGY_INFO, CHEMISTRY_INFO, CMS_INFO, COMPUTING_INFO, CS_INFO, ECONOMICS_INFO, GEOGRAPHY_INFO, HISTORY_INFO, MATHS_INFO, PHYSICS_INFO } from "./info";
 import type { Course, Topic } from "./types";
 
 // Geography's topics come from the CMS, split into its two exam papers and the skills tested across both.
@@ -39,6 +39,14 @@ const CHEMISTRY_PAPERS = [
   { title: "Unit 6 – Experiments and analysis", topics: chem.filter((t) => t.n >= 21) },
 ];
 
+// History has six core topics that everyone studies and five depth studies; each school chooses one.
+const hist = (CMS_TOPICS as Record<string, Topic[]>)[HISTORY_INFO.id] ?? [];
+const HISTORY_PAPERS = [
+  { title: "Core content – International relations since 1919", topics: hist.filter((t) => t.n <= 6) },
+  { title: "Depth studies – Choose one", topics: hist.filter((t) => t.n >= 7 && t.n <= 11) },
+  { title: "Exam skills – All papers", topics: hist.filter((t) => t.n >= 12) },
+];
+
 // Every live course. Subjects added in the CMS open by themselves with its topic list; the first three keep their own topics (and FAQs) here.
 export const COURSES: Course[] = [
   { ...CS_INFO, papers: CS_PAPERS, faqs: CS_FAQS },
@@ -49,6 +57,7 @@ export const COURSES: Course[] = [
   { ...MATHS_INFO, papers: MATHS_PAPERS, faqs: [] },
   { ...BIOLOGY_INFO, papers: BIOLOGY_PAPERS, faqs: [] },
   { ...CHEMISTRY_INFO, papers: CHEMISTRY_PAPERS, faqs: [] },
+  { ...HISTORY_INFO, papers: HISTORY_PAPERS, faqs: [] },
   ...CMS_INFO.map((c) => ({ ...c, papers: [{ title: "All topics", topics: (CMS_TOPICS as Record<string, Topic[]>)[c.id] }], faqs: [] })),
 ];
 export const CS = COURSES[0];
