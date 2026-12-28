@@ -6,6 +6,7 @@
 // Writes src/content/cms.json (everything, for the pages), src/content/cms-index.json (light, for the course lists)
 // src/content/cms-subjects.json (every subject added in the CMS) and src/content/cms-topics.json (their topic lists).
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -42,6 +43,21 @@ const read = (dir, file) => {
 };
 const dirs = (path) => readdirSync(path, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
 
+// Writers tend to put the right answer second (or first and third), so students could guess it. This moves the right answers to
+// places picked from the question's own words: evenly spread, and the same on every build. The other options keep their order.
+// Left alone: picture letters, and options such as "Both" or "None of them" that only make sense in their place.
+const FIXED = /^(both|neither|either|all of|none of|no answer|cannot tell)\b|^none$|\b(both|all) (equal|the same)$/i;
+const spread = (q) => {
+  if (!q.options || q.options.every((o) => /^[A-H]$/.test(o)) || q.options.some((o) => FIXED.test(o))) return;
+  const right = new Set([q.answer].flat());
+  const rank = (i) => createHash("sha256").update(`${q.question ?? q.q}|${i}`).digest("hex");
+  const places = new Set(q.options.map((_, i) => i).sort((a, b) => (rank(a) < rank(b) ? -1 : 1)).slice(0, right.size));
+  const rights = q.options.filter((_, i) => right.has(i));
+  const wrongs = q.options.filter((_, i) => !right.has(i));
+  q.options = q.options.map((_, i) => (places.has(i) ? rights : wrongs).shift());
+  q.answer = Array.isArray(q.answer) ? [...places].sort((a, b) => a - b) : [...places][0];
+};
+
 const all = [];
 // Pictures and recordings in notes are copied to public/lesson-images/<course>/<slug>/, which is rebuilt each time.
 const images = join(root, "public", "lesson-images");
@@ -70,6 +86,7 @@ for (const board of dirs(contentDir)) {
         copyFileSync(join(dir, b.src), join(to, b.src));
         b.src = `/lesson-images/${board}/${subject}/${slug}/${b.src}`;
       }
+      if (!problems.length) [...notes.notes.flatMap((n) => n.blocks.filter((b) => b.type === "check")), ...(notes.recall ?? []), ...quiz.questions].forEach(spread);
       all.push({ course: `${board}/${subject}`, code, slug, ...meta, steps: notes.notes.map((n) => n.id), terms: keyTerms.terms.map((t) => [t.term, t.definition]), notes, quiz: quiz.questions, cards: flashcards.cards });
     }
   }
