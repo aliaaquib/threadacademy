@@ -3,7 +3,7 @@ import CMS_TOPICS from "@/content/cms-topics.json";
 import { PAPERS as CS_PAPERS, FAQS as CS_FAQS } from "./igcseComputerScience";
 import { PAPERS as COMPUTING_PAPERS, FAQS as COMPUTING_FAQS } from "./lowerSecondaryComputing";
 import { PAPERS as PHYSICS_PAPERS } from "./lowerSecondaryPhysics";
-import { BIOLOGY_INFO, CMS_INFO, COMPUTING_INFO, CS_INFO, ECONOMICS_INFO, GEOGRAPHY_INFO, MATHS_INFO, PHYSICS_INFO } from "./info";
+import { BIOLOGY_INFO, CHEMISTRY_INFO, CMS_INFO, COMPUTING_INFO, CS_INFO, ECONOMICS_INFO, GEOGRAPHY_INFO, MATHS_INFO, PHYSICS_INFO } from "./info";
 import type { Course, Topic } from "./types";
 
 // Geography's topics come from the CMS, split into its two exam papers and the skills tested across both.
@@ -28,6 +28,17 @@ const BIOLOGY_PAPERS = [
   { title: "Unit 5 – Ecology and biotechnology", topics: bio.filter((t) => t.n >= 18) },
 ];
 
+// Chemistry has 22 chapters, grouped into six units by theme.
+const chem = (CMS_TOPICS as Record<string, Topic[]>)[CHEMISTRY_INFO.id] ?? [];
+const CHEMISTRY_PAPERS = [
+  { title: "Unit 1 – Particles, bonding and calculations", topics: chem.filter((t) => t.n <= 5) },
+  { title: "Unit 2 – Electricity, energy and reactions", topics: chem.filter((t) => t.n >= 6 && t.n <= 10) },
+  { title: "Unit 3 – Acids, salts and the Periodic Table", topics: chem.filter((t) => t.n >= 11 && t.n <= 13) },
+  { title: "Unit 4 – Metals and the environment", topics: chem.filter((t) => t.n >= 14 && t.n <= 17) },
+  { title: "Unit 5 – Organic chemistry", topics: chem.filter((t) => t.n >= 18 && t.n <= 20) },
+  { title: "Unit 6 – Experiments and analysis", topics: chem.filter((t) => t.n >= 21) },
+];
+
 // Every live course. Subjects added in the CMS open by themselves with its topic list; the first three keep their own topics (and FAQs) here.
 export const COURSES: Course[] = [
   { ...CS_INFO, papers: CS_PAPERS, faqs: CS_FAQS },
@@ -37,6 +48,7 @@ export const COURSES: Course[] = [
   { ...ECONOMICS_INFO, papers: [{ title: "Syllabus topics", topics: (CMS_TOPICS as Record<string, Topic[]>)[ECONOMICS_INFO.id] ?? [] }], faqs: [] },
   { ...MATHS_INFO, papers: MATHS_PAPERS, faqs: [] },
   { ...BIOLOGY_INFO, papers: BIOLOGY_PAPERS, faqs: [] },
+  { ...CHEMISTRY_INFO, papers: CHEMISTRY_PAPERS, faqs: [] },
   ...CMS_INFO.map((c) => ({ ...c, papers: [{ title: "All topics", topics: (CMS_TOPICS as Record<string, Topic[]>)[c.id] }], faqs: [] })),
 ];
 export const CS = COURSES[0];

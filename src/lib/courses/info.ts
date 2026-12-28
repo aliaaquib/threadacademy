@@ -111,9 +111,24 @@ export const BIOLOGY_INFO: CourseInfo = {
   pastPapers: true,
 };
 
+export const CHEMISTRY_INFO: CourseInfo = {
+  id: "cambridge-igcse/chemistry",
+  key: "igcse-chemistry",
+  code: "0620",
+  board: "Cambridge IGCSE",
+  level: "IGCSE",
+  title: "Chemistry",
+  icon: styleOf("Chemistry").icon,
+  author: AAQUIB_ALI,
+  href: "/learn/cambridge-igcse/chemistry",
+  intro:
+    "Study Cambridge IGCSE Chemistry (0620) one short lesson at a time, across 22 chapters in six units, for both Core and Extended. Extended-only content is clearly marked. Each lesson has in-depth revision notes with labelled diagrams, tables, worked calculations, instant checks, exam-style questions, a quiz and flashcards.",
+  pastPapers: true,
+};
+
 // Subjects an admin added in the CMS open by themselves once they have a published lesson.
 export const CMS_INFO: CourseInfo[] = CMS.flatMap((c, i) => {
-  if (!c.live || [CS_INFO.id, COMPUTING_INFO.id, PHYSICS_INFO.id, GEOGRAPHY_INFO.id, ECONOMICS_INFO.id, MATHS_INFO.id, BIOLOGY_INFO.id].includes(c.id)) return [];
+  if (!c.live || [CS_INFO.id, COMPUTING_INFO.id, PHYSICS_INFO.id, GEOGRAPHY_INFO.id, ECONOMICS_INFO.id, MATHS_INFO.id, BIOLOGY_INFO.id, CHEMISTRY_INFO.id].includes(c.id)) return [];
   const [boardId, levelId] = c.level.split("/");
   const info = {
     id: c.id,
@@ -129,6 +144,6 @@ export const CMS_INFO: CourseInfo[] = CMS.flatMap((c, i) => {
   return [{ ...info, intro: `Study ${info.board} ${info.title}${inBrackets(info)} one short lesson at a time. Each lesson has notes, instant checks, a quiz and flashcards. New lessons are added as our teachers finish them.` }];
 });
 
-export const COURSE_INFO = [CS_INFO, COMPUTING_INFO, PHYSICS_INFO, GEOGRAPHY_INFO, ECONOMICS_INFO, MATHS_INFO, BIOLOGY_INFO, ...CMS_INFO];
+export const COURSE_INFO = [CS_INFO, COMPUTING_INFO, PHYSICS_INFO, GEOGRAPHY_INFO, ECONOMICS_INFO, MATHS_INFO, BIOLOGY_INFO, CHEMISTRY_INFO, ...CMS_INFO];
 /** The course a page belongs to, from any address inside it. */
 export const courseInfoAt = (href: string) => COURSE_INFO.find((c) => href === c.href || href.startsWith(`${c.href}/`))!;

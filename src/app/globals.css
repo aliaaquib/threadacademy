@@ -812,6 +812,49 @@ a.sub-link:hover .sub-name { text-decoration: underline; text-underline-offset: 
 .chain li + li::before { content: "↓"; position: absolute; top: -24px; left: 50%; transform: translateX(-50%); font-weight: 800; color: #8a5a12; }
 .chain .worked-result { border-top-color: #e6d3ad; }
 
+/* live simulators inside notes (components/sims) */
+.sim { display: grid; gap: 14px; min-width: 0; padding: 20px 22px; border-radius: 16px; background: var(--tint-ai); }
+.lesson-body .sim-label { color: #275089; }
+.lesson-body .sim .worked-title { margin-top: -8px; }
+.sim-try { line-height: 1.6; color: var(--text); }
+.sim .btn { justify-self: start; }
+.sim .lab-actions { margin: 0; }
+.sim-slider { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; font-size: var(--fs-sm); font-weight: 700; }
+.sim-slider output { font-variant-numeric: tabular-nums; }
+.sim-slider input { grid-column: 1 / -1; width: 100%; height: 28px; margin: 0; accent-color: var(--olive); cursor: pointer; }
+.sim-pick { min-width: 0; font-size: var(--fs-sm); }
+.sim-pick > span { display: block; margin-bottom: 6px; font-weight: 700; }
+.sim-pick > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.sim-pick button, .sim-stepper button, .sim-pause { min-height: 40px; padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--card); font-weight: 700; cursor: pointer; }
+.sim-pick button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+.sim-pick button:disabled, .sim-stepper button:disabled { opacity: .45; cursor: default; }
+.sim-stepper { display: grid; grid-template-columns: 1fr 44px 36px 44px; align-items: center; gap: 6px; max-width: 420px; font-size: var(--fs-sm); font-weight: 700; text-align: center; }
+.sim-stepper > span { text-align: left; }
+.sim-stepper button { font-size: 20px; line-height: 1; }
+.sim-stepper b { font-size: var(--fs-lead); font-variant-numeric: tabular-nums; }
+.sim-stage canvas, .sim-svg { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--card); }
+.sim-pause { margin-top: 8px; font-size: var(--fs-xs); }
+.sim-facts { display: grid; margin: 0; padding: 4px 16px; border-radius: 12px; background: var(--card); }
+.sim-facts > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; padding: 9px 0; font-size: var(--fs-ui); line-height: 1.5; }
+.sim-facts > div + div { border-top: 1px solid var(--line); }
+.sim-facts dt { color: var(--muted); }
+.sim-facts dd { margin: 0; color: var(--ink); }
+.sim-ok { color: var(--olive); font-weight: 700; }
+.sim-no { color: #a5432a; font-weight: 700; }
+.lesson-body .sim-equation { font-size: 20px; font-weight: 800; color: var(--ink); text-align: center; }
+.lesson-body .sim-key { font-size: var(--fs-sm); line-height: 1.5; }
+.sim-meter { height: 14px; border-radius: 8px; background: var(--card); overflow: hidden; }
+.sim-meter i { display: block; height: 100%; background: #d9772b; transition: width .2s var(--ease); }
+.sim-glide { transition: transform .8s var(--ease); }
+.sim-drop { transition: y .4s var(--ease); }
+.sim-tests { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 16px; align-items: center; }
+@media (max-width: 480px) {
+  .sim { padding: 18px 14px; }
+  .sim-tests { grid-template-columns: minmax(0, 1fr); }
+  .sim-svg text { font-size: 20px; } /* pictures shrink to half size here; keep their labels readable */
+}
+@media (prefers-reduced-motion: reduce) { .sim-glide, .sim-drop, .sim-meter i { transition: none; } }
+
 /* exam corner, key terms, key points, next up */
 .exam { display: grid; gap: 14px; padding: 22px; border-radius: 18px; background: var(--tint-revise); }
 .exam-q { padding: 16px 18px; border-radius: 12px; background: var(--card); }

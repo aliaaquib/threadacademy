@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import type { CmsBlock, CmsNote } from "@/lib/cms";
+import { Simulator } from "../sims";
 import { Callout, WorkedExample } from "./Blocks";
 import { Check, Note, StepByStep } from "./Interactive";
 
@@ -76,6 +77,8 @@ function Block({ block, id }: { block: CmsBlock; id: string }) {
           {block.caption && <figcaption>{rich(block.caption)}</figcaption>}
         </figure>
       );
+    case "simulator":
+      return <Simulator name={block.sim}>{rich(block.task)}</Simulator>;
     case "question":
       return (
         <div className="short-q">

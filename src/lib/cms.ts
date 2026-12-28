@@ -13,6 +13,7 @@ export type CmsBlock =
   | { type: "worked"; title: string; steps: string[]; result: string; reveal?: boolean; kind?: "chain" } // reveal or chain: shown one step at a time
   | ({ type: "check" } & CmsCheck)
   | { type: "image"; src: string; alt: string; caption?: string } // src: its address on the site, set by sync-content
+  | { type: "simulator"; sim: string; task: string } // sim: a name from components/sims; task: what to try
   | { type: "question"; question: string; answer: string }; // a short question; students reveal the answer
 export type CmsNote = { id: string; title: string; summary: string; blocks: CmsBlock[] };
 export type CmsSubtopic = {
