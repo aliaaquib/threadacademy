@@ -9,6 +9,9 @@ const atoms = () => import("./atoms");
 const amounts = () => import("./amounts");
 const reactions = () => import("./reactions");
 const analysis = () => import("./analysis");
+const data = () => import("./data");
+const machine = () => import("./machine");
+const code = () => import("./code");
 const SIMS: Record<string, { title: string; View: React.ComponentType }> = {
   states: { title: "Solids, liquids and gases", View: dynamic(() => matter().then((m) => m.States)) },
   "gas-pressure": { title: "Gas in a container", View: dynamic(() => matter().then((m) => m.Gas)) },
@@ -32,6 +35,28 @@ const SIMS: Record<string, { title: string; View: React.ComponentType }> = {
   "petroleum-column": { title: "Fractionating column", View: dynamic(() => reactions().then((m) => m.Column)) },
   chromatography: { title: "Run a chromatogram", View: dynamic(() => analysis().then((m) => m.Chromatography)) },
   ions: { title: "Mystery salt", View: dynamic(() => analysis().then((m) => m.Ions)) },
+  sampling: { title: "Sample a sound", View: dynamic(() => data().then((m) => m.Sampling)) },
+  pixels: { title: "Pixels and colour depth", View: dynamic(() => data().then((m) => m.Pixels)) },
+  filesize: { title: "File size calculator", View: dynamic(() => data().then((m) => m.FileSize)) },
+  rle: { title: "Run length encoding", View: dynamic(() => data().then((m) => m.Rle)) },
+  packets: { title: "Packet switching", View: dynamic(() => data().then((m) => m.Packets)) },
+  parity: { title: "Parity block", View: dynamic(() => data().then((m) => m.Parity)) },
+  cipher: { title: "Lock and unlock a message", View: dynamic(() => data().then((m) => m.Cipher)) },
+  fde: { title: "Fetch, decode, execute", View: dynamic(() => machine().then((m) => m.Fde)) },
+  vmem: { title: "Virtual memory", View: dynamic(() => machine().then((m) => m.Vmem)) },
+  interrupts: { title: "Interrupt the CPU", View: dynamic(() => machine().then((m) => m.Interrupts)) },
+  translator: { title: "Interpreter or compiler?", View: dynamic(() => machine().then((m) => m.Translator)) },
+  blockchain: { title: "Break the blockchain", View: dynamic(() => machine().then((m) => m.Blockchain)) },
+  password: { title: "How long to guess a password?", View: dynamic(() => machine().then((m) => m.Password)) },
+  greenhouse: { title: "Automatic greenhouse", View: dynamic(() => machine().then((m) => m.Greenhouse)) },
+  expert: { title: "Bike repair expert system", View: dynamic(() => machine().then((m) => m.Expert)) },
+  "linear-search": { title: "Linear search", View: dynamic(() => code().then((m) => m.LinearSearch)) },
+  bubble: { title: "Bubble sort", View: dynamic(() => code().then((m) => m.Bubble)) },
+  trace: { title: "Trace table", View: dynamic(() => code().then((m) => m.Trace)) },
+  array2d: { title: "Loop through a 2D array", View: dynamic(() => code().then((m) => m.Array2d)) },
+  sql: { title: "Build an SQL query", View: dynamic(() => code().then((m) => m.Sql)) },
+  gates: { title: "Logic gates", View: dynamic(() => code().then((m) => m.Gates)) },
+  circuit: { title: "Logic circuit", View: dynamic(() => code().then((m) => m.Circuit)) },
 };
 
 export function Simulator({ name, children }: { name: string; children: React.ReactNode }) {

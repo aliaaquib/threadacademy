@@ -854,10 +854,50 @@ a.sub-link:hover .sub-name { text-decoration: underline; text-underline-offset: 
 .sim-meter i { display: block; height: 100%; background: #d9772b; transition: width .2s var(--ease); }
 .sim-glide { transition: transform .8s var(--ease); }
 .sim-drop { transition: y .4s var(--ease); }
+.sim-pick button[aria-pressed="false"]:hover { background: var(--cream-2); }
+.sim-cells { display: grid; gap: 6px; font-weight: 700; text-align: center; }
+.sim-cells button { min-width: 0; min-height: 44px; padding: 0; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--card); font: 700 17px/1 ui-monospace, Menlo, monospace; cursor: pointer; }
+.sim-cells.is-tight { gap: 3px; align-items: center; font-size: var(--fs-xs); }
+.sim-cells .is-extra { background: #fdf3c4; }
+.sim-cells .is-bad { background: #f9dcd9; }
+.sim-cells .is-hit { background: #b3261e; color: #fff; }
+.sim-field { display: grid; gap: 6px; font-size: var(--fs-sm); font-weight: 700; }
+.sim-field input { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--card); font: inherit; }
+.sim-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.sim-slots { display: grid; align-content: start; gap: 4px; margin: 0; }
+.sim-slots > div { display: grid; grid-template-columns: 52px minmax(0, 1fr); border: 1px solid var(--line-strong); border-radius: 8px; background: var(--card); overflow: hidden; font-size: var(--fs-sm); font-weight: 700; }
+.sim-slots :is(dt, dd) { margin: 0; padding: 7px 8px; }
+.sim-slots dt { padding-inline: 4px; background: var(--cream-2); text-align: center; white-space: nowrap; }
+.sim-slots .is-now { background: var(--lime); border-color: var(--lime-ink); }
+.lesson-body .sim-code { margin: 0; padding: 10px 10px 10px 42px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--card); overflow-x: auto; }
+.sim-code li { padding: 4px 8px; border-radius: 6px; }
+.lesson-body .sim-code code { padding: 0; background: none; white-space: pre; }
+.sim-code .is-now { background: var(--lime); }
+.sim-code .is-done { background: #ddefd3; }
+.sim-code .is-bad { background: #f9dcd9; }
+.sim-blocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.sim-blocks > div { display: grid; gap: 6px; padding: 12px; border: 2px solid var(--line-strong); border-radius: 12px; background: var(--card); font-size: var(--fs-sm); }
+.sim-blocks .is-bad { border-color: #b3261e; }
+.sim-blocks input { width: 60px; min-height: 36px; padding: 4px 6px; border: 1px solid var(--line-strong); border-radius: 8px; font: inherit; }
+.lesson-body .sim-row { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin: 0; padding: 0; list-style: none; }
+.sim-row li { display: grid; justify-items: center; margin: 0; padding: 6px 0; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--card); font-weight: 800; }
+.sim-row small { font-size: var(--fs-2xs); color: var(--muted); }
+.sim-row .is-now { background: var(--lime); }
+.sim-row .is-hit { background: #ddefd3; border-color: var(--olive); }
+.sim-row .is-done { opacity: .5; }
+.sim .cms-table thead th { text-transform: none; }
+.sim .sim-here, .sim .sim-here td { background: var(--lime); }
+.sim .sim-seen { background: #ddefd3; }
+.sim .lab { padding: 18px; box-shadow: none; }
+.sim .lab-circuit { margin: 14px 0 0; }
+.sim .lab-inputs.is-row { flex: 1 1 0; flex-wrap: nowrap; flex-direction: row; }
 .sim-tests { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 16px; align-items: center; }
 @media (max-width: 480px) {
   .sim { padding: 18px 14px; }
   .sim-tests { grid-template-columns: minmax(0, 1fr); }
+  .sim-pair { gap: 8px; }
+  .sim .cms-table :is(th, td) { padding-inline: 8px; }
+  .lesson-body .sim-row { grid-template-columns: repeat(5, 1fr); }
   .sim-svg text { font-size: 20px; } /* pictures shrink to half size here; keep their labels readable */
 }
 @media (prefers-reduced-motion: reduce) { .sim-glide, .sim-drop, .sim-meter i { transition: none; } }
