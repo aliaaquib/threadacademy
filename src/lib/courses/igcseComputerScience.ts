@@ -123,7 +123,7 @@ export const FAQS: [string, string][] = [
   ],
   [
     "Can I use these notes as my IGCSE Computer Science textbook?",
-    "The lessons follow the 2026–2028 syllabus, so everything in them is on your course. Many lessons are still being written, so for now use them alongside your teacher and textbook.",
+    "The lessons follow the 2026–2028 syllabus, so everything in them is on your course. Every topic from 1 to 10 has its own lesson. Use them alongside your teacher and textbook.",
   ],
   [
     "How do I get a top grade in IGCSE Computer Science?",
