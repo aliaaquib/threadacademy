@@ -1,3 +1,6 @@
+import { LESSON_SUBJECTS } from "./freeLessons";
+import { AI_ON } from "./site";
+
 // shortcut: placeholder tool list for the Teacher Tool menu; tools without an href aren't built yet.
 const PLANGEN = "https://plangen.aaquibali.com";
 const TINTS = ["#eef7cf", "#e7f0fb", "#fbeee3", "#efebfb", "#e4f4ec", "#fde8ec", "#fdf3d6", "#e3f3f6", "#f1e9f7", "#e9f3dc"];
@@ -57,13 +60,18 @@ const CATEGORIES: { name: string; tools: Tool[] }[] = [
 ];
 
 let i = 0;
-export const TOOL_CATEGORIES = CATEGORIES.map((c) => ({
+export const TOOLS = CATEGORIES.map((c) => ({
   ...c,
-  tools: c.tools.map((t) => ({ ...t, tint: TINTS[i++ % TINTS.length] })),
-}));
+  tools: c.tools.map((t) => ({ ...t, tint: TINTS[i++ % TINTS.length] })).filter((t) => AI_ON || !t.ai),
+})).filter((c) => c.tools.length);
 
-export const TOOL_COUNT = CATEGORIES.reduce((n, c) => n + c.tools.length, 0);
+export const TOOL_COUNT = TOOLS.reduce((n, c) => n + c.tools.length, 0);
 
 /** A category's section on the Teacher tools page. */
 export const groupId = (name: string) => name.toLowerCase().replace(/\W+/g, "-");
+/** The Teacher Tool menu: free lessons by subject (lib/freeLessons.ts), then the tools. */
+export const TOOL_CATEGORIES = [
+  { name: "Free lessons", tools: LESSON_SUBJECTS.map((s) => ({ name: s.name, icon: s.icon, tint: s.tint, ai: false, href: `/teacher-tools/free-lessons#${groupId(s.name)}` })) },
+  ...TOOLS,
+];
 export const toolsHref = (category: string) => `/teacher-tools#${groupId(category)}`;

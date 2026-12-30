@@ -10,6 +10,9 @@ export const CONTACT_EMAIL = "threadacademy.org@gmail.com";
 // The CMS: the "Become a contributor" form sends requests to its /api/contribute endpoint. Override when testing locally.
 export const CMS_URL = process.env.NEXT_PUBLIC_CMS_URL ?? "https://cms.threadacademy.org";
 
+// AI features (AI teacher tools, AI marking, the AI tutor band on the home page) are off for now. Set to true to show them all again.
+export const AI_ON: boolean = false;
+
 // Where a link to something not built yet goes: the Coming soon page, named after it.
 export const soonHref = (name: string) => `/coming-soon?name=${encodeURIComponent(name)}`;
 

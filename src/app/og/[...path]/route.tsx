@@ -30,6 +30,7 @@ const PAGES: Record<string, Preview> = {
   "/browse/subjects": { kicker: "Thread Academy", title: "Browse by subject", tag: "Every stage, unit and topic" },
   "/features": { kicker: "Thread Academy", title: "All features", tag: "Learn and practise" },
   "/teacher-tools": { kicker: "For teachers", title: "Teacher tools", tag: "Free for teachers" },
+  "/teacher-tools/free-lessons": { kicker: "For teachers", title: "Free lessons", tag: "Teach from your board" },
   "/coming-soon": { kicker: "Thread Academy", title: "Coming soon", tag: "We're working on it" },
 };
 

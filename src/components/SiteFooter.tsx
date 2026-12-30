@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Chevron } from "./icons";
 import { Silky, SilkyIcon } from "./Silky";
-import { TOOL_CATEGORIES } from "@/lib/teacherTools";
+import { TOOLS } from "@/lib/teacherTools";
 import { subjectHref } from "@/lib/subjects";
 import { AAQUIB_ALI, plainName } from "@/lib/authors";
 import { SOCIAL_LINKS, soonHref } from "@/lib/site";
@@ -13,7 +13,7 @@ type Column = { title: string; links: string[]; more?: string };
 // Cognito's layout: brand on the left, link columns on the right in two rows split by a line.
 const TOP: Column[] = [
   { title: "Resources", links: ["Features", "Blog", "Help Centre"] },
-  { title: "Teacher tools", links: [...TOOL_CATEGORIES[0].tools.slice(0, 7).map((t) => t.name), "All teacher tools"] },
+  { title: "Teacher tools", links: [...TOOLS.flatMap((c) => c.tools).slice(0, 7).map((t) => t.name), "All teacher tools"] },
   { title: "Company", links: ["About", "Contact", "Terms", "Privacy", "Cookies"] },
 ];
 
