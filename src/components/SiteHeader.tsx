@@ -5,7 +5,8 @@ import { SilkyIcon } from "./Silky";
 import SearchDialog, { type SearchItem } from "./SearchDialog";
 import { Chevron, FeatureIcon, SearchIcon, Sparkle } from "./icons";
 import { FEATURE_GROUPS } from "@/lib/features";
-import { TOOL_CATEGORIES, TOOL_COUNT, toolsHref } from "@/lib/teacherTools";
+import { FREE_LESSONS } from "@/lib/freeLessons";
+import { TOOLS, TOOL_CATEGORIES, TOOL_COUNT, toolsHref } from "@/lib/teacherTools";
 import { LIVE_SUBJECTS, POPULAR, SUBJECTS, subjectHref } from "@/lib/subjects";
 import { WRITING_SUBJECTS } from "@/lib/writing";
 import ContributeDialog from "./ContributeDialog";
@@ -20,7 +21,8 @@ const LINKS = [["Play & Learn", "/play"], ["Blog", "/blog"]];
 const SEARCH_ITEMS: SearchItem[] = [
   ...SUBJECTS.map((x) => ({ name: x.name, kind: "Subject", href: subjectHref(x.name), tint: x.tint, icon: x.icon })),
   ...FEATURE_GROUPS.flatMap((g) => g.items).map((f) => ({ name: f.name, kind: "Feature", href: f.href ?? soonHref(f.name), tint: f.tint, icon: <FeatureIcon name={f.icon} /> })),
-  ...TOOL_CATEGORIES.flatMap((c) => c.tools).map((t) => ({ name: t.name, kind: "Teacher tool", href: t.href ?? soonHref(t.name), tint: t.tint, icon: <FeatureIcon name={t.icon} />, ai: t.ai })),
+  ...FREE_LESSONS.map((l) => ({ name: l.name, kind: "Free lesson", href: l.href, tint: l.tint, icon: l.icon })),
+  ...TOOLS.flatMap((c) => c.tools).map((t) => ({ name: t.name, kind: "Teacher tool", href: t.href ?? soonHref(t.name), tint: t.tint, icon: <FeatureIcon name={t.icon} />, ai: t.ai })),
 ];
 // Empty search shows the same Popular list as the Subjects menu.
 const SEARCH_POPULAR = POPULAR.map((n) => SEARCH_ITEMS.find((i) => i.kind === "Subject" && i.name === n)!);
@@ -273,7 +275,7 @@ export default function SiteHeader() {
         </details>
         <details>
           <summary>Teacher Tools</summary>
-          {TOOL_CATEGORIES.slice(0, 5).map((c) => (
+          {TOOL_CATEGORIES.map((c) => (
             <a href={toolsHref(c.name)} onClick={() => setMobileOpen(false)} key={c.name}>{c.name}</a>
           ))}
           <a href="/teacher-tools" className="mobile-all">See all {TOOL_COUNT} tools →</a>

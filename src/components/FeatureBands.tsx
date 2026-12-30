@@ -1,12 +1,13 @@
 import { Lucide, type LucideName } from "./icons";
 import { AVATARS } from "./Avatars";
 import BandThread from "./BandThread";
+import { AI_ON } from "@/lib/site";
 import { CellVideo, EquationVideo, IceVideo, VariablesVideo } from "./ConceptVideo";
 
 // Cognito's band layout: copy on the left (eyebrow, title, text, line, quote), product picture on the right
 // over a large faded icon, with a different mascot peeking at each card. The pictures are short animated explainers.
 // shortcut: the quotes reuse the sample reviews in Testimonials.tsx; replace them together with real ones.
-const BANDS: { tint: string; accent: string; icon: LucideName; label: string; title: string; text: string; quote: string; by: string; avatar: keyof typeof AVATARS; Preview: () => React.JSX.Element }[] = [
+const BANDS: { tint: string; accent: string; icon: LucideName; ai?: boolean; label: string; title: string; text: string; quote: string; by: string; avatar: keyof typeof AVATARS; Preview: () => React.JSX.Element }[] = [
   {
     tint: "#eef7cf", accent: "#3d5200", icon: "book-open",
     label: "Worked examples in every lesson",
@@ -38,7 +39,7 @@ const BANDS: { tint: string; accent: string; icon: LucideName; label: string; ti
     Preview: CellVideo,
   },
   {
-    tint: "#e4ebf4", accent: "#2c5a96", icon: "sparkles",
+    tint: "#e4ebf4", accent: "#2c5a96", icon: "sparkles", ai: true,
     label: "A tutor beside every lesson",
     title: "Ask AI when you're stuck",
     text: "The tutor answers questions about the lesson you are reading, right beside the text.",
@@ -52,7 +53,7 @@ const BANDS: { tint: string; accent: string; icon: LucideName; label: string; ti
 export default function FeatureBands() {
   return (
     <section className="bands" aria-label="What you get">
-      {BANDS.map(({ tint, accent, icon, label, title, text, quote, by, avatar, Preview }, i) => (
+      {BANDS.filter((b) => AI_ON || !b.ai).map(({ tint, accent, icon, label, title, text, quote, by, avatar, Preview }, i) => (
         <article className={`band${i % 2 ? " band-flip" : ""}`} style={{ "--tint": tint, "--accent": accent } as React.CSSProperties} key={title}>
           <div className="band-copy">
             <p className="band-eyebrow">

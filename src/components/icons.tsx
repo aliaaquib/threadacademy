@@ -148,6 +148,7 @@ export function Sparkle() {
 }
 
 export function FeatureIcon({ name }: { name: string }) {
+  if (!FEATURE_ICONS[name]) return name; // a subject's own symbol, such as ÷
   return (
     <svg className="ficon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {FEATURE_ICONS[name]}
