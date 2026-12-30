@@ -8,7 +8,7 @@ import { styleOf } from "@/lib/subjects";
 
 export const metadata: Metadata = pageMeta(
   "Labs · Thread Academy",
-  "Free hands-on labs for Mathematics and Computer Science. Pick a subject, then press, flip and step through each idea until it makes sense.",
+  "Free hands-on labs for Mathematics, Computer Science and Computing. Pick a subject, then press, flip and step through each idea until it makes sense.",
   "/labs",
 );
 
