@@ -4,6 +4,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { ArrowRight } from "@/components/icons";
 import { LAB_SUBJECTS, labHref, labSubjectHref, labsOf } from "@/lib/labs";
+import { unitOf } from "@/lib/freeLessons";
 import { pageMeta } from "@/lib/site";
 import { styleOf } from "@/lib/subjects";
 
@@ -43,7 +44,10 @@ export default async function LabSubjectPage(props: Props) {
               <li key={l.slug}>
                 <a href={labHref(l)} className="lab-card" style={{ "--tint": st.tint } as React.CSSProperties}>
                   <i aria-hidden="true">{st.icon}</i>
-                  <b>{l.title}</b>
+                  <span>
+                    <b>{l.title}</b>
+                    {unitOf(labHref(l)) && <small>{unitOf(labHref(l))}</small>}
+                  </span>
                   <ArrowRight />
                 </a>
               </li>

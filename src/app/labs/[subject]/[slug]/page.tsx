@@ -4,9 +4,11 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import BinaryLab from "@/components/labs/BinaryLab";
 import BubbleSortLab from "@/components/labs/BubbleSortLab";
+import FramedLab, { framedSrc } from "@/components/labs/FramedLab";
 import LogicGateLab from "@/components/labs/LogicGateLab";
 import StandardFormLab, { FullScreenButton } from "@/components/labs/StandardFormLab";
 import { LABS, LAB_SUBJECTS, labHref, labLessons, labSubjectHref } from "@/lib/labs";
+import { unitOf } from "@/lib/freeLessons";
 import { pageMeta } from "@/lib/site";
 
 const LAB_PARTS: Record<string, React.ComponentType> = {
@@ -34,7 +36,7 @@ export default async function LabPage(props: Props) {
   const l = await find(props);
   const Part = l && LAB_PARTS[l.slug];
   const s = LAB_SUBJECTS.find((x) => x.slug === l?.subject);
-  if (!l || !Part || !s) notFound();
+  if (!l || !s || !(Part || l.framed)) notFound();
   return (
     <>
       <SiteHeader />
@@ -46,10 +48,16 @@ export default async function LabPage(props: Props) {
           <div className="lab-title">
             <h1>{l.title}</h1>
             {l.fullScreen && <FullScreenButton />}
+            {l.framed && (
+              <a className="btn lab-fs" href={framedSrc(l.slug)} target="_blank" rel="noopener">
+                Open full screen
+              </a>
+            )}
           </div>
+          {unitOf(labHref(l)) && <p className="lab-unit">{unitOf(labHref(l))}</p>}
           <p>{l.text}</p>
         </header>
-        <Part />
+        {Part ? <Part /> : <FramedLab slug={l.slug} title={l.title} />}
         {l.lessons.length > 0 && (
         <section className="lab-lessons">
           <h2>Read the lesson</h2>

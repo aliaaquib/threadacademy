@@ -1,13 +1,15 @@
 import { COURSES } from "@/lib/courses";
 
 // Hands-on labs at /labs/<subject>/<slug>. The lab itself is a component in components/labs, picked by slug in app/labs/[subject]/[slug]/page.tsx.
+// A `framed` lab is a whole page in public/labs/<slug>/, shown in a frame, and needs no component.
 // `lessons` are lesson addresses the lab goes with, linked under the lab. `fullScreen` puts a Full screen button beside the title.
-export type Lab = { subject: string; slug: string; title: string; text: string; lessons: string[]; fullScreen?: boolean };
+export type Lab = { subject: string; slug: string; title: string; text: string; lessons: string[]; fullScreen?: boolean; framed?: boolean };
 
 // The subjects on the Labs page, in order; `name` matches lib/subjects.ts for its icon and colour. A subject with no labs yet says so.
 export const LAB_SUBJECTS = [
   { slug: "mathematics", name: "Mathematics" },
   { slug: "computer-science", name: "Computer Science" },
+  { slug: "computing", name: "Computing" },
 ];
 export type LabSubject = (typeof LAB_SUBJECTS)[number];
 export const labSubjectHref = (s: LabSubject) => `/labs/${s.slug}`;
@@ -46,6 +48,54 @@ export const LABS: Lab[] = [
     title: "Bubble sort",
     text: "Compare two numbers at a time and swap them when they are the wrong way round, until the list is sorted.",
     lessons: ["/learn/cambridge-igcse/computer-science/algorithm-design-and-problem-solving"],
+  },
+  {
+    subject: "computing",
+    slug: "database-builders",
+    title: "Database Builders",
+    text: "Turn paper record cards into a digital database. Then search it with filters, keywords and phrases.",
+    lessons: ["/learn/cambridge-lower-secondary/computing/databases"],
+    framed: true,
+  },
+  {
+    subject: "computing",
+    slug: "data-rescue-team",
+    title: "Data Rescue Team",
+    text: "Use data to help a shop, a hospital and a factory. Find the trend, give advice and prove it.",
+    lessons: ["/learn/cambridge-lower-secondary/computing/modelling"],
+    framed: true,
+  },
+  {
+    subject: "computing",
+    slug: "network-rush",
+    title: "Network Rush",
+    text: "See what servers store, how data travels in packets and why networks slow down. Then rescue a busy home network.",
+    lessons: ["/learn/cambridge-lower-secondary/computing/types-of-network", "/learn/cambridge-lower-secondary/computing/data-transmission"],
+    framed: true,
+  },
+  {
+    subject: "computing",
+    slug: "data-under-attack",
+    title: "Data Under Attack",
+    text: "Crack a cipher, decide which data must be protected and find the clues in phishing messages.",
+    lessons: ["/learn/cambridge-lower-secondary/computing/accessing-websites", "/learn/cambridge-lower-secondary/computing/data-transmission"],
+    framed: true,
+  },
+  {
+    subject: "computing",
+    slug: "lock-it-down",
+    title: "Lock It Down",
+    text: "Build strong passwords, match fingerprints like a scanner and choose the best way to prove who a user is.",
+    lessons: [],
+    framed: true,
+  },
+  {
+    subject: "computing",
+    slug: "school-shop-mission",
+    title: "School Shop Mission",
+    text: "Review databases, networks and data security in teams. Then plan a safe network for a new school shop and present it.",
+    lessons: ["/learn/cambridge-lower-secondary/computing/databases", "/learn/cambridge-lower-secondary/computing/types-of-network", "/learn/cambridge-lower-secondary/computing/data-transmission"],
+    framed: true,
   },
 ];
 
